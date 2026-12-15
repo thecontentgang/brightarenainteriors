@@ -16,6 +16,15 @@ const quickLinks = [
     { name: "Contact Us", href: "/contact/" },
 ];
 
+const serviceAreas = [
+    { name: "Top Interior Designer in Hyderabad", href: "/top-interior-designer-in-hyderabad/" },
+    { name: "Interior Designer in Gachibowli", href: "/interior-designer-gachibowli/" },
+    { name: "Interior Designer in Madhapur", href: "/interior-designer-madhapur/" },
+    { name: "Interior Designer in HITEC City", href: "/interior-designer-hitec-city/" },
+    { name: "Interior Designer in Kondapur", href: "/interior-designer-kondapur/" },
+    { name: "Interior Designer in Whitefields", href: "/interior-designer-whitefields/" },
+];
+
 export default function CardFooter() {
     const containerRef = useRef<HTMLElement>(null);
     const isInView = useInView(containerRef, { once: true, margin: "-50px" });
@@ -98,7 +107,7 @@ export default function CardFooter() {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
 
                     {/* Brand Identity & Description */}
-                    <div className="md:col-span-5 flex flex-col justify-between">
+                    <div className="md:col-span-4 flex flex-col justify-between">
                         <div>
                             {/* Replace the src with your actual logo path */}
                             <div className="mb-6 flex items-center">
@@ -119,7 +128,7 @@ export default function CardFooter() {
                     </div>
 
                     {/* Quick Links */}
-                    <div className="md:col-span-2 md:col-start-7">
+                    <div className="md:col-span-2">
                         <h3 className="text-[#4a1c13]/40 text-xs font-bold tracking-widest uppercase mb-6">Quick Links</h3>
                         <ul className="space-y-4">
                             {quickLinks.map((link) => (
@@ -135,8 +144,25 @@ export default function CardFooter() {
                         </ul>
                     </div>
 
+                    {/* Service Areas */}
+                    <div className="md:col-span-3">
+                        <h3 className="text-[#4a1c13]/40 text-xs font-bold tracking-widest uppercase mb-6">Service Areas</h3>
+                        <ul className="space-y-4">
+                            {serviceAreas.map((link) => (
+                                <li key={link.href}>
+                                    <Link
+                                        href={link.href}
+                                        className="text-sm text-[#4a1c13] font-medium hover:text-[#ff7043] transition-colors duration-300"
+                                    >
+                                        {link.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
                     {/* Contact Details */}
-                    <div className="md:col-span-4">
+                    <div className="md:col-span-3">
                         <h3 className="text-[#4a1c13]/40 text-xs font-bold tracking-widest uppercase mb-6">Our Address</h3>
                         <address className="not-italic text-sm text-[#4a1c13] space-y-2 font-medium max-w-[250px]">
                             <p className="leading-relaxed">

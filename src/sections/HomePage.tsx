@@ -1,25 +1,13 @@
 "use client";
 
-import React, { Suspense } from 'react';
-
-// ─── EAGER IMPORTS (ABOVE THE FOLD) ───
 import Hero from './HeroSection';
 import About from './AboutSection';
 import TrustedBy from './TrustBy';
-
-// ─── LAZY IMPORTS (BELOW THE FOLD) ───
-const Services = React.lazy(() => import('./ServicesSection'));
-const Panoroma = React.lazy(() => import('./PanoromaSection'));
-const Philosophy = React.lazy(() => import('./PhilosophySection'));
-const ProjectsSection = React.lazy(() => import('./ProjectsSection'));
-const TestimonialsSection = React.lazy(() => import('./TestimonialSection'));
-
-// A minimal, on-brand loading skeleton for suspended components
-const SectionLoader = () => (
-  <div className="w-full h-32 flex items-center justify-center bg-[#f7f4ee]" aria-hidden="true">
-    <div className="w-6 h-6 border-2 border-[#4a1c13]/20 border-t-[#ff7043] rounded-full animate-spin" />
-  </div>
-);
+import Services from './ServicesSection';
+import Panoroma from './PanoromaSection';
+import Philosophy from './PhilosophySection';
+import ProjectsSection from './ProjectsSection';
+import TestimonialsSection from './TestimonialSection';
 
 const HomePage = () => {
   return (
@@ -34,18 +22,16 @@ const HomePage = () => {
         <About />
         <TrustedBy />
 
-        {/* ── DEFERRED SECTIONS ── */}
-        <Suspense fallback={<SectionLoader />}>
-          <Services />
-          <Philosophy />
-          <Panoroma
-            src="/Panorama.jpeg"
-            title="Walk Through the Home Theatre"
-            description="A full 360° look at the space every finish, every angle."
-          />
-          <ProjectsSection />
-          <TestimonialsSection />
-        </Suspense>
+        {/* ── BELOW-THE-FOLD SECTIONS ── */}
+        <Services />
+        <Philosophy />
+        <Panoroma
+          src="/Panorama.jpeg"
+          title="Walk Through the Home Theatre"
+          description="A full 360° look at the space every finish, every angle."
+        />
+        <ProjectsSection />
+        <TestimonialsSection />
       </main>
     </>
   );

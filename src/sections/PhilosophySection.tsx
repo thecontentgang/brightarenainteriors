@@ -57,7 +57,6 @@ const Word: React.FC<WordProps> = ({ children, progress, range }) => {
     return (
         
         <span className="relative mx-[1vw] md:mx-[0.6vw] mt-2">
-            <span className="absolute opacity-15">{children}</span>
             <motion.span style={{ opacity }}>
                 {children}
             </motion.span>

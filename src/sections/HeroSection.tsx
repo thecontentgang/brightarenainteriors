@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSmoothScroll } from "@/lib/smoothScroll";
@@ -174,7 +174,6 @@ const MinimalHero: React.FC = () => {
     }
   };
 
-  const router = useRouter();
 
   return (
     <>
@@ -273,13 +272,13 @@ const MinimalHero: React.FC = () => {
             </div>
 
             <div className="flex items-center justify-center gap-3 w-full md:w-auto mt-2 md:mt-0">
-              <button
+              <Link
+                href="/portfolio/"
                 aria-label="View our portfolio of projects"
-                onClick={() => router.push("/portfolio/")}
                 className="flex-1 md:flex-none w-full md:w-auto bg-[#ff7043] text-white px-3 py-3.5 md:px-7 md:py-4 rounded-xl md:rounded-2xl text-[11px] md:text-xs font-bold tracking-widest uppercase shadow-lg text-center whitespace-nowrap transition-colors hover:bg-[#ffc107] hover:text-[#4a1c13] active:scale-95 touch-manipulation"
               >
                 View Projects
-              </button>
+              </Link>
 
               <button
                 aria-label="Open contact modal to talk now"

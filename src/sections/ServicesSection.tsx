@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { responsiveImage } from "@/lib/responsiveImage";
@@ -40,7 +40,6 @@ const services = [
 ];
 
 const HorizontalServices: React.FC = () => {
-  const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -152,12 +151,13 @@ const HorizontalServices: React.FC = () => {
                       </p>
                     </div>
 
-                    <button
+                    <Link
+                      href={`/services/${service.slug}/`}
+                      aria-label={`Explore ${service.title}`}
                       className="shrink-0 w-fit h-fit bg-white/10 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full text-sm font-bold tracking-widest uppercase transition-all duration-300 hover:bg-[#ff7043] hover:border-[#ff7043] hover:shadow-[0_0_30px_rgba(255,112,67,0.4)]"
-                      onClick={() => router.push(`/services/${service.slug}/`)}
                     >
                       Explore Service
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>

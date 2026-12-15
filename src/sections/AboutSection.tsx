@@ -2,7 +2,7 @@
 
 import React, { useRef } from "react";
 import { motion, useInView, type Variants } from "framer-motion";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { responsiveImage } from "@/lib/responsiveImage";
 
 // Premium Apple-like easing curve
@@ -32,7 +32,6 @@ const gridItemVariants: Variants = {
 const AboutSection: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-  const router = useRouter();
 
   return (
     <section
@@ -65,18 +64,12 @@ const AboutSection: React.FC = () => {
             </p>
 
             <div>
-              <motion.button
-                whileHover={{
-                  scale: 1.05,
-                  backgroundColor: "#ffc107",
-                  color: "#4a1c13",
-                }}
-                onClick={() => router.push("/about/")}
-                whileTap={{ scale: 0.95 }}
-                className="w-full md:w-auto bg-[#ff7043] text-white px-8 py-4 rounded-2xl text-[13px] font-bold tracking-widest uppercase shadow-lg shadow-[#ff7043]/20 transition-colors"
+              <Link
+                href="/about/"
+                className="inline-block w-full md:w-auto text-center bg-[#ff7043] text-white px-8 py-4 rounded-2xl text-[13px] font-bold tracking-widest uppercase shadow-lg shadow-[#ff7043]/20 transition-colors hover:bg-[#ffc107] hover:text-[#4a1c13]"
               >
                 Know More
-              </motion.button>
+              </Link>
             </div>
           </motion.div>
         </div>

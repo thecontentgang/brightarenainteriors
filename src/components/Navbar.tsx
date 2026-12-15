@@ -246,7 +246,7 @@ const Header: React.FC = () => {
                 <Link href="/" onClick={() => setIsMobileOpen(false)}>
                   <img
                     {...responsiveImage("/bright-logo1.png", "70px")}
-                    alt="Clickora Logo"
+                    alt="Bright Arena Logo"
                     className="h-6 w-auto object-contain"
                   />
                 </Link>

@@ -20,6 +20,8 @@ export interface SEOProps {
   schema?: Record<string, unknown>;
   injectH1?: boolean;
   noindex?: boolean;
+  datePublished?: string;
+  dateModified?: string;
 }
 
 export const SITE_ORIGIN = "https://www.brightarenainteriors.com";
@@ -52,6 +54,8 @@ export function resolveSEO(pathname: string, props: SEOProps = {}): ResolvedSEO 
     schema,
     injectH1 = true,
     noindex = false,
+    datePublished,
+    dateModified,
   } = props;
   const pageData = getPageSEO(pathname);
 
@@ -87,6 +91,8 @@ export function resolveSEO(pathname: string, props: SEOProps = {}): ResolvedSEO 
         mainEntityOfPage: finalUrl,
         author: organization,
         publisher: organization,
+        ...(datePublished ? { datePublished } : {}),
+        ...(dateModified || datePublished ? { dateModified: dateModified || datePublished } : {}),
       }
     : {
         "@context": "https://schema.org",
@@ -105,6 +111,24 @@ export function resolveSEO(pathname: string, props: SEOProps = {}): ResolvedSEO 
           postalCode: "500032",
           addressCountry: "IN",
         },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 17.4401,
+          longitude: 78.3489,
+        },
+        areaServed: ["Hyderabad", "Gachibowli", "Madhapur", "HITEC City", "Kondapur", "Whitefields"].map(
+          (name) => ({ "@type": "City", name }),
+        ),
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          opens: "10:30",
+          closes: "18:00",
+        },
+        sameAs: [
+          "https://www.instagram.com/brightarenainteriors",
+          "https://www.youtube.com/@brightarenainteriors",
+        ],
       };
 
   return {

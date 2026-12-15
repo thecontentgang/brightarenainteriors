@@ -48,15 +48,19 @@ export function designSeoProps(targetDesign: Design): SEOProps {
 }
 
 interface BlogMeta {
-  post: { slug: string; title: string; excerpt: string };
+  post: { slug: string; title: string; excerpt: string; date?: string };
   seo?: { metaTitle?: string; description?: string; keywords?: string };
 }
 
 export function blogSeoProps({ post, seo }: BlogMeta): SEOProps {
+  // post.date is a human string like "September 22, 2026"; emit ISO 8601 only when it parses.
+  const parsed = post.date ? new Date(post.date) : null;
+  const datePublished = parsed && !Number.isNaN(parsed.getTime()) ? parsed.toISOString() : undefined;
   return {
     title: seo?.metaTitle || `${post.title} | Bright Arena Interiors Journal`,
     description: seo?.description || post.excerpt,
     keywords: seo?.keywords,
     url: `${SITE_ORIGIN}/blogs/${post.slug}`,
+    datePublished,
   };
 }

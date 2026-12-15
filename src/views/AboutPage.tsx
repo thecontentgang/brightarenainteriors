@@ -21,8 +21,8 @@ const IMAGES = {
   heroRoom: "/projectsImg/forest-edge/fe-img5.webp",
   studioWork: "/projectsImg/varaprasad/vp-img11.png",
   philosophyBg: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1400&q=80",
-  founderA: "https://images.unsplash.com/photo-",
-  founderB: "https://images.unsplash.c",
+  founderA: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80",
+  founderB: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80",
 };
 
 const founders = [

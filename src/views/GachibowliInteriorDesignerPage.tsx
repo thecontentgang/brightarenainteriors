@@ -145,7 +145,7 @@ export default function GachibowliInteriorDesignerPage() {
   ];
 
   return (
-    <>
+    <>
 
       <main className="bg-[#f7f4ee] text-[#4a1c13] overflow-hidden font-sans selection:bg-[#ff7043] selection:text-white pt-24 sm:pt-28 md:pt-32">
         {/* ── COMPACT EDITORIAL HEADER ── */}
@@ -190,7 +190,7 @@ export default function GachibowliInteriorDesignerPage() {
             className="relative aspect-[4/5] xs:aspect-[3/4] sm:aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden sm:rounded-[1.5rem] md:rounded-[2rem] shadow-sm"
           >
             <motion.img
-              src="/images/gachibowli-interior-hero.jpg"
+              src="/home-interiors.webp"
               alt="Luxury Interior Design in Gachibowli Hyderabad"
               className="w-full h-full object-cover bg-[#e0dbd1]"
               style={{ y: imgY, scale: 1.1 }}
@@ -301,7 +301,7 @@ export default function GachibowliInteriorDesignerPage() {
                       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
                   </div>
-                  <span>+91 123 456 7890</span> {/* Replace with actual contact number */}
+                  <a href="tel:+918978222980" className="hover:text-[#ff7043] transition-colors">+91 8978 222 980</a>
                 </div>
                 
                 <>
