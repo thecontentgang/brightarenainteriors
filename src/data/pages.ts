@@ -14,7 +14,7 @@ export interface PageSEO {
 export const pagesData: PageSEO[] = [
   {
     route: "/",
-    title: "Interior Designers in Hyderabad for Homes and Offices | Bright Arena",
+    title: "Best Interior Designers in Hyderabad for Homes and Offices | Bright Arena",
     h1: "Interior Designers in Hyderabad for Homes and Offices",
     description: "Bright Arena Interiors designs personalised home, luxury, office and commercial interiors in Hyderabad. Explore our work and book a consultation.",
     canonical: "https://www.brightarenainteriors.com/",
@@ -325,7 +325,7 @@ export const getPageSEO = (route: string): PageSEO | undefined => {
   const exactMatch = pagesData.find(p => p.route === normalizedRoute || p.route === route);
   if (exactMatch) return exactMatch;
   if (route === '/') return pagesData.find(p => p.route === '/');
-  
+
   // Try to find old blog routes and extra slugs generically
   if (route.startsWith('/blog/')) {
     return {
