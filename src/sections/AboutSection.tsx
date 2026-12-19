@@ -45,10 +45,16 @@ const AboutSection: React.FC = () => {
         {/* ========================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start mb-16 md:mb-20">
           {/* Left - Big Title */}
-          <h2 className="text-[#4a1c13] text-[clamp(42px,6vw,68px)] leading-[1.05] tracking-tight font-primary">
-            Your Partner in
-            <span className="text-[#ff7043] italic"> Every Detail</span>
-          </h2>
+          <div>
+            <p className="inline-flex items-center gap-2 text-eyebrow font-semibold uppercase tracking-[0.3em] text-[#8c6b63] mb-5">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#ff7043]" />
+              Who we are
+            </p>
+            <h2 className="text-[#4a1c13] text-heading leading-[1.05] tracking-tight font-primary">
+              A Hyderabad design studio
+              <span className="text-[#ff7043] italic"> built around you.</span>
+            </h2>
+          </div>
 
           {/* Right - Description + Button */}
           <motion.div
@@ -57,18 +63,18 @@ const AboutSection: React.FC = () => {
             transition={{ duration: 0.9, ease: smoothEase, delay: 0.1 }}
             className="flex flex-col gap-8 pt-2 md:pt-3"
           >
-            <p className="text-[#4a1c13]/80 text-[16px] md:text-lg leading-relaxed max-w-lg">
-              We don’t waste time with hierarchy. Our <strong>Close - Knit</strong> team gives you
-              direct access to the designers who will create your space
-              from the first conversation to the final details.
+            <p className="text-[#4a1c13]/80 text-lead leading-relaxed max-w-lg">
+              We believe beautiful interiors begin with understanding how you live and work. Bright Arena brings
+              space planning, personalized design, material selection and execution together, helping you create
+              spaces that feel considered, comfortable and distinctly yours.
             </p>
 
             <div>
               <Link
                 href="/about/"
-                className="inline-block w-full md:w-auto text-center bg-[#ff7043] text-white px-8 py-4 rounded-2xl text-[13px] font-bold tracking-widest uppercase shadow-lg shadow-[#ff7043]/20 transition-colors hover:bg-[#ffc107] hover:text-[#4a1c13]"
+                className="group btn btn-accent w-full md:w-auto"
               >
-                Know More
+                Meet Bright Arena
               </Link>
             </div>
           </motion.div>
@@ -128,7 +134,7 @@ const AboutSection: React.FC = () => {
               </svg>
             </div>
 
-            <h3 className="text-[#ff7043] text-[clamp(40px,4vw,56px)] leading-none font-primary mb-2 transform transition-transform duration-500 group-hover:-translate-y-1">
+            <h3 className="text-[#ff7043] text-stat leading-none font-primary mb-2 transform transition-transform duration-500 group-hover:-translate-y-1">
               100%
             </h3>
             <p className="text-[#f7f4ee] text-sm md:text-base font-medium tracking-wide">

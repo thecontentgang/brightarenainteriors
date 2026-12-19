@@ -49,46 +49,36 @@ export default function CardFooter() {
 
                     {/* Left Section */}
                     <div className="max-w-xl text-center lg:text-left">
-                        <span className="uppercase tracking-[0.2em] text-[#ff8c63] text-[10px] md:text-xs font-semibold">
-                            Let&apos;s Build Something Beautiful
+                        <span className="uppercase tracking-[0.2em] text-[#ff8c63] text-eyebrow font-semibold">
+                            Let&rsquo;s create something meaningful
                         </span>
-                        <h2 className="mt-4 font-primary text-[clamp(32px,8vw,76px)] leading-[1] text-[#F8F5F1]">
-                            Spaces that tell
+                        <h2 className="mt-4 font-primary text-heading leading-[1.05] text-[#F8F5F1]">
+                            Let&apos;s plan your
                             <br />
-                            <span className="italic text-[#ff8c63]">your story.</span>
+                            <span className="italic text-[#ff8c63]">interior design project.</span>
                         </h2>
                         <p className="mt-6 text-white/70 leading-7 text-sm md:text-base max-w-md mx-auto lg:mx-0">
-                            Every exceptional interior starts with a conversation. Let&apos;s turn your vision into timeless architecture.
+                            Tell us about your space, requirements and design preferences. Start the conversation with Bright Arena Interiors in Hyderabad.
                         </p>
                     </div>
 
-                    {/* Right Card (Fixed width for mobile) */}
-                    <div className="w-full max-w-xs md:max-w-sm">
-                        <div className="rounded-[24px] border border-white/10 bg-white/5 backdrop-blur-md p-6 md:p-8">
-                            <h3 className="text-white text-lg md:text-xl font-primary">
-                                Book a Free Consultation
-                            </h3>
-                            <p className="mt-2 text-white/60 text-xs md:text-sm leading-6">
-                                Speak directly with our experts and receive personalized guidance.
-                            </p>
-
-                            <a
-                                href="tel:+918978222980"
-                                className="group mt-6 flex items-center justify-between rounded-full bg-[#ff7043] px-5 py-4 transition-all duration-500 hover:bg-[#ff8a63] text-sm"
-                            >
-                                <span className="font-medium text-white truncate px-2">
-                                    +91 8978 222 980
-                                </span>
-                                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#4A1C13] transition-transform duration-500 group-hover:translate-x-1">
-                                    →
-                                </div>
-                            </a>
-
-                            <div className="mt-6 flex items-center justify-center lg:justify-start gap-2 text-white/40 text-[10px] md:text-xs">
-                                <div className="h-1.5 w-1.5 rounded-full bg-green-400" />
-                                Available Mon – Sat · 10:30 AM – 6 PM
-                            </div>
-                        </div>
+                    {/* Right: call + visit actions */}
+                    <div className="w-full max-w-xs md:max-w-sm flex flex-col gap-3">
+                        <a
+                            href="tel:+918978222980"
+                            aria-label="Call our studio on +91 8978 222 980"
+                            className="group btn btn-accent w-full py-4"
+                        >
+                            Call Our Studio
+                        </a>
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=Bright+Arena+Interiors+Gachibowli+Hyderabad"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group btn btn-ghost w-full py-4"
+                        >
+                            Visit Our Studio
+                        </a>
                     </div>
 
                 </div>

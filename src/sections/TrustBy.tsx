@@ -90,7 +90,7 @@ const TrustedBy = () => {
           viewport={{ once: true }}
           className="flex justify-center mb-6"
         >
-          <span className="text-xs font-semibold tracking-[0.3em] text-[#FF7043] uppercase">
+          <span className="text-eyebrow font-semibold tracking-[0.3em] text-[#FF7043] uppercase">
             A Legacy of Trust
           </span>
         </motion.div>
@@ -103,12 +103,12 @@ const TrustedBy = () => {
           viewport={{ once: true }}
           className="text-center"
         >
-          <h2 className="font-primary text-[42px] md:text-[68px] leading-[1.1] text-[#4A1C13]">
+          <h2 className="font-primary text-heading leading-[1.1] text-[#4A1C13]">
             Designed for
             <br />
             <span className="text-[#FF7043]">Exceptional Living</span>
           </h2>
-          <p className="max-w-3xl mx-auto mt-8 text-[#6E5A52] leading-8 text-lg font-light">
+          <p className="max-w-3xl mx-auto mt-8 text-[#6E5A52] leading-8 text-lead font-light">
             Every home tells a story. We&apos;ve had the privilege of crafting interiors
             for some of Hyderabad&apos;s most admired residential communities, delivering
             timeless spaces with meticulous attention to detail.
@@ -125,7 +125,7 @@ const TrustedBy = () => {
         >
           {stats.map((stat, idx) => (
             <div key={idx} className="text-center flex flex-col items-center justify-center space-y-2">
-              <span className="font-primary text-4xl md:text-5xl text-[#4A1C13] font-medium">
+              <span className="font-primary text-stat text-[#4A1C13] font-medium">
                 {stat.value}
               </span>
               <span className="text-sm md:text-base text-[#6E5A52] tracking-wide uppercase">

@@ -24,7 +24,7 @@ const PhilosophySection: React.FC = () => {
             <div className="sticky top-0 w-full h-screen flex flex-col items-center justify-center px-6 md:px-12">
                 
                 {/* Centered Text Block */}
-                <p className="w-full max-w-[900px] text-[#4a1c13] font-primary text-[clamp(32px,5vw,64px)] leading-[1.2] tracking-tight flex flex-wrap justify-center text-center">
+                <p className="w-full max-w-[900px] text-[#4a1c13] font-primary text-heading leading-[1.2] tracking-tight flex flex-wrap justify-center text-center">
                     {words.map((word, i) => {
                         const start = i / words.length;
                         const end = start + (1 / words.length);

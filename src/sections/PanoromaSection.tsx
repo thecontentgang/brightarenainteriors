@@ -107,7 +107,7 @@ export default function InteractivePanorama360({
       {(title || description) && (
         <div className="max-w-2xl text-center mb-8 md:mb-10">
           {title && (
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-primary font-semibold text-[#4a1c13] tracking-tight leading-tight">
+            <h2 className="text-heading font-primary font-semibold text-[#4a1c13] tracking-tight leading-tight">
               {title}
             </h2>
           )}

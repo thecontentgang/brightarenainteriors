@@ -60,11 +60,11 @@ export default function ProjectsSection() {
     <section aria-labelledby="projects-heading" className="relative w-full overflow-hidden py-20 md:py-28" style={{ background: STAGE }}>
       {/* Header */}
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20 text-center">
-        <span className="block text-[10px] md:text-xs font-semibold tracking-[0.3em] text-[#ff7043] uppercase mb-4">
+        <span className="block text-eyebrow font-semibold tracking-[0.3em] text-[#ff7043] uppercase mb-4">
           Selected Works
         </span>
-        <h2 id="projects-heading" className="font-primary text-[clamp(2rem,5vw,3.75rem)] leading-[1.05] text-[#4a1c13]">
-          Rooms Worth <span className="text-[#ff7043]">Walking Through</span>
+        <h2 id="projects-heading" className="font-primary text-heading leading-[1.05] text-[#4a1c13]">
+          Explore our <span className="text-[#ff7043] italic">interior design projects</span>
         </h2>
       </div>
 
@@ -92,7 +92,7 @@ export default function ProjectsSection() {
       <div className="mt-8 md:mt-10 px-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
         <Link
           href={current.href ?? "/portfolio/"}
-          className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-8 rounded-full bg-[#4a1c13] text-[#f7f4ee] text-[11px] font-bold tracking-widest uppercase hover:bg-[#ff7043] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7043] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f4ee]"
+          className="btn btn-primary w-full sm:w-auto"
         >
           View Project<span className="sr-only">: {current.title}</span>
         </Link>
@@ -100,7 +100,7 @@ export default function ProjectsSection() {
           type="button"
           onClick={() => setFormOpen(true)}
           {...talkNowIntent}
-          className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-8 rounded-full border border-[#4a1c13]/25 text-[#4a1c13] text-[11px] font-bold tracking-widest uppercase hover:border-[#ff7043] hover:text-[#ff7043] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7043] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f4ee]"
+          className="btn btn-outline w-full sm:w-auto"
         >
           Book Consultation
         </button>

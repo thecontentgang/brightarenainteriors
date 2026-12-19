@@ -189,7 +189,7 @@ const ScatteredTestimonials: React.FC = () => {
         <motion.h2
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-[#4a1c13] font-primary text-[clamp(32px,5vw,56px)] leading-[1.1]"
+          className="text-[#4a1c13] font-primary text-heading leading-[1.1]"
         >
           Client <span className="italic font-serif text-[#ff7043]">Stories</span>
         </motion.h2>
@@ -392,7 +392,7 @@ const ScatteredTestimonials: React.FC = () => {
                         </div>
                       )}
 
-                      <h2 className="text-[#4a1c13] text-5xl font-serif font-bold mt-2 mb-3">
+                      <h2 className="text-[#4a1c13] text-stat font-serif font-bold mt-2 mb-3">
                         {selectedTestimonial.rating}.0
                       </h2>
                       <div className="flex items-center gap-1.5 mb-4 scale-125">
@@ -416,7 +416,7 @@ const ScatteredTestimonials: React.FC = () => {
                   >
                     <div className="flex items-start justify-between mb-4 md:mb-6">
                       <div className="flex items-center gap-2">
-                        <h3 className="text-xl md:text-2xl font-bold text-[#4a1c13]">
+                        <h3 className="text-title font-bold text-[#4a1c13]">
                           {selectedTestimonial.name}
                         </h3>
                         {selectedTestimonial.type === "instagram" && <InstagramIcon />}

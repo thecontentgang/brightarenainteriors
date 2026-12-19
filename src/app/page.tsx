@@ -9,6 +9,8 @@ const seo: SEOProps = {
   description: "Bright Arena Interiors designs personalised home, luxury, office and commercial interiors in Hyderabad. Explore our work and book a consultation.",
   keywords: "Interior Designers Hyderabad, Luxury Interior Designers, Home Interior Design, Office Interiors, Commercial Interior Designers, Residential Interior Designers, Modular Kitchen Designers",
   url: "https://www.brightarenainteriors.com/",
+  // The hero renders a visible <h1>; skip the hidden one.
+  injectH1: false,
 };
 
 export const metadata: Metadata = buildMetadata(path, seo);

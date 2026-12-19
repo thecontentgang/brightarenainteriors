@@ -1,172 +1,148 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion, type Variants } from "framer-motion";
 import { responsiveImage } from "@/lib/responsiveImage";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const services = [
   {
     id: "01",
     title: "Home Interiors",
-    slug: "home-interior-designs-hyderabad",
-    description: "Curated, minimalist living spaces tailored to your daily rhythms. We bring your vision of home to life with precision.",
+    href: "/services/home-interior-designs-hyderabad/",
+    description: "Personalized spaces for apartments and independent homes.",
     image: "/hom-interiors-service.webp",
   },
   {
     id: "02",
-    title: "Commercial Spaces",
-    slug: "commercial-interior-designers-in-hyderabad",
-    description: "Photorealistic rendering and precise spatial planning designed to elevate customer experiences and brand identity.",
-    image: "/projectsImg/banali/bf-img3.png",
+    title: "Luxury & Villa Interiors",
+    href: "/luxury-interior-designers-in-hyderabad/",
+    description: "Refined details, thoughtful layouts and tailored finishes.",
+    image: "/projectsImg/etna/sr-img1.webp",
   },
   {
     id: "03",
-    title: "Office Environments",
-    slug: "office-interior-designers-in-hyderabad",
-    description: "High-end corporate environments that foster productivity, well-being, and modern collaboration.",
-    image: "/office-spaces.webp",
+    title: "Commercial Interiors",
+    href: "/services/commercial-interior-designers-in-hyderabad/",
+    description: "Purposeful interiors for customer-facing businesses.",
+    image: "/projectsImg/banali/bf-img3.png",
   },
   {
     id: "04",
-    title: "Virtual Design",
-    slug: "2d-3d-interior-design-services-in-hyderabad",
-    description: "Custom-crafted architectural layouts and 3D walkthroughs so you can experience your space before it's built.",
+    title: "Office Interiors",
+    href: "/services/office-interior-designers-in-hyderabad/",
+    description: "Functional, considered spaces for modern workplaces.",
+    image: "/office-spaces.webp",
+  },
+  {
+    id: "05",
+    title: "2D & 3D Interior Design",
+    href: "/services/2d-3d-interior-design-services-in-hyderabad/",
+    description: "Explore your space and design direction before execution.",
     image: "/projectsImg/varaprasad/vp-img15.png",
   },
 ];
 
-const HorizontalServices: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+const gridVariants: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1 } },
+};
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
+};
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const track = trackRef.current;
-      const section = sectionRef.current;
-      if (!track || !section) return;
-
-      // Calculate how far to move mathematically (e.g., for 4 items, we shift by -75% of the total track width)
-      // This is foolproof and immune to image-loading delays or scrollbar quirks.
-      const percentToMove = -100 * ((services.length - 1) / services.length);
-
-      const tween = gsap.to(track, {
-        xPercent: percentToMove,
-        ease: "none", // Linear movement is crucial for smooth scroll-tied animations
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          // The pin lasts exactly for the width of the remaining items
-          end: () => `+=${section.offsetWidth * (services.length - 1)}`,
-          pin: true,
-          scrub: 1, // Smooth scrub
-          snap: {
-            snapTo: 1 / (services.length - 1), // Snaps to the nearest card so it never "sticks in the middle"
-            duration: { min: 0.2, max: 0.5 },
-            delay: 0.1,
-            ease: "power1.inOut",
-          },
-          invalidateOnRefresh: true,
-        },
-      });
-
-      return () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-      };
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
+const ServicesSection: React.FC = () => {
   return (
-    <section
-      ref={sectionRef}
-      className="relative h-screen bg-[#f7f4ee] antialiased overflow-hidden"
-    >
-      {/* Pinned Viewport */}
-      <div className="h-screen flex flex-col justify-center overflow-hidden py-6 md:py-12">
-
+    <section className="relative bg-[#f7f4ee] antialiased py-16 md:py-24">
+      <div className="max-w-[1400px] mx-auto px-5 md:px-12">
         {/* Section Header */}
-        <div className="shrink-0 w-full px-4 pb-4 md:pb-6 text-center z-20">
-          <h2 className="text-[#4a1c13] font-primary text-[clamp(32px,5vw,72px)] leading-[1.05] tracking-tight">
-            We Do What{" "}
-            <span className="text-[#ff7043] font-primary">We Know</span>
+        <div className="text-center mb-10 md:mb-14">
+          <p className="inline-flex items-center gap-2 text-eyebrow font-semibold uppercase tracking-[0.3em] text-[#8c6b63] mb-3 md:mb-4">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#ff7043]" />
+            Our expertise
+          </p>
+          <h2 className="text-[#4a1c13] font-primary text-heading leading-[1.05] tracking-tight">
+            Interior design services{" "}
+            <span className="text-[#ff7043] italic">in Hyderabad</span>
           </h2>
+          <p className="mt-3 md:mt-4 mx-auto max-w-2xl text-[#4a1c13]/70 text-lead leading-relaxed">
+            From a single vision to a complete interior, discover services suited to your property and aspirations.
+          </p>
         </div>
 
-        {/* The Moving Track */}
-        <div className="relative w-full flex-1 min-h-0 max-h-[460px] md:max-h-[640px] overflow-hidden">
-          <div
-            ref={trackRef}
-            // transform-gpu pushes rendering to the graphics card, preventing lag
-            className="flex h-full items-start will-change-transform transform-gpu"
-            // Set the container width dynamically (e.g., 400% for 4 items)
-            style={{ width: `${services.length * 100}%` }}
-          >
-            {services.map((service) => (
-              <div
-                key={service.id}
-                className="h-full flex justify-center px-4 md:px-8"
-                // Each item takes up its exact fraction of the track (e.g., 25% for 4 items)
-                style={{ width: `${100 / services.length}%` }}
+        {/* 3x2 grid on desktop: 5 services + a consultation card in the 6th slot; 2 columns on tablets, 1 on phones */}
+        <motion.ul
+          variants={gridVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
+        >
+          {services.map((service) => (
+            <motion.li key={service.id} variants={cardVariants}>
+              <Link
+                href={service.href}
+                className="relative block aspect-[3/4] bg-[#2a110b] rounded-[1.5rem] md:rounded-[1.75rem] overflow-hidden group shadow-xl"
               >
-                <div
-                  className="
-                    relative
-                    w-full
-                    max-w-[1400px]
-                    h-full
-                    bg-[#2a110b]
-                    rounded-[2rem]
-                    md:rounded-[3rem]
-                    overflow-hidden
-                    group
-                    shadow-2xl
-                  "
+                <img
+                  {...responsiveImage(service.image, "(min-width: 1024px) 440px, (min-width: 640px) 50vw, 100vw")}
+                  loading="lazy"
+                  decoding="async"
+                  alt={`${service.title} interior design by Bright Arena Interiors in Hyderabad`}
+                  className="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-[1.5s] ease-out group-hover:scale-110"
+                />
+
+                {/* Gradient keeps the text readable */}
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+
+                <span aria-hidden="true" className="absolute top-5 left-5 text-white/70 text-xs font-semibold tracking-[0.3em]">
+                  {service.id}
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/30 text-white transition-all duration-300 group-hover:bg-[#ff7043] group-hover:border-[#ff7043] group-hover:rotate-45"
                 >
-                  {/* Background Image */}
-                  <img
-                    {...responsiveImage(service.image, "min(1400px, 100vw)")}
-                    loading="lazy"
-                    decoding="async"
-                    alt={`${service.title} interior design by Bright Arena Interiors in Hyderabad`}
-                    className="absolute inset-0 w-full h-full object-cover opacity-70 transition-transform duration-[1.5s] ease-out group-hover:scale-110"
-                  />
+                  ↗
+                </span>
 
-                  {/* Gradient */}
-                  {/* <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 transition-opacity duration-700 group-hover:opacity-80" /> */}
-
-                  {/* Content Overlay */}
-                  <div className="absolute bottom-0 left-0 w-full p-8 md:p-16 flex flex-col md:flex-row md:items-end justify-between gap-8 md:gap-12">
-                    <div className="flex-1 max-w-2xl">
-                      <h3 className="text-white text-4xl md:text-5xl font-medium font-primary tracking-tight mt-2 mb-4 md:mb-6 drop-shadow-lg">
-                        {service.title}
-                      </h3>
-                      <p className="text-white/80 text-sm md:text-lg leading-relaxed md:leading-loose font-secondary">
-                        {service.description}
-                      </p>
-                    </div>
-
-                    <Link
-                      href={`/services/${service.slug}/`}
-                      aria-label={`Explore ${service.title}`}
-                      className="shrink-0 w-fit h-fit bg-white/10 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full text-sm font-bold tracking-widest uppercase transition-all duration-300 hover:bg-[#ff7043] hover:border-[#ff7043] hover:shadow-[0_0_30px_rgba(255,112,67,0.4)]"
-                    >
-                      Explore Service
-                    </Link>
-                  </div>
+                <div className="absolute bottom-0 left-0 w-full p-6 md:p-8">
+                  <h3 className="text-white text-title font-medium font-primary tracking-tight leading-tight mb-2 drop-shadow-lg">
+                    {service.title}
+                  </h3>
+                  <p className="text-white/80 text-sm md:text-base leading-relaxed font-secondary">
+                    {service.description}
+                  </p>
                 </div>
+              </Link>
+            </motion.li>
+          ))}
+
+          {/* 6th slot: consultation card */}
+          <motion.li variants={cardVariants}>
+            <Link
+              href="/contact/"
+              className="relative flex flex-col justify-between aspect-[3/4] bg-[#4a1c13] rounded-[1.5rem] md:rounded-[1.75rem] overflow-hidden group shadow-xl p-6 md:p-8"
+            >
+              <span aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#ff7043]/20 blur-2xl transition-transform duration-700 group-hover:scale-125" />
+              <span className="relative text-[#ffb08f] text-xs font-semibold uppercase tracking-[0.3em]">
+                Not sure where to start?
+              </span>
+              <div className="relative">
+                <h3 className="text-[#f7f4ee] text-title font-primary leading-tight tracking-tight mb-6">
+                  Talk to our designers about your space.
+                </h3>
+                <span className="btn btn-accent group-hover:bg-[#ffc107] group-hover:border-[#ffd54f] group-hover:text-[#4a1c13]">
+                  Book a Free Consultation
+                </span>
               </div>
-            ))}
-          </div>
-        </div>
+            </Link>
+          </motion.li>
+        </motion.ul>
       </div>
     </section>
   );
 };
 
-export default HorizontalServices;
+export default ServicesSection;
