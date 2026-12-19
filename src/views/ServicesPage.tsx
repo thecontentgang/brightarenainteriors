@@ -56,10 +56,6 @@ function ServiceCard({
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="inline-block px-4 py-1.5 bg-[#C4623A]/10 text-[#C4623A] rounded-full text-[10px] tracking-[0.25em] uppercase font-bold mb-6">
-            0{index + 1} • {service.title.split(' ')[0]}
-          </span>
-
           <h2
             id={headingId}
             className="text-[clamp(28px,4vw,42px)] leading-[1.1] mb-5 tracking-tight"
@@ -91,7 +87,7 @@ function ServiceCard({
             <Link
               href={`/services/${service.slug}/`}
               aria-label={`Learn more details about our ${service.title} services`}
-              className="group/btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#C4623A] text-white text-[11px] font-bold tracking-[0.2em] uppercase transition-all duration-300 hover:bg-[#A84E2C] hover:shadow-lg"
+              className="group/btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[0.8rem] bg-[#C4623A] text-white text-[11px] font-bold tracking-[0.2em] uppercase transition-all duration-300 hover:bg-[#A84E2C] hover:shadow-lg"
             >
               Explore Service
               <span className="transition-transform duration-300 group-hover/btn:translate-x-1" aria-hidden="true">
@@ -103,7 +99,7 @@ function ServiceCard({
             <a
               href={`tel:${service.phone}`}
               aria-label={`Call Bright Arena regarding ${service.title} at ${service.phone}`}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[#E8D9D3] bg-[#F9F6F3] text-[#6B5752] hover:border-[#C4623A] hover:bg-white hover:text-[#C4623A] transition-all duration-300"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[0.8rem] border border-[#E8D9D3] bg-[#F9F6F3] text-[#6B5752] hover:border-[#C4623A] hover:bg-white hover:text-[#C4623A] transition-all duration-300"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -144,15 +140,12 @@ export default function ServicesPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="text-[11px] tracking-[0.3em] uppercase font-bold mb-6" style={{ color: "#C4623A" }}>
-              Bright Arena Interiors
-            </p>
-            <h2 id="services-hero-heading" className="text-[clamp(42px,6vw,72px)] leading-[1.05] mb-8" style={{ fontFamily: "Georgia, serif", color: "#2C1810" }}>
+            <h1 id="services-hero-heading" className="text-[clamp(42px,6vw,72px)] leading-[1.05] mb-8" style={{ fontFamily: "Georgia, serif", color: "#2C1810" }}>
               Professional design <br className="hidden sm:block" />
               <span style={{ color: "#C4623A", fontStyle: "italic" }}>
                 for your vision.
               </span>
-            </h2>
+            </h1>
             <p className="max-w-2xl mx-auto text-[16px] leading-[1.8]" style={{ color: "#6B5C57" }}>
               We bring professional precision to every space, ensuring your project is handled with expertise, creativity, and absolute attention to detail.
             </p>

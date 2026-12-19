@@ -18,7 +18,6 @@ export interface SEOProps {
   image?: string;
   keywords?: string;
   schema?: Record<string, unknown>;
-  injectH1?: boolean;
   noindex?: boolean;
   datePublished?: string;
   dateModified?: string;
@@ -37,7 +36,6 @@ export interface ResolvedSEO {
   image: string;
   name: string;
   noindex: boolean;
-  injectH1: boolean;
   schema: Record<string, unknown>;
 }
 
@@ -52,7 +50,6 @@ export function resolveSEO(pathname: string, props: SEOProps = {}): ResolvedSEO 
     image,
     keywords,
     schema,
-    injectH1 = true,
     noindex = false,
     datePublished,
     dateModified,
@@ -141,7 +138,6 @@ export function resolveSEO(pathname: string, props: SEOProps = {}): ResolvedSEO 
     image: finalImage,
     name,
     noindex,
-    injectH1,
     schema: schema || defaultSchema,
   };
 }

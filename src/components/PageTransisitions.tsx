@@ -126,7 +126,7 @@ const PageTransition: React.FC = () => {
       <main className="min-h-screen flex items-center justify-center bg-[#f7f4ee]">
         <button
           onClick={handleToggle}
-          className="bg-[#ff7043] text-white px-8 py-3 rounded-full font-semibold tracking-wide hover:bg-[#4a1c13] transition-colors duration-300 active:scale-95"
+          className="bg-[#ff7043] text-white px-8 py-3 rounded-[0.8rem] font-semibold tracking-wide hover:bg-[#4a1c13] transition-colors duration-300 active:scale-95"
         >
           Toggle Page Transition
         </button>

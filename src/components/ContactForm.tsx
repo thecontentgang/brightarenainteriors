@@ -191,7 +191,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="mt-4 bg-[#4a1c13] text-white py-5 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-[#ff7043] transition-colors duration-500 w-full md:w-auto md:px-12 self-start disabled:opacity-70 disabled:cursor-not-allowed"
+          className="mt-4 bg-[#4a1c13] text-white py-5 rounded-[0.8rem] text-xs font-bold tracking-widest uppercase hover:bg-[#ff7043] transition-colors duration-500 w-full md:w-auto md:px-12 self-start disabled:opacity-70 disabled:cursor-not-allowed"
         >
           {status === "sending" ? "Sending Inquiry..." : "Send Inquiry"}
         </button>

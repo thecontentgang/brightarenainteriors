@@ -19,7 +19,7 @@ const PhilosophySection: React.FC = () => {
 
     return (
         // Reduced from 150vh to 120vh to match the shorter text length
-        <section ref={containerRef} className="relative w-full h-[120vh] bg-[#f7f4ee] antialiased">
+        <section ref={containerRef} className="relative w-full h-[120vh] bg-[#FAF9F6] antialiased">
             
             <div className="sticky top-0 w-full h-screen flex flex-col items-center justify-center px-6 md:px-12">
                 

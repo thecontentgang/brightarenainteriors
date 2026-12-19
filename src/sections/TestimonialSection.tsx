@@ -183,7 +183,7 @@ const ScatteredTestimonials: React.FC = () => {
   }, [selectedId]);
 
   return (
-    <section className="relative w-full min-h-[90vh] bg-[#f7f4ee] py-16 md:py-24 px-4 flex flex-col items-center overflow-hidden">
+    <section className="relative w-full min-h-[90vh] bg-[#FAF9F6] py-16 md:py-24 px-4 flex flex-col items-center overflow-hidden">
       {/* Header & Interactive Filters */}
       <div className="relative z-10 text-center flex flex-col items-center w-full max-w-4xl mx-auto">
         <motion.h2
@@ -257,8 +257,10 @@ const ScatteredTestimonials: React.FC = () => {
                   <>
                     {testimonial.type === "video" ? (
                       <img
-                        src={`https://img.youtube.com/vi/${testimonial.videoId}/maxresdefault.jpg`}
+                        src={`https://img.youtube.com/vi/${testimonial.videoId}/hqdefault.jpg`}
                         alt={testimonial.name}
+                        loading="lazy"
+                        decoding="async"
                         draggable={false}
                         className="absolute inset-0 w-full h-full object-cover rounded-xl md:rounded-full group-hover:scale-110 transition-transform duration-500"
                       />
@@ -266,6 +268,8 @@ const ScatteredTestimonials: React.FC = () => {
                       <img
                         src={testimonial.thumbnailUrl}
                         alt={testimonial.name}
+                        loading="lazy"
+                        decoding="async"
                         draggable={false}
                         className="absolute inset-0 w-full h-full object-cover rounded-xl md:rounded-full group-hover:scale-110 transition-transform duration-500"
                       />
@@ -286,6 +290,8 @@ const ScatteredTestimonials: React.FC = () => {
                   <img
                     src={testimonial.avatarUrl}
                     alt={testimonial.name}
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                     className="absolute inset-0 w-full h-full object-cover rounded-xl md:rounded-full group-hover:scale-110 transition-transform duration-500"
                   />
@@ -380,6 +386,7 @@ const ScatteredTestimonials: React.FC = () => {
                           <img
                             src={selectedTestimonial.avatarUrl}
                             alt={selectedTestimonial.name}
+                            loading="lazy"
                             className="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover shadow-xl border-4 border-white"
                           />
                           <div className="absolute -bottom-2 -right-2 bg-white p-2 rounded-full shadow-md flex items-center justify-center">

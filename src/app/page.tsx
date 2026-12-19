@@ -10,7 +10,6 @@ const seo: SEOProps = {
   keywords: "Interior Designers Hyderabad, Luxury Interior Designers, Home Interior Design, Office Interiors, Commercial Interior Designers, Residential Interior Designers, Modular Kitchen Designers",
   url: "https://www.brightarenainteriors.com/",
   // The hero renders a visible <h1>; skip the hidden one.
-  injectH1: false,
 };
 
 export const metadata: Metadata = buildMetadata(path, seo);

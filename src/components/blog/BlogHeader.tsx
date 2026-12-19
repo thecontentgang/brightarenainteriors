@@ -44,14 +44,14 @@ export default function BlogHeader({ category, readTime, title, author, date, ar
           </span>
         </motion.div>
 
-        <motion.h2
+        <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
           className="text-[clamp(36px,6vw,80px)] leading-[1.05] tracking-tight font-primary max-w-4xl mx-auto mb-10"
         >
           {title}
-        </motion.h2>
+        </motion.h1>
 
         <motion.div
           initial={{ opacity: 0 }}

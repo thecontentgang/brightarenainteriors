@@ -21,12 +21,11 @@ const pClass = "text-[#4a1c13]/80 text-[16px] md:text-lg leading-relaxed";
 const leadClass = "text-[#4a1c13] text-lg md:text-xl leading-relaxed font-medium";
 const sectionClass = "max-w-[1100px] mx-auto px-6 md:px-12 py-10 md:py-14";
 const stack = "flex flex-col gap-5 max-w-3xl mt-6";
-const eyebrow = "text-[#ff7043] text-xs font-bold tracking-[0.25em] uppercase mb-3";
 const card = "bg-white rounded-[2rem] border border-[#4a1c13]/5 shadow-sm p-6 md:p-8";
 const primaryBtn =
-  "bg-[#ff7043] text-white px-7 py-4 rounded-2xl text-xs font-bold tracking-widest uppercase shadow-lg shadow-[#ff7043]/20 text-center transition-colors hover:bg-[#ffc107] hover:text-[#4a1c13] active:scale-95 touch-manipulation";
+  "bg-[#ff7043] text-white px-7 py-4 rounded-[0.8rem] text-xs font-bold tracking-widest uppercase shadow-lg shadow-[#ff7043]/20 text-center transition-colors hover:bg-[#ffc107] hover:text-[#4a1c13] active:scale-95 touch-manipulation";
 const secondaryBtn =
-  "border border-[#4a1c13]/30 text-[#4a1c13] px-7 py-4 rounded-2xl text-xs font-bold tracking-widest uppercase text-center transition-colors hover:bg-[#4a1c13]/5 active:scale-95 touch-manipulation";
+  "border border-[#4a1c13]/30 text-[#4a1c13] px-7 py-4 rounded-[0.8rem] text-xs font-bold tracking-widest uppercase text-center transition-colors hover:bg-[#4a1c13]/5 active:scale-95 touch-manipulation";
 
 type Item = [string, string];
 
@@ -197,7 +196,6 @@ export default function LuxuryPage() {
         </header>
 
         <section aria-labelledby="lux-means" className={sectionClass}>
-          <p className={eyebrow}>The approach</p>
           <h2 id="lux-means" className={h2Class}>What Luxury Interior Design in Hyderabad Really Means</h2>
           <div className="max-w-3xl mt-6"><ReadMore collapsed={190}><div className="flex flex-col gap-5">
             <p className={pClass}>Luxury interior design is a tailored approach to planning, proportion, materials, lighting and craftsmanship, shaped around how a household actually lives. It is defined by the quality of decisions and detailing, not by how many expensive objects fill a room. A luxury home should feel effortless to use and distinctive to the people who live in it.</p>
@@ -209,7 +207,6 @@ export default function LuxuryPage() {
         </section>
 
         <section aria-labelledby="lux-homes" className={sectionClass}>
-          <p className={eyebrow}>Property types</p>
           <h2 id="lux-homes" className={h2Class}>Luxury Homes We Design in Hyderabad</h2>
           <p className={pClass + " max-w-3xl mt-6"}>As luxury home interior designers in Hyderabad, Bright Arena Interiors designs villas and bungalows, penthouses, premium apartments and full-home renovations. Each property type brings different spatial, structural and lifestyle demands, so planning priorities, detailing and site coordination change from one home to the next.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 mt-8 items-start">
@@ -248,7 +245,6 @@ export default function LuxuryPage() {
         </section>
 
         <section aria-labelledby="lux-services" className={sectionClass}>
-          <p className={eyebrow}>What we do</p>
           <h2 id="lux-services" className={h2Class}>Bespoke Design Services</h2>
           <p className={pClass + " max-w-3xl mt-6"}>Our luxury interior design services in Hyderabad cover space planning, material palettes, lighting, joinery, kitchens, wardrobes and the principal living spaces, bedrooms and bathrooms of your home. Final deliverables vary by property, brief and signed scope, and are agreed clearly before work begins.</p>
           <Bullets items={bespokeServices} />
@@ -256,7 +252,6 @@ export default function LuxuryPage() {
         </section>
 
         <section aria-labelledby="lux-styles" className={sectionClass}>
-          <p className={eyebrow}>Style</p>
           <h2 id="lux-styles" className={h2Class}>Design Styles and Personal Expression</h2>
           <p className={pClass + " max-w-3xl mt-6"}>Luxury interiors do not follow a single style. Bright Arena Interiors works with modern luxury, contemporary, minimalist luxury and warm, wood-led approaches, treating each as a direction shaped by the client’s taste, family and home rather than a catalogue look to be copied.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 mt-8">
@@ -270,7 +265,6 @@ export default function LuxuryPage() {
         </section>
 
         <section aria-labelledby="lux-process" className={sectionClass}>
-          <p className={eyebrow}>Process</p>
           <h2 id="lux-process" className={h2Class}>From Brief to Handover</h2>
           <div className="max-w-3xl mt-6"><ReadMore collapsed={120}><div className="flex flex-col gap-5">
             <p className={pClass}>Our luxury design process runs from the first consultation to styling and handover in clear, documented stages. You know what is being decided at each step, what you will receive and what approval is needed to move forward. Exact deliverables depend on the scope signed for your project.</p>
@@ -295,7 +289,6 @@ export default function LuxuryPage() {
         </section>
 
         <section aria-labelledby="lux-featured" className={sectionClass}>
-          <p className={eyebrow}>Portfolio</p>
           <h2 id="lux-featured" className={h2Class}>Featured Luxury Projects</h2>
           <div className={stack}>
             <p className={pClass}>Our featured projects show how a brief becomes a built home. Open any project to see its scope and design notes, so you can judge our work on evidence rather than adjectives.</p>
@@ -322,7 +315,6 @@ export default function LuxuryPage() {
         </section>
 
         <section aria-labelledby="lux-materials" className={sectionClass}>
-          <p className={eyebrow}>Materials</p>
           <h2 id="lux-materials" className={h2Class}>Materials and Detailing in Luxury Home Interiors</h2>
           <p className={pClass + " max-w-3xl mt-6"}>Bright Arena Interiors chooses materials for how they perform, age and are maintained as much as for how they look. Timber, veneer, stone, metal, textiles, lighting and hardware are matched to how each space is used, so a finish that looks beautiful at handover stays that way.</p>
           <Bullets items={materials} />
@@ -330,7 +322,6 @@ export default function LuxuryPage() {
         </section>
 
         <section aria-labelledby="lux-cost" className={sectionClass}>
-          <p className={eyebrow}>Investment</p>
           <h2 id="lux-cost" className={h2Class}>Luxury Interior Cost in Hyderabad</h2>
           <div className="max-w-3xl mt-6"><ReadMore collapsed={150}><div className="flex flex-col gap-5">
             <p className={pClass}>The luxury interior design cost in Hyderabad depends on the project, not a fixed rate. Property size, civil work, finish level, custom furniture, kitchen and wardrobe scope, lighting, appliances and site conditions all shape the budget, so a reliable figure is possible only once the scope is defined.</p>
@@ -344,7 +335,6 @@ export default function LuxuryPage() {
         </section>
 
         <section aria-labelledby="lux-why" className={sectionClass}>
-          <p className={eyebrow}>Why us</p>
           <h2 id="lux-why" className={h2Class}>Why Choose Bright Arena Interiors</h2>
           <div className="max-w-3xl mt-6"><ReadMore collapsed={150}><div className="flex flex-col gap-5">
             <p className={pClass}>Bright Arena Interiors is a luxury interior design company in Hyderabad that works from a clear process, a documented scope and careful site coordination. You can validate that fit yourself by asking to see completed projects, meeting the principal designer and reviewing how scope, specifications and approvals are documented.</p>
@@ -369,13 +359,11 @@ export default function LuxuryPage() {
         </section>
 
         <section aria-labelledby="lux-areas" className={sectionClass}>
-          <p className={eyebrow}>Coverage</p>
           <h2 id="lux-areas" className={h2Class}>Luxury Home Service Areas in Hyderabad</h2>
           <p className={pClass + " max-w-3xl mt-6"}>We design luxury homes across Hyderabad, from established neighbourhoods such as Jubilee Hills and Banjara Hills to newer premium communities in Gachibowli, Kokapet and the Financial District. Luxury home interiors in Hyderabad vary by locality: a gated villa community, a high-rise tower and an older independent bungalow each bring different access, approvals and design opportunities, and we plan for them accordingly.</p>
         </section>
 
         <section aria-labelledby="lux-faq" className={sectionClass}>
-          <p className={eyebrow}>Questions</p>
           <h2 id="lux-faq" className={h2Class}>Luxury Interior Designers in Hyderabad: Frequently Asked Questions</h2>
           <div className="max-w-3xl mt-8 flex flex-col gap-3">
             {faqs.map(([q, a], idx) => (
@@ -391,7 +379,6 @@ export default function LuxuryPage() {
         </section>
 
         <section aria-labelledby="lux-book" className={sectionClass}>
-          <p className={eyebrow}>Next step</p>
           <h2 id="lux-book" className={h2Class}>Book a Luxury Design Consultation</h2>
           <div className={stack}>
             <p className={pClass}>If you are ready to speak with luxury interior designers in Hyderabad who will plan your home with care, share a few details about your property and we will take it from there. Tell us the property type, locality, approximate area, project stage, move-in target and, if you have it, your floor plan. Choose an in-person, video or phone consultation. Sharing a budget is optional.</p>

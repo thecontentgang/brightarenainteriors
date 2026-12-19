@@ -20,9 +20,6 @@ export default function NextPostCTA({ title, slug }: NextPostCTAProps) {
         viewport={{ once: true }}
         className="flex flex-col items-center text-center"
       >
-        <p className="text-[#ff7043] text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold mb-6">
-          Read Next
-        </p>
         <h3 className="text-[#4a1c13] text-3xl md:text-5xl lg:text-6xl font-primary leading-tight tracking-tight max-w-3xl mb-12 hover:text-[#ff7043] transition-colors duration-500">
           <Link href={`/blogs/${slug}/`}>
             {title}
@@ -31,7 +28,7 @@ export default function NextPostCTA({ title, slug }: NextPostCTAProps) {
 
         <Link
           href={`/blogs/${slug}/`}
-          className="group flex items-center gap-4 bg-[#4a1c13] text-white px-8 py-5 rounded-full text-xs uppercase tracking-widest font-bold hover:bg-[#ff7043] transition-colors duration-500"
+          className="group flex items-center gap-4 bg-[#4a1c13] text-white px-8 py-5 rounded-[0.8rem] text-xs uppercase tracking-widest font-bold hover:bg-[#ff7043] transition-colors duration-500"
         >
           Continue Reading
           <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white transition-colors duration-500">

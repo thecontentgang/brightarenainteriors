@@ -26,15 +26,11 @@ const ProcessSection: React.FC = () => {
 
   return (
     <>
-      <section className="relative bg-[#f7f4ee] antialiased py-16 md:py-24 overflow-hidden">
+      <section className="relative bg-[#FAF9F6] antialiased py-16 md:py-24 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-5 md:px-12">
           <div className="text-center mb-12 md:mb-16">
-            <p className="inline-flex items-center gap-2 text-eyebrow font-semibold uppercase tracking-[0.3em] text-[#8c6b63] mb-3 md:mb-4">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#ff7043]" />
-              From concept to completion
-            </p>
             <h2 className="text-[#4a1c13] font-primary text-heading leading-[1.05] tracking-tight">
-              Our interior design <span className="text-[#ff7043] italic">process.</span>
+              Our interior design <span className="italic">process.</span>
             </h2>
             <p className="mt-3 md:mt-4 mx-auto max-w-2xl text-[#4a1c13]/70 text-lead leading-relaxed">
               Know what to discuss and expect as we plan your space together.

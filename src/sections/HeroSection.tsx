@@ -43,12 +43,12 @@ const MinimalHero: React.FC = () => {
   preload(POSTER_SRC, { as: "image", fetchPriority: "high" });
 
   // ---------------------------------------------------------------
-  // 1. LENIS — smooth scroll (one shared instance, see src/lib/smoothScroll.ts)
+  // 1. LENIS: smooth scroll (one shared instance, see src/lib/smoothScroll.ts)
   // ---------------------------------------------------------------
   useSmoothScroll();
 
   // ---------------------------------------------------------------
-  // 2. GSAP SCROLLTRIGGER — animations
+  // 2. GSAP SCROLLTRIGGER: animations
   // ---------------------------------------------------------------
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -187,10 +187,6 @@ const MinimalHero: React.FC = () => {
           ref={headingRef}
           className="absolute top-0 left-0 w-full h-[40dvh] flex items-center justify-center pt-18 px-4 md:px-8 z-0 opacity-0 transform-gpu"
         >
-          <h2 className="sr-only">
-            Dream Big. Experience Exceptional Design. Live in Comfort.
-          </h2>
-
           <div className="grid grid-cols-2 gap-y-6 w-full md:w-auto md:flex md:flex-nowrap items-start justify-center md:gap-16 text-center">
             <div className="flex flex-col items-center order-1 md:order-none col-span-1" aria-hidden="true">
               <h2 className="font-primary text-[#4a1c13] text-[clamp(40px,9vw,56px)] md:text-[clamp(52px,6vw,80px)] lg:text-[clamp(64px,5vw,96px)] leading-none">

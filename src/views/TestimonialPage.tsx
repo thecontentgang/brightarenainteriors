@@ -180,10 +180,10 @@ const Testimonials: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: smoothEase }}
         >
-          <h2 className="text-[clamp(36px,5vw,64px)] leading-[1.1] mb-6 pt-6 text-[#4a1c13] font-primary font-light">
+          <h1 className="text-[clamp(36px,5vw,64px)] leading-[1.1] mb-6 pt-6 text-[#4a1c13] font-primary font-light">
             Don&apos;t just take our <br className="hidden sm:block" />
             <span className="text-[#C4623A] italic">word for it.</span>
-          </h2>
+          </h1>
           <p className="max-w-2xl mx-auto text-[16px] leading-[1.8] text-[#6B5C57]">
             Watch and read what our clients have to say about their experience working with us to bring their dream spaces to life.
           </p>
@@ -397,7 +397,7 @@ const Testimonials: React.FC = () => {
               whileHover={{ scale: 1.05, backgroundColor: "#e65a2d" }}
               whileTap={{ scale: 0.95 }}
               transition={{ duration: 0.3, ease: smoothEase }}
-              className="bg-[#ff7043] text-white px-8 py-4 rounded-full text-[15px] font-bold tracking-wide shadow-lg shadow-[#ff7043]/30"
+              className="bg-[#ff7043] text-white px-8 py-4 rounded-[0.8rem] text-[15px] font-bold tracking-wide shadow-lg shadow-[#ff7043]/30"
             >
               Start Your Project
             </motion.button>

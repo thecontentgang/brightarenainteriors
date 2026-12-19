@@ -61,7 +61,7 @@ const stats = [
 
 const TrustedBy = () => {
   return (
-    <section className="relative overflow-hidden bg-[#FAF7F2] py-24 md:py-32">
+    <section className="relative overflow-hidden bg-[#FAF9F6] py-24 md:py-32">
       
       {/* BACKGROUND PATTERN */}
       <div className="absolute inset-0 pointer-events-none">
@@ -76,25 +76,12 @@ const TrustedBy = () => {
           }}
         />
         {/* Soft edge fades to blend with adjoining sections */}
-        <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-[#FAF7F2] to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-[#FAF7F2] to-transparent" />
+        <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-[#FAF9F6] to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-[#FAF9F6] to-transparent" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         
-        {/* EYEBROW */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: smoothEase }}
-          viewport={{ once: true }}
-          className="flex justify-center mb-6"
-        >
-          <span className="text-eyebrow font-semibold tracking-[0.3em] text-[#FF7043] uppercase">
-            A Legacy of Trust
-          </span>
-        </motion.div>
-
         {/* HEADING */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -106,7 +93,7 @@ const TrustedBy = () => {
           <h2 className="font-primary text-heading leading-[1.1] text-[#4A1C13]">
             Designed for
             <br />
-            <span className="text-[#FF7043]">Exceptional Living</span>
+            <span>Exceptional Living</span>
           </h2>
           <p className="max-w-3xl mx-auto mt-8 text-[#6E5A52] leading-8 text-lead font-light">
             Every home tells a story. We&apos;ve had the privilege of crafting interiors
@@ -138,8 +125,8 @@ const TrustedBy = () => {
         {/* CAROUSEL WRAPPER */}
         <div className="relative mt-12 md:mt-16">
           {/* Edge fades for the marquee */}
-          <div className="absolute left-0 top-0 z-20 h-full w-24 md:w-48 bg-gradient-to-r from-[#FAF7F2] to-transparent pointer-events-none" />
-          <div className="absolute right-0 top-0 z-20 h-full w-24 md:w-48 bg-gradient-to-l from-[#FAF7F2] to-transparent pointer-events-none" />
+          <div className="absolute left-0 top-0 z-20 h-full w-24 md:w-48 bg-gradient-to-r from-[#FAF9F6] to-transparent pointer-events-none" />
+          <div className="absolute right-0 top-0 z-20 h-full w-24 md:w-48 bg-gradient-to-l from-[#FAF9F6] to-transparent pointer-events-none" />
 
           {/* ROW 1 */}
           <div className="relative overflow-hidden py-4">
@@ -151,10 +138,11 @@ const TrustedBy = () => {
               {row1.map((logo, index) => (
                 <div
                   key={index}
-                  className="group relative mx-4 w-[180px] h-[130px] rounded-2xl bg-[#F4EDDB] border border-[#E6D8C7] shadow-sm hover:shadow-xl transition-all duration-500 flex items-center justify-center hover:-translate-y-2 overflow-hidden flex-shrink-0 cursor-pointer"
+                  className="group relative mx-2 md:mx-4 w-[110px] h-[80px] md:w-[180px] md:h-[130px] rounded-xl md:rounded-2xl bg-[#F4EDDB] border border-[#E6D8C7] shadow-sm hover:shadow-xl transition-all duration-500 flex items-center justify-center hover:-translate-y-2 overflow-hidden flex-shrink-0 cursor-pointer"
                 >
                   <img
-                    {...responsiveImage(logo, "117px")}
+                    {...responsiveImage(logo, "(min-width: 768px) 117px, 72px")}
+                    loading="lazy"
                     fetchPriority="low"
                     decoding="async"
                     alt={logoName(logo)}
@@ -177,10 +165,11 @@ const TrustedBy = () => {
               {duplicatedRow2.map((logo, index) => (
                 <div
                   key={index}
-                  className="group relative mx-4 w-[180px] h-[130px] rounded-2xl bg-[#F4EDDB] border border-[#E6D8C7] shadow-sm hover:shadow-xl transition-all duration-500 flex items-center justify-center hover:-translate-y-2 overflow-hidden flex-shrink-0 cursor-pointer"
+                  className="group relative mx-2 md:mx-4 w-[110px] h-[80px] md:w-[180px] md:h-[130px] rounded-xl md:rounded-2xl bg-[#F4EDDB] border border-[#E6D8C7] shadow-sm hover:shadow-xl transition-all duration-500 flex items-center justify-center hover:-translate-y-2 overflow-hidden flex-shrink-0 cursor-pointer"
                 >
                   <img
-                    {...responsiveImage(logo, "117px")}
+                    {...responsiveImage(logo, "(min-width: 768px) 117px, 72px")}
+                    loading="lazy"
                     fetchPriority="low"
                     decoding="async"
                     alt={logoName(logo)}

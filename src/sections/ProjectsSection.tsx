@@ -17,7 +17,7 @@ import WarpCarousel, { type WarpProjectCard } from "./WarpCarousel";
  * Only projects with their own hero photo are shown (the restored legacy entries share one placeholder photo).
  */
 
-const STAGE = "#f7f4ee";
+const STAGE = "#FAF9F6";
 
 // Warm, on-brand mesh gradients. They show only until a card's photo has decoded (or if it fails to load).
 const PALETTES: Pick<WarpProjectCard, "mesh" | "glow">[] = [
@@ -60,11 +60,8 @@ export default function ProjectsSection() {
     <section aria-labelledby="projects-heading" className="relative w-full overflow-hidden py-20 md:py-28" style={{ background: STAGE }}>
       {/* Header */}
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20 text-center">
-        <span className="block text-eyebrow font-semibold tracking-[0.3em] text-[#ff7043] uppercase mb-4">
-          Selected Works
-        </span>
         <h2 id="projects-heading" className="font-primary text-heading leading-[1.05] text-[#4a1c13]">
-          Explore our <span className="text-[#ff7043] italic">interior design projects</span>
+          Explore our <span className="italic">interior design projects</span>
         </h2>
       </div>
 
@@ -94,13 +91,13 @@ export default function ProjectsSection() {
           href={current.href ?? "/portfolio/"}
           className="btn btn-primary w-full sm:w-auto"
         >
-          View Project<span className="sr-only">: {current.title}</span>
+          View Project
         </Link>
         <button
           type="button"
           onClick={() => setFormOpen(true)}
           {...talkNowIntent}
-          className="btn btn-outline w-full sm:w-auto"
+          className="btn btn-accent w-full sm:w-auto"
         >
           Book Consultation
         </button>

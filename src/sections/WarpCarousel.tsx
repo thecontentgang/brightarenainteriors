@@ -96,8 +96,9 @@ export const WARP_CAROUSEL_CARDS: WarpProjectCard[] = [
 const CW = 288;
 const CH = 192;
 /** Stage dimensions fitted to the box in stage units. */
-const STAGE_W = 560;
-const STAGE_H = 260;
+// Fitted box is 560 x 260 stage units; divided by 0.9 so the whole ring (cards included) renders 10% smaller.
+const STAGE_W = 560 / 0.9;
+const STAGE_H = 260 / 0.9;
 const CR = 12;
 const FOCAL = 734.103;
 const G = {

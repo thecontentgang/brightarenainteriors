@@ -259,7 +259,7 @@ const Header: React.FC = () => {
                   whileTap={{ scale: 0.95 }}
                   {...talkNowIntent}
                   onClick={() => setIsModalOpen(true)}
-                  className="bg-[#ff7043] text-white px-4 py-2 rounded-full text-[12px] font-bold tracking-wide flex items-center justify-center whitespace-nowrap shadow-sm"
+                  className="bg-[#ff7043] text-white px-4 py-2 rounded-[0.8rem] text-[12px] font-bold tracking-wide flex items-center justify-center whitespace-nowrap shadow-sm"
                 >
                   Talk Now
                 </motion.button>

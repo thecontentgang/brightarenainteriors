@@ -57,54 +57,51 @@ const FaqSection: React.FC = () => {
   return (
     <>
       <JsonLd data={faqSchema} />
-      <section className="relative bg-[#f7f4ee] antialiased py-16 md:py-24">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-12 grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-10 lg:gap-16 items-start">
-          {/* Left: heading + CTA (sticks while the list scrolls on desktop) */}
-          <div className="lg:sticky lg:top-28">
-            <p className="inline-flex items-center gap-2 text-eyebrow font-semibold uppercase tracking-[0.3em] text-[#8c6b63] mb-3 md:mb-4">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#ff7043]" />
-              Good to know
-            </p>
-            <h2 className="text-[#4a1c13] font-primary text-heading leading-[1.05] tracking-tight">
-              Frequently asked <span className="text-[#ff7043] italic">questions.</span>
+      <section className="relative bg-[#FAF9F6] antialiased py-14 md:py-20">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-12">
+          {/* Header: heading left, short note and CTA right */}
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-12">
+            <h2 className="text-[#2a120c] font-primary text-heading leading-[1.05] tracking-tight">
+              Frequently asked questions
             </h2>
-            <p className="mt-4 md:mt-6 max-w-md text-[#4a1c13]/70 text-lead leading-relaxed">
-              Have something specific in mind? Speak with our design team about your property.
-            </p>
-            <button
-              type="button"
-              {...talkNowIntent}
-              onClick={() => setIsModalOpen(true)}
-              className="group btn btn-primary mt-8 w-full sm:w-auto"
-            >
-              Ask Our Designers
-            </button>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center md:flex-col md:items-end lg:flex-row lg:items-center">
+              <p className="max-w-xs text-[#4a1c13]/70 text-[15px] leading-relaxed md:text-right lg:text-left">
+                Something specific in mind? Speak with our design team.
+              </p>
+              <button
+                type="button"
+                {...talkNowIntent}
+                onClick={() => setIsModalOpen(true)}
+                className="btn btn-accent w-full shrink-0 sm:w-auto"
+              >
+                Ask Our Designers
+              </button>
+            </div>
           </div>
 
-          {/* Right: accordion (native <details>, works without JS) */}
+          {/* Two columns of hairline-divided questions on desktop; native <details> works without JS */}
           <motion.div
-            initial={{ opacity: 0, y: 32 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-3"
+            className="mt-8 md:mt-12 grid grid-cols-1 items-start md:grid-cols-2 md:gap-x-12 border-b border-[#4a1c13]/10 md:border-b-0"
           >
-            {FAQS.map(([q, a], idx) => (
-              <details
-                key={q}
-                open={idx === 0}
-                className="group bg-white rounded-2xl border border-[#4a1c13]/5 shadow-sm px-6 py-5 md:px-7 transition-colors open:border-[#ff7043]/30"
-              >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <h3 className="text-[#4a1c13] font-primary text-title leading-tight">{q}</h3>
+            {FAQS.map(([q, a]) => (
+              <details key={q} className="group border-t border-[#4a1c13]/10 md:[&:nth-last-child(-n+2)]:border-b">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 md:py-5 [&::-webkit-details-marker]:hidden">
+                  <h3 className="font-primary text-[#2a120c] text-[17px] md:text-lg leading-snug transition-colors group-hover:text-[#ff7043] group-open:text-[#ff7043]">
+                    {q}
+                  </h3>
                   <span
                     aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ff7043]/10 text-[#ff7043] text-xl transition-all duration-300 group-open:rotate-45 group-open:bg-[#ff7043] group-open:text-white"
+                    className="relative h-7 w-7 shrink-0 rounded-full border border-[#4a1c13]/15 transition-colors duration-300 group-open:border-[#ff7043] group-open:bg-[#ff7043]"
                   >
-                    +
+                    <span className="absolute left-1/2 top-1/2 h-px w-3 -translate-x-1/2 -translate-y-1/2 bg-[#4a1c13] transition-colors group-open:bg-white" />
+                    <span className="absolute left-1/2 top-1/2 h-3 w-px -translate-x-1/2 -translate-y-1/2 bg-[#4a1c13] transition-transform duration-300 group-open:scale-y-0" />
                   </span>
                 </summary>
-                <p className="mt-3 text-[#4a1c13]/75 text-sm md:text-base leading-relaxed">{a}</p>
+                <p className="-mt-1 pb-5 pr-11 text-[#4a1c13]/75 text-sm md:text-[15px] leading-relaxed">{a}</p>
               </details>
             ))}
           </motion.div>

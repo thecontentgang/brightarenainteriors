@@ -25,12 +25,13 @@ interface RevealHeadingProps {
 }
 
 function RevealHeading({ children, className, delay = 0, animateOnLoad = false }: RevealHeadingProps) {
+  const Tag = animateOnLoad ? "h1" : "h2";
   if (!children) return null;
   const lines = children.split("\n");
   let wordIndex = 0;
 
   return (
-    <h2 className={className}>
+    <Tag className={className}>
       {lines.map((line: string, li: number) => (
         <span key={li} className="block">
           {line.split(" ").map((word: string) => {
@@ -52,7 +53,7 @@ function RevealHeading({ children, className, delay = 0, animateOnLoad = false }
           })}
         </span>
       ))}
-    </h2>
+    </Tag>
   );
 }
 
@@ -319,7 +320,7 @@ export default function KondapurInteriorDesignerPage() {
             >
               <Link
                 href="/contact/"
-                className="inline-flex items-center justify-center bg-[#ff7043] text-white px-10 py-5 rounded-xl uppercase tracking-widest text-[13px] font-bold hover:bg-[#f7f4ee] hover:text-[#4a1c13] transition-colors duration-500 whitespace-nowrap shadow-xl"
+                className="inline-flex items-center justify-center bg-[#ff7043] text-white px-10 py-5 rounded-[0.8rem] uppercase tracking-widest text-[13px] font-bold hover:bg-[#f7f4ee] hover:text-[#4a1c13] transition-colors duration-500 whitespace-nowrap shadow-xl"
               >
                 Discuss Your Floor Plan
               </Link>

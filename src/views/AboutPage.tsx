@@ -66,18 +66,14 @@ export default function AboutPage() {
           {/* Hero text */}
           <motion.div initial="hidden" animate="visible" variants={stagger} className="relative z-10 px-6 max-w-4xl mx-auto">
 
-            {/* SEO H1 Tag - Visually Hidden */}
 
 
-            <motion.span variants={fadeUp} className="inline-block text-[#ff7043] tracking-[0.35em] uppercase font-bold text-xs mb-6">
-              Est. 2012 · Hyderabad, India
-            </motion.span>
 
-            {/* Converted visual text to H2 to respect semantic HTML */}
-            <motion.h2 variants={fadeUp} className="text-[clamp(40px,9vw,108px)] leading-[0.92] font-serif text-white mb-8">
+            {/* Page H1 */}
+            <motion.h1 variants={fadeUp} className="text-[clamp(40px,9vw,108px)] leading-[0.92] font-serif text-white mb-8">
               We Design <br />
               <span className="italic text-[#ff7043]">Living Stories.</span>
-            </motion.h2>
+            </motion.h1>
 
             <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/75 max-w-xl mx-auto leading-relaxed">
               Bright Arena Interiors is Hyderabad&apos;s premier luxury design studio
@@ -88,14 +84,14 @@ export default function AboutPage() {
               <a
                 href="#founders"
                 aria-label="Navigate to meet the founders section"
-                className="bg-[#ff7043] text-white px-8 py-3.5 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-[#4a1c13] transition-all duration-300"
+                className="bg-[#ff7043] text-white px-8 py-3.5 rounded-[0.8rem] font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-[#4a1c13] transition-all duration-300"
               >
                 Meet the Founders
               </a>
               <a
                 href="#philosophy"
                 aria-label="Navigate to our design philosophy section"
-                className="border border-white/40 text-white px-8 py-3.5 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-white/10 transition-all duration-300"
+                className="border border-white/40 text-white px-8 py-3.5 rounded-[0.8rem] font-bold uppercase tracking-widest text-xs hover:bg-white/10 transition-all duration-300"
               >
                 Our Story
               </a>
@@ -115,10 +111,7 @@ export default function AboutPage() {
             <div className="grid lg:grid-cols-12 gap-12 items-center">
               {/* Left Content */}
               <motion.div className="lg:col-span-5" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
-                <span className="uppercase tracking-[0.4em] text-[#ff7043] text-xs font-semibold">
-                  About Bright Arena
-                </span>
-                <h2 id="about-heading" className="mt-6 text-5xl md:text-6xl font-serif leading-[1.05]">
+                <h2 id="about-heading" className="text-5xl md:text-6xl font-serif leading-[1.05]">
                   We Design<br />Spaces That<br />Inspire.
                 </h2>
                 <p className="mt-8 text-gray-600 leading-8">
@@ -132,9 +125,9 @@ export default function AboutPage() {
                   thoughtfully crafted interiors.
                 </p>
                 <div className="mt-10 flex flex-wrap gap-4">
-                  <div className="px-5 py-3 rounded-full border border-gray-300 text-sm">Residential</div>
-                  <div className="px-5 py-3 rounded-full border border-gray-300 text-sm">Commercial</div>
-                  <div className="px-5 py-3 rounded-full border border-gray-300 text-sm">Turnkey Projects</div>
+                  <div className="px-5 py-3 rounded-[0.8rem] border border-gray-300 text-sm">Residential</div>
+                  <div className="px-5 py-3 rounded-[0.8rem] border border-gray-300 text-sm">Commercial</div>
+                  <div className="px-5 py-3 rounded-[0.8rem] border border-gray-300 text-sm">Turnkey Projects</div>
                 </div>
               </motion.div>
 
@@ -189,9 +182,6 @@ export default function AboutPage() {
               initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={stagger}
               className="mb-16 md:mb-24"
             >
-              <motion.p variants={fadeUp} className="uppercase tracking-[0.35em] text-[#ff7043] text-xs font-semibold mb-4">
-                Our Leadership
-              </motion.p>
               <motion.h2 id="founders-heading" variants={fadeUp} className="text-[#4a1c13] text-4xl md:text-5xl font-serif leading-tight mb-8">
                 Meet The Founders
               </motion.h2>
@@ -259,10 +249,7 @@ export default function AboutPage() {
         {/* ─── 4. SERVICE PILLARS ─── */}
         <section aria-labelledby="commitments-heading" className="py-24 px-6 max-w-7xl mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={stagger} className="text-center mb-14">
-            <motion.span variants={fadeUp} className="text-[#ff7043] tracking-[0.3em] uppercase font-bold text-xs">
-              What We Stand For
-            </motion.span>
-            <motion.h2 id="commitments-heading" variants={fadeUp} className="text-[clamp(28px,5vw,52px)] font-serif mt-4">
+            <motion.h2 id="commitments-heading" variants={fadeUp} className="text-[clamp(28px,5vw,52px)] font-serif">
               Our Six Commitments
             </motion.h2>
           </motion.div>
@@ -318,10 +305,7 @@ export default function AboutPage() {
           </div>
           <div className="relative z-10 max-w-4xl mx-auto text-center">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={stagger}>
-              <motion.span variants={fadeUp} className="text-[#ff7043] tracking-[0.3em] uppercase font-bold text-xs">
-                Our Philosophy
-              </motion.span>
-              <motion.h2 id="philosophy-heading" variants={fadeUp} className="text-[clamp(28px,5vw,56px)] font-serif text-white mt-5 mb-8 leading-tight">
+              <motion.h2 id="philosophy-heading" variants={fadeUp} className="text-[clamp(28px,5vw,56px)] font-serif text-white mb-8 leading-tight">
                 Unique by Doing. <br className="hidden sm:block" />
                 Not by Saying.
               </motion.h2>
@@ -346,14 +330,14 @@ export default function AboutPage() {
                 <Link
                   href="/contact/"
                   aria-label="Start your interior design project with Bright Arena"
-                  className="bg-[#ff7043] text-white px-10 py-4 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-[#4a1c13] transition-all duration-300"
+                  className="bg-[#ff7043] text-white px-10 py-4 rounded-[0.8rem] font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-[#4a1c13] transition-all duration-300"
                 >
                   Start Your Project
                 </Link>
                 <Link
                   href="/portfolio/"
                   aria-label="View our project portfolio"
-                  className="group relative inline-flex items-center justify-center gap-3 bg-transparent border border-white/40 text-white px-8 py-3.5 rounded-full font-bold uppercase tracking-widest text-xs hover:border-white transition-all duration-300 overflow-hidden"
+                  className="group relative inline-flex items-center justify-center gap-3 bg-transparent border border-white/40 text-white px-8 py-3.5 rounded-[0.8rem] font-bold uppercase tracking-widest text-xs hover:border-white transition-all duration-300 overflow-hidden"
                 >
                   View Projects Portfolio
                 </Link>
@@ -374,10 +358,7 @@ export default function AboutPage() {
               variants={stagger}
               className="text-center mb-16 lg:mb-20"
             >
-              <motion.span variants={fadeUp} className="text-[#ff7043] tracking-[0.3em] uppercase font-bold text-xs">
-                How We Work
-              </motion.span>
-              <motion.h2 id="process-heading" variants={fadeUp} className="text-[clamp(28px,5vw,52px)] font-serif mt-4 text-[#4a1c13]">
+              <motion.h2 id="process-heading" variants={fadeUp} className="text-[clamp(28px,5vw,52px)] font-serif text-[#4a1c13]">
                 The Bright Arena Process
               </motion.h2>
             </motion.div>

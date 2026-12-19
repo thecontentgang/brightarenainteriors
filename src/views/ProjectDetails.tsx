@@ -17,12 +17,13 @@ interface RevealHeadingProps {
 }
 
 function RevealHeading({ children, className, delay = 0, animateOnLoad = false }: RevealHeadingProps) {
+  const Tag = animateOnLoad ? "h1" : "h2";
   if (!children) return null;
   const lines = children.split("\n");
   let wordIndex = 0;
 
   return (
-    <h2 className={className}>
+    <Tag className={className}>
       {lines.map((line: string, li: number) => (
         <span key={li} className="block">
           {line.split(" ").map((word: string) => {
@@ -45,7 +46,7 @@ function RevealHeading({ children, className, delay = 0, animateOnLoad = false }
           })}
         </span>
       ))}
-    </h2>
+    </Tag>
   );
 }
 
@@ -180,7 +181,7 @@ export default function ProjectDetailsPage({ slug }: { slug: string }) {
                 >
                   <Link
                     href="/contact/"
-                    className="inline-block w-full text-center bg-[#4a1c13] text-[#f7f4ee] px-8 py-4 rounded-xl uppercase tracking-widest text-[11px] font-bold hover:bg-[#ff7043] transition-colors duration-500"
+                    className="inline-block w-full text-center bg-[#4a1c13] text-[#f7f4ee] px-8 py-4 rounded-[0.8rem] uppercase tracking-widest text-[11px] font-bold hover:bg-[#ff7043] transition-colors duration-500"
                   >
                     Start Your Project
                   </Link>

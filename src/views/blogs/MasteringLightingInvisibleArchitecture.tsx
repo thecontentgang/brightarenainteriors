@@ -21,7 +21,7 @@ export default function MasteringLightingInvisibleArchitecture() {
   },
   {
     "type": "paragraph",
-    "value": "A masterfully lit room always utilizes a tiered approach: Ambient, Task, and Accent lighting. Ambient is the general wash of light—the baseline. Task lighting is highly localized, allowing you to read or cook. Accent lighting is the drama—it grazes a textured wall or spotlights a piece of art."
+    "value": "A masterfully lit room always utilizes a tiered approach: Ambient, Task, and Accent lighting. Ambient is the general wash of light, the baseline. Task lighting is highly localized, allowing you to read or cook. Accent lighting is the drama: it grazes a textured wall or spotlights a piece of art."
   },
   {
     "type": "image",

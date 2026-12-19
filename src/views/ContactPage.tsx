@@ -31,16 +31,8 @@ export default function ContactPage() {
       
       {/* ── HERO SECTION ── */}
       <header aria-labelledby="contact-heading" className="pt-32 pb-12 md:pt-48 md:pb-16 px-6 md:px-12 lg:px-24 max-w-[1600px] mx-auto text-center flex flex-col items-center">
-        <motion.span 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: smoothEase }}
-          className="text-[#ff7043] text-xs md:text-sm tracking-[0.3em] uppercase font-bold block mb-6"
-        >
-          Get In Touch
-        </motion.span>
         
-        <motion.h2 
+        <motion.h1 
           id="contact-heading"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -49,7 +41,7 @@ export default function ContactPage() {
         >
           Let&apos;s build something <br />
           <span className="italic font-serif text-[#ff7043]">beautiful.</span>
-        </motion.h2>
+        </motion.h1>
       </header>
 
       {/* ── SPLIT CONTENT: INFO & FORM ── */}

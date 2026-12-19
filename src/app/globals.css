@@ -81,7 +81,7 @@
 }
 
 /*
- * Buttons (homepage design system): compact, 8px corners, uppercase, a subtle inner highlight and drop shadow.
+ * Buttons (homepage design system): compact, 0.8rem corners, uppercase, a subtle inner highlight and drop shadow.
  * Pick one variant with `btn`:
  *   btn-primary  dark brown, for light backgrounds
  *   btn-accent   orange, the main call to action
@@ -97,7 +97,7 @@
     gap: 0.5rem;
     padding: 0.875rem 1.75rem;
     border: 1px solid transparent;
-    border-radius: 0.5rem;
+    border-radius: 0.8rem;
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.2;
@@ -161,4 +161,25 @@
       color: #ff7043;
     }
   }
+}
+
+/* Homepage hero entrance. Pure CSS so it plays on first paint, before React hydrates. */
+@keyframes hero-rise {
+  from { transform: translateY(110%) rotate(2deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes hero-fade {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+/* Starts partly open so the LCP photo paints on the first frame. */
+@keyframes hero-window {
+  from { clip-path: inset(35% 6% 0% 6% round 1.25rem); }
+  to { clip-path: inset(0% 0% 0% 0% round 1.25rem); }
+}
+.hero-rise { animation: hero-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: left; }
+.hero-fade { animation: hero-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-window { animation: hero-window 1.4s cubic-bezier(0.76, 0, 0.24, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .hero-fade, .hero-window { animation: none; }
 }

@@ -5,7 +5,7 @@ import { DESCRIPTION, H1, PAGE_URL, TITLE } from "@/views/meta/LuxuryPage.meta";
 import LuxuryPage from "@/views/LuxuryPage";
 
 const path = "/luxury-interior-designers-in-hyderabad/";
-const seo: SEOProps = { title: TITLE, description: DESCRIPTION, h1: H1, url: PAGE_URL, injectH1: false };
+const seo: SEOProps = { title: TITLE, description: DESCRIPTION, h1: H1, url: PAGE_URL };
 
 export const metadata: Metadata = buildMetadata(path, seo);
 

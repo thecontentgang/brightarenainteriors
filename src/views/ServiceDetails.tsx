@@ -28,12 +28,13 @@ interface RevealHeadingProps {
 }
 
 function RevealHeading({ children, className, delay = 0, animateOnLoad = false }: RevealHeadingProps) {
+  const Tag = animateOnLoad ? "h1" : "h2";
   if (!children) return null;
   const lines = children.split("\n");
   let wordIndex = 0;
 
   return (
-    <h2 className={className}>
+    <Tag className={className}>
       {lines.map((line: string, li: number) => (
         <span key={li} className="block">
           {line.split(" ").map((word: string) => {
@@ -55,7 +56,7 @@ function RevealHeading({ children, className, delay = 0, animateOnLoad = false }
           })}
         </span>
       ))}
-    </h2>
+    </Tag>
   );
 }
 
@@ -282,9 +283,6 @@ export default function ServiceDetailsPage({ slug }: { slug: string }) {
         {/* ── WHY CHOOSE US ── */}
         {service.highlights && service.highlights.length > 0 && (
           <section className="max-w-6xl mx-auto px-5 sm:px-8 md:px-12 mb-14 sm:mb-20">
-            <span className="uppercase tracking-[0.2em] text-[10px] font-bold text-[#ff7043] block mb-3 text-center">
-              Why Choose Us
-            </span>
             <h2 className="font-primary text-2xl sm:text-3xl md:text-4xl text-[#4a1c13] text-center mb-8 sm:mb-10 leading-tight">
               The Bright Arena Difference
             </h2>
@@ -310,9 +308,6 @@ export default function ServiceDetailsPage({ slug }: { slug: string }) {
         {/* ── EXAMPLES GALLERY ── */}
         {service.gallery && service.gallery.length > 0 && (
           <section className="max-w-6xl mx-auto px-5 sm:px-8 md:px-12 mb-14 sm:mb-20">
-            <span className="uppercase tracking-[0.2em] text-[10px] font-bold text-[#ff7043] block mb-3 text-center">
-              Our Work
-            </span>
             <h2 className="font-primary text-2xl sm:text-3xl md:text-4xl text-[#4a1c13] text-center mb-8 sm:mb-10 leading-tight">
               Home Interior Examples
             </h2>
@@ -341,9 +336,6 @@ export default function ServiceDetailsPage({ slug }: { slug: string }) {
         {/* ── SHORT FAQS ── */}
         {service.faqs && service.faqs.length > 0 && (
           <section className="max-w-3xl mx-auto px-5 sm:px-8 md:px-12 mb-16 sm:mb-24">
-            <span className="uppercase tracking-[0.2em] text-[10px] font-bold text-[#ff7043] block mb-3 text-center">
-              FAQs
-            </span>
             <h2 className="font-primary text-2xl sm:text-3xl md:text-4xl text-[#4a1c13] text-center mb-8 sm:mb-10 leading-tight">
               Quick Answers
             </h2>
@@ -367,14 +359,7 @@ export default function ServiceDetailsPage({ slug }: { slug: string }) {
         )}
 
         {/* ── DETAILED EXPLANATION ── */}
-        {/* When seoOnlyContent is set, this stays in the DOM for crawlers/AI engines but is visually hidden (sr-only). */}
-        <section
-          className={
-            service.seoOnlyContent
-              ? "sr-only"
-              : "max-w-4xl mx-auto px-5 sm:px-8 md:px-12 mb-16 sm:mb-20"
-          }
-        >
+        <section className="max-w-4xl mx-auto px-5 sm:px-8 md:px-12 mb-16 sm:mb-20">
           {service.description && (
             <RevealHeading
               delay={0.1}

@@ -74,10 +74,10 @@ export default function DesignDetailsPage({ slug }: { slug: string }) {
             
             
 
-            <h2 className="text-[clamp(40px,7vw,96px)] leading-[1.05] tracking-tight font-primary capitalize">
+            <h1 className="text-[clamp(40px,7vw,96px)] leading-[1.05] tracking-tight font-primary capitalize">
               {categoryName} <br />
               <span className="italic text-[#ff7043]">Concepts.</span>
-            </h2>
+            </h1>
           </div>
         </section>
 

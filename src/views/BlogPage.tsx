@@ -22,20 +22,11 @@ export default function BlogPage() {
       {/* ── HERO SECTION ── */}
       <section className="pt-32 pb-16 md:pt-48 md:pb-20 px-6 md:px-12 lg:px-24 max-w-[1600px] mx-auto text-center flex flex-col items-center">
         
-        {/* SEO H1 Tag - Visually Hidden */}
         
 
-        <motion.span 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: smoothEase }}
-          className="text-[#ff7043] text-xs md:text-sm tracking-[0.3em] uppercase font-bold block mb-6"
-        >
-          Insights & Inspiration
-        </motion.span>
         
-        {/* Converted visual text to H2 to respect semantic HTML */}
-        <motion.h2 
+        {/* Page H1 */}
+        <motion.h1 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: smoothEase, delay: 0.1 }}
@@ -43,7 +34,7 @@ export default function BlogPage() {
         >
           The Design <br />
           <span className="italic font-serif text-[#ff7043]">Journal.</span>
-        </motion.h2>
+        </motion.h1>
       </section>
 
       {/* ── FEATURED POST ── */}

@@ -64,16 +64,8 @@ export default function PortfolioPage() {
 
 
 
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: smoothEase }}
-            className="text-[#ff7043] text-xs tracking-[0.3em] uppercase font-bold mb-6 pt-6"
-          >
-            Selected Works
-          </motion.p>
 
-          <motion.h2
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: smoothEase }}
@@ -81,7 +73,7 @@ export default function PortfolioPage() {
           >
             Designing spaces with <br />
             <span className="italic font-serif text-[#ff7043]">purpose.</span>
-          </motion.h2>
+          </motion.h1>
         </header>
 
         {/* ── 2x2 GRID ── */}

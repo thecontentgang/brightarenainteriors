@@ -24,31 +24,19 @@ const cardVariants: Variants = {
 
 const DesignInspirationSection: React.FC = () => {
   return (
-    <section className="relative bg-[#f7f4ee] antialiased py-16 md:py-24">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-12">
-        {/* Header: title left, intro + link right */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-end mb-10 md:mb-14">
-          <div>
-            <p className="inline-flex items-center gap-2 text-eyebrow font-semibold uppercase tracking-[0.3em] text-[#8c6b63] mb-3 md:mb-4">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#ff7043]" />
-              Design inspiration
-            </p>
-            <h2 className="text-[#4a1c13] font-primary text-heading leading-[1.05] tracking-tight">
-              Design ideas for <span className="text-[#ff7043] italic">every space.</span>
-            </h2>
-          </div>
-
-          <div className="flex flex-col gap-6 lg:items-start">
-            <p className="text-[#4a1c13]/75 text-lead leading-relaxed max-w-lg">
-              Explore ideas for apartments, villas and independent homes by the rooms that matter most.
-            </p>
-            <Link
-              href="/designs/"
-              className="group btn btn-primary w-full sm:w-auto"
-            >
-              Explore Design Collections
-            </Link>
-          </div>
+    <section className="relative bg-[#FAF9F6] antialiased py-16 md:py-24">
+      {/* Desktop: copy on the left, three compact cards on the right. Phones: copy, then a swipeable row. */}
+      <div className="max-w-[1400px] mx-auto px-5 md:px-12 grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 lg:gap-16 items-center">
+        <div>
+          <h2 className="text-[#4a1c13] font-primary text-heading leading-[1.05] tracking-tight">
+            Design ideas for every space.
+          </h2>
+          <p className="mt-4 md:mt-6 text-[#4a1c13]/75 text-lead leading-relaxed max-w-md">
+            Explore ideas for apartments, villas and independent homes by the rooms that matter most.
+          </p>
+          <Link href="/designs/" className="btn btn-primary mt-6 md:mt-8 w-full sm:w-auto">
+            Explore Design Collections
+          </Link>
         </div>
 
         <motion.ul
@@ -56,33 +44,25 @@ const DesignInspirationSection: React.FC = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6"
+          className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 md:gap-5"
         >
           {ROOMS.map((room) => (
             <motion.li key={room.slug} variants={cardVariants}>
-              <Link
-                href={`/designs/${room.slug}/`}
-                className="relative block aspect-[3/4] bg-[#2a110b] rounded-[1.5rem] md:rounded-[1.75rem] overflow-hidden group shadow-xl"
-              >
-                <img
-                  {...responsiveImage(room.image, "(min-width: 640px) 33vw, 100vw")}
-                  loading="lazy"
-                  decoding="async"
-                  alt={`${room.label} interior design`}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-110"
-                />
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-
-                <div className="absolute bottom-0 left-0 w-full p-6 md:p-8 flex items-end justify-between gap-4">
-                  <h3 className="text-white text-title font-primary tracking-tight drop-shadow-lg">
+              <Link href={`/designs/${room.slug}/`} className="group flex items-center gap-4 rounded-[1.25rem] border border-[#4a1c13]/10 bg-white p-2 pr-4 sm:block sm:border-0 sm:bg-transparent sm:p-0 outline-none">
+                <div className="relative w-20 shrink-0 aspect-square overflow-hidden rounded-[0.9rem] sm:w-auto sm:aspect-[4/5] sm:rounded-[1.25rem] bg-[#e9e2d8] shadow-[0_20px_40px_-24px_rgba(42,18,12,0.45)]">
+                  <img
+                    {...responsiveImage(room.image, "(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 80px")}
+                    loading="lazy"
+                    decoding="async"
+                    alt={`${room.label} interior design`}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 items-center justify-between gap-3 sm:mt-3">
+                  <h3 className="font-primary text-[#2a120c] text-lg md:text-xl tracking-tight group-hover:text-[#ff7043] group-focus-visible:text-[#ff7043] transition-colors">
                     {room.label}
                   </h3>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/30 text-white transition-all duration-300 group-hover:bg-[#ff7043] group-hover:border-[#ff7043] group-hover:rotate-45"
-                  >
-                    ↗
-                  </span>
+                  <span className="text-sm text-[#4a1c13]/60 transition-colors group-hover:text-[#ff7043]">View ideas</span>
                 </div>
               </Link>
             </motion.li>

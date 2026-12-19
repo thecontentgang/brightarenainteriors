@@ -16,7 +16,6 @@ export interface ServiceItem {
   workingHours?: string;
   benefits?: string[];
   /** Keep the detailed content in the DOM for SEO/AEO/GEO but hide it visually. */
-  seoOnlyContent?: boolean;
   /** Visible stat strip shown right after the hero image. */
   stats?: { value: string; label: string }[];
   /** "Why choose us" points shown after the stats strip. */
@@ -38,7 +37,6 @@ export const servicesData: ServiceItem[] = [
   {
     id: 1,
     slug: "home-interior-designs-hyderabad",
-    seoOnlyContent: true,
     title: "Home Interior Design",
     heroTitle: "Designing Dream Homes to Build Memories",
     subtitle: "India’s best interior design services for 3BHK, 4BHK, and Villa Projects.",
@@ -218,7 +216,6 @@ Share the property details, floor plan if available, number of rooms, broad desi
   {
     id: 2,
     slug: "commercial-interior-designers-in-hyderabad",
-    seoOnlyContent: true,
     title: "Commercial Interior Design",
     heroTitle: "Transforming Commercial Spaces with Purpose",
     subtitle: "Premium commercial interiors designed for modern businesses and customer experiences.",
@@ -383,7 +380,6 @@ Share the property location, approximate area, business type, floor plan if avai
   {
     id: 3,
     slug: "office-interior-designers-in-hyderabad",
-    seoOnlyContent: true,
     title: "Office Interior Design",
     heroTitle: "Workspaces Designed for Productivity & Creativity",
     subtitle: "Modern office interiors that balance innovation, comfort, and brand identity.",
@@ -573,7 +569,6 @@ Look beyond portfolio photographs. Assess relevant office experience, planning a
   {
     id: 4,
     slug: "2d-3d-interior-design-services-in-hyderabad",
-    seoOnlyContent: true,
     title: "2D & 3D Virtual Design",
     heroTitle: "Visualize Your Dream Space Before Execution",
     subtitle: "Immersive 2D planning and realistic 3D rendering services for modern interiors.",

@@ -21,12 +21,11 @@ const pClass = "text-[#4a1c13]/80 text-[16px] md:text-lg leading-relaxed";
 const leadClass = "text-[#4a1c13] text-lg md:text-xl leading-relaxed font-medium";
 const sectionClass = "max-w-[1100px] mx-auto px-6 md:px-12 py-10 md:py-14";
 const stack = "flex flex-col gap-5 max-w-3xl mt-6";
-const eyebrow = "text-[#ff7043] text-xs font-bold tracking-[0.25em] uppercase mb-3";
 const card = "bg-white rounded-[2rem] border border-[#4a1c13]/5 shadow-sm p-6 md:p-8";
 const primaryBtn =
-  "bg-[#ff7043] text-white px-7 py-4 rounded-2xl text-xs font-bold tracking-widest uppercase shadow-lg shadow-[#ff7043]/20 text-center transition-colors hover:bg-[#ffc107] hover:text-[#4a1c13] active:scale-95 touch-manipulation";
+  "bg-[#ff7043] text-white px-7 py-4 rounded-[0.8rem] text-xs font-bold tracking-widest uppercase shadow-lg shadow-[#ff7043]/20 text-center transition-colors hover:bg-[#ffc107] hover:text-[#4a1c13] active:scale-95 touch-manipulation";
 const secondaryBtn =
-  "border border-[#4a1c13]/30 text-[#4a1c13] px-7 py-4 rounded-2xl text-xs font-bold tracking-widest uppercase text-center transition-colors hover:bg-[#4a1c13]/5 active:scale-95 touch-manipulation";
+  "border border-[#4a1c13]/30 text-[#4a1c13] px-7 py-4 rounded-[0.8rem] text-xs font-bold tracking-widest uppercase text-center transition-colors hover:bg-[#4a1c13]/5 active:scale-95 touch-manipulation";
 
 type Item = [string, string];
 
@@ -155,7 +154,6 @@ export default function TopInteriorDesignerPage() {
 
         {/* 2. Services at a glance */}
         <section aria-labelledby="top-services" className={sectionClass}>
-          <p className={eyebrow}>Services</p>
           <h2 id="top-services" className={h2Class}>Interior Design Services in Hyderabad for Every Kind of Space</h2>
           <p className={pClass + " max-w-3xl mt-6"}>Bright Arena Interiors offers home, luxury, office and commercial interior design alongside 2D and 3D planning. If you are comparing top interior designers in Hyderabad, start by picking the service that matches your project, or tell us about your space and we will point you to the right starting point.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 mt-8">
@@ -172,7 +170,6 @@ export default function TopInteriorDesignerPage() {
 
         {/* 3. How to choose */}
         <section aria-labelledby="top-choose" className={sectionClass}>
-          <p className={eyebrow}>Choosing a designer</p>
           <h2 id="top-choose" className={h2Class}>How to Choose a Top Interior Designer in Hyderabad</h2>
           <div className={stack}>
             <p className={leadClass}>The most reliable way to choose among top interior designers in Hyderabad is to compare evidence rather than slogans. Check that their completed projects resemble yours, that the scope is written down, and that drawings, materials, budget and site coordination are explained before you commit.</p>
@@ -191,7 +188,6 @@ export default function TopInteriorDesignerPage() {
 
         {/* 4. Home interiors */}
         <section aria-labelledby="top-home" className={sectionClass}>
-          <p className={eyebrow}>Residential</p>
           <h2 id="top-home" className={h2Class}>Home Interior Designers in Hyderabad for Apartments, Villas and Independent Homes</h2>
           <div className={stack}>
             <p className={leadClass}>Our home interior designers in Hyderabad plan complete interiors for apartments, flats, villas and independent houses. We begin with your layout and daily routine, then design storage, kitchen, wardrobes, lighting and furniture so that every room suits the people who use it.</p>
@@ -221,7 +217,6 @@ export default function TopInteriorDesignerPage() {
 
         {/* 5. Luxury */}
         <section aria-labelledby="top-luxury" className={sectionClass}>
-          <p className={eyebrow}>Luxury</p>
           <h2 id="top-luxury" className={h2Class}>Luxury Interiors Designed With Restraint and Detail</h2>
           <div className={stack}>
             <p className={leadClass}>Luxury interior design is about decisions rather than decoration. It means choosing materials with care, detailing joinery precisely, designing furniture and lighting as one composition and keeping every room consistent with the rest of the home.</p>
@@ -239,7 +234,6 @@ export default function TopInteriorDesignerPage() {
 
         {/* 6. Office and commercial */}
         <section aria-labelledby="top-office" className={sectionClass}>
-          <p className={eyebrow}>Workplaces and retail</p>
           <h2 id="top-office" className={h2Class}>Office and Commercial Interior Design in Hyderabad</h2>
           <p className={leadClass + " max-w-3xl mt-6"}>Our interior designers in Hyderabad plan workplaces and customer-facing spaces that support daily operations and reflect your brand. We plan layouts, meeting areas, reception, finishes and services coordination around your team&apos;s workflow and your opening or move-in date.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 mt-8 items-start">
@@ -258,7 +252,6 @@ export default function TopInteriorDesignerPage() {
 
         {/* 7. 2D/3D and process */}
         <section aria-labelledby="top-process" className={sectionClass}>
-          <p className={eyebrow}>Process</p>
           <h2 id="top-process" className={h2Class}>2D and 3D Planning and Our Interior Design Process</h2>
           <div className={stack}>
             <p className={leadClass}>Our interior designers in Hyderabad move from consultation and site understanding to design direction, 2D layouts, 3D visualisation where included, materials and scope, execution and handover. Deliverables and timelines vary by project, and we confirm them in writing before work begins.</p>
@@ -278,7 +271,6 @@ export default function TopInteriorDesignerPage() {
 
         {/* 8. Featured projects */}
         <section aria-labelledby="top-featured" className={sectionClass}>
-          <p className={eyebrow}>Portfolio</p>
           <h2 id="top-featured" className={h2Class}>Featured Interior Design Projects in Hyderabad</h2>
           <div className={stack}>
             <p className={leadClass}>Our portfolio shows completed projects with their property type, scope and design direction, so you can judge fit before you call. Each card explains what was designed, what the client needed and how the finished space works.</p>
@@ -308,7 +300,6 @@ export default function TopInteriorDesignerPage() {
 
         {/* 9. Cost and scope */}
         <section aria-labelledby="top-cost" className={sectionClass}>
-          <p className={eyebrow}>Investment</p>
           <h2 id="top-cost" className={h2Class}>Cost and Scope Clarity: What Shapes Your Estimate</h2>
           <p className={leadClass + " max-w-3xl mt-6"}>Your interior design budget in Hyderabad depends on property size, the amount of civil work, materials, custom furniture, kitchen and wardrobe scope, site conditions and the level of design detail. We prepare a scoped estimate after reviewing your floor plan or visiting the site, instead of quoting a generic rate.</p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
@@ -323,7 +314,6 @@ export default function TopInteriorDesignerPage() {
 
         {/* 10. Why clients choose us */}
         <section aria-labelledby="top-why" className={sectionClass}>
-          <p className={eyebrow}>Why us</p>
           <h2 id="top-why" className={h2Class}>Why Clients Choose Bright Arena Interiors</h2>
           <p className={leadClass + " max-w-3xl mt-6"}>Clients who shortlist top interior designers in Hyderabad choose Bright Arena Interiors for clear scope, visible design thinking and steady communication from first drawing to handover. We explain what is included, show how spaces will look before work starts and keep you informed as the project moves through each stage.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 mt-8">
@@ -339,7 +329,6 @@ export default function TopInteriorDesignerPage() {
 
         {/* 11. Areas served */}
         <section aria-labelledby="top-areas" className={sectionClass}>
-          <p className={eyebrow}>Coverage</p>
           <h2 id="top-areas" className={h2Class}>Areas We Serve Across Hyderabad</h2>
           <div className={stack}>
             <p className={leadClass}>Bright Arena Interiors takes on home, office and commercial projects across Hyderabad, including Gachibowli, HITEC City, Madhapur, Kondapur, Financial District, Kokapet, Jubilee Hills and Banjara Hills. Tell us your locality and property type, and we will confirm availability.</p>
@@ -349,7 +338,6 @@ export default function TopInteriorDesignerPage() {
 
         {/* 12. FAQs */}
         <section aria-labelledby="top-faq" className={sectionClass}>
-          <p className={eyebrow}>Questions</p>
           <h2 id="top-faq" className={h2Class}>Frequently Asked Questions About Interior Design in Hyderabad</h2>
           <div className="max-w-3xl mt-8 flex flex-col gap-3">
             {faqs.map(([q, a], idx) => (
@@ -366,7 +354,6 @@ export default function TopInteriorDesignerPage() {
 
         {/* 13. Final conversion */}
         <section aria-labelledby="top-book" className={sectionClass}>
-          <p className={eyebrow}>Next step</p>
           <h2 id="top-book" className={h2Class}>Book Your Interior Design Consultation with Bright Arena Interiors</h2>
           <div className={stack}>
             <p className={pClass}>Tell us about your project and we will help you take the next step. Whether you are planning a new apartment, renewing a villa, fitting out an office or shortlisting top interior designers in Hyderabad for a commercial space, a short conversation is enough to begin. We will review what you share, suggest the right starting point and explain how our process applies to your space. You do not need finished designs, budgets or timelines before you reach out.</p>

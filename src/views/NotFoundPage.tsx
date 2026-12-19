@@ -39,7 +39,7 @@ export default function NotFoundPage() {
           >
             <Link 
               href="/"
-              className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#4a1c13] text-white text-xs font-bold tracking-widest uppercase transition-colors hover:bg-[#ff7043]"
+              className="inline-flex items-center justify-center px-8 py-4 rounded-[0.8rem] bg-[#4a1c13] text-white text-xs font-bold tracking-widest uppercase transition-colors hover:bg-[#ff7043]"
             >
               Back to Home
             </Link>

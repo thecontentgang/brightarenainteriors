@@ -1,4 +1,4 @@
-// Repeatable image optimisation for public/ — the Next.js replacement for the Vite app's
+// Repeatable image optimisation for public/, the Next.js replacement for the Vite app's
 // vite-plugin-image-optimizer step. Same engine (sharp / SVGO), same settings, same "keep the original
 // when the optimised file is not smaller" rule. Vite wrote the results into dist/ at every build; Next.js
 // serves public/ as-is, so this script optimises public/ in place, once per file.
