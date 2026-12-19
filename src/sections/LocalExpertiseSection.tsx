@@ -69,30 +69,30 @@ const LocalExpertiseSection: React.FC = () => {
           </Link>
         </div>
 
-        {/* Featured projects: small cards on tablet and up, compact rows on phones */}
+        {/* Featured projects: a swipeable row of cards on phones, three across from tablet up */}
         <motion.ul
           variants={listVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 md:gap-5"
+          className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 md:gap-5"
         >
           {PROJECTS.map((project) => (
-            <motion.li key={project.slug} variants={itemVariants}>
+            <motion.li key={project.slug} variants={itemVariants} className="w-[72vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none">
               <Link
                 href={`/portfolio/${project.slug}/`}
-                className="group flex items-center gap-4 rounded-[1.25rem] border border-[#4a1c13]/10 bg-white p-2 pr-4 sm:block sm:border-0 sm:bg-transparent sm:p-0 outline-none"
+                className="group block outline-none"
               >
-                <div className="relative w-20 shrink-0 aspect-square overflow-hidden rounded-[0.9rem] bg-[#e9e2d8] sm:w-auto sm:aspect-[4/5] sm:rounded-[1.25rem] sm:shadow-[0_20px_40px_-24px_rgba(42,18,12,0.45)]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-[#e9e2d8] shadow-[0_20px_40px_-24px_rgba(42,18,12,0.45)]">
                   <img
-                    {...responsiveImage(project.image, "(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 80px")}
+                    {...responsiveImage(project.image, "(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 72vw")}
                     loading="lazy"
                     decoding="async"
                     alt={`${project.name} interior design project in Hyderabad by Bright Arena Interiors`}
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
                   />
                 </div>
-                <div className="min-w-0 flex-1 sm:mt-3">
+                <div className="mt-3">
                   <h3 className="font-primary text-[#2a120c] text-lg md:text-xl tracking-tight transition-colors group-hover:text-[#ff7043] group-focus-visible:text-[#ff7043]">
                     {project.name}
                   </h3>

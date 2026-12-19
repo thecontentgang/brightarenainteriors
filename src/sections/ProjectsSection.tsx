@@ -66,7 +66,8 @@ export default function ProjectsSection() {
       </div>
 
       {/* The ring, edge to edge on the section colour */}
-      <div className="relative w-full mt-6 md:mt-8 h-[clamp(260px,62vw,400px)] md:h-[clamp(420px,42vw,580px)]">
+      {/* Phones: the ring box is wider than the screen (sides crop off) so the cards render larger */}
+      <div className="relative mt-6 md:mt-8 w-[150vw] -ml-[25vw] h-[clamp(300px,82vw,440px)] md:w-full md:ml-0 md:h-[clamp(420px,42vw,580px)]">
         <WarpCarousel
           cards={CARDS}
           index={active}
