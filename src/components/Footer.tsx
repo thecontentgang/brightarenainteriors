@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useInView } from "framer-motion";
 import { responsiveImage } from "@/lib/responsiveImage";
 
@@ -28,6 +29,8 @@ const serviceAreas = [
 export default function CardFooter() {
     const containerRef = useRef<HTMLElement>(null);
     const isInView = useInView(containerRef, { once: true, margin: "-50px" });
+    // The "Let's plan your project" CTA shows on the homepage only.
+    const isHome = usePathname() === "/";
     // const currentYear = new Date().getFullYear();
 
     return (
@@ -35,6 +38,7 @@ export default function CardFooter() {
             ref={containerRef}
             className="bg-[#f7f4ee] px-4 md:px-6 lg:px-8 pb-4 md:pb-6 lg:pb-8 pt-12 md:pt-24 flex flex-col gap-4 md:gap-6 max-w-[1600px] mx-auto antialiased"
         >
+            {isHome && (
             <motion.section
                 initial={{ opacity: 0, y: 50 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -83,6 +87,7 @@ export default function CardFooter() {
 
                 </div>
             </motion.section>
+            )}
 
             {/* ======================= */}
             {/* FOOTER CARD             */}
