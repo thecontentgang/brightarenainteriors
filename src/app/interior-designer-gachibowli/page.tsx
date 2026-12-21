@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import SEO from "@/components/SEO";
 import { buildMetadata, type SEOProps } from "@/lib/seo";
-import GachibowliPage from "@/views/GachibowliInteriorDesignerPage";
+import LocalAreaPage from "@/views/LocalAreaPage";
+import FaqJsonLd from "@/components/FaqJsonLd";
+import { findLocalArea } from "@/views/data/localAreasData";
 
 const path = "/interior-designer-gachibowli/";
 const seo: SEOProps = {};
@@ -12,7 +14,8 @@ export default function Page() {
   return (
     <>
       <SEO path={path} {...seo} />
-      <GachibowliPage />
+      <FaqJsonLd faqs={findLocalArea("gachibowli")?.faqs} />
+      <LocalAreaPage slug="gachibowli" />
     </>
   );
 }

@@ -5,9 +5,6 @@ export interface ServiceItem {
   id: number;
   slug: string;
   title: string;
-  heroTitle?: string;
-  subtitle?: string;
-  description?: string;
   longDescription?: string;
   content?: string;
   images?: string[];
@@ -15,14 +12,7 @@ export interface ServiceItem {
   workingDays?: string;
   workingHours?: string;
   benefits?: string[];
-  /** Keep the detailed content in the DOM for SEO/AEO/GEO but hide it visually. */
-  /** Visible stat strip shown right after the hero image. */
-  stats?: { value: string; label: string }[];
-  /** "Why choose us" points shown after the stats strip. */
-  highlights?: { title: string; text: string }[];
-  /** Visible example images (small gallery). */
-  gallery?: { src: string; alt: string }[];
-  /** Short visible FAQs. */
+  /** Shown on the service page and emitted as FAQPage schema. */
   faqs?: { q: string; a: string }[];
   seo?: {
     metaTitle?: string;
@@ -38,16 +28,13 @@ export const servicesData: ServiceItem[] = [
     id: 1,
     slug: "home-interior-designs-hyderabad",
     title: "Home Interior Design",
-    heroTitle: "Designing Dream Homes to Build Memories",
-    subtitle: "India’s best interior design services for 3BHK, 4BHK, and Villa Projects.",
-    description: "We create elegant and functional residential interiors tailored to your lifestyle and vision.",
     longDescription: "Bright Arena Interiors transforms homes into luxurious living experiences with thoughtful layouts, premium finishes, and timeless aesthetics. From compact apartments to expansive villas, we craft interiors that blend comfort, sophistication, and intelligent functionality.",
     content: `Home Interior Design in Hyderabad for Modern Homes
 Beautiful interiors are not only about colours, furniture, or decorative walls. Home Interior Design in Hyderabad works best when every decision connects with the way a home is actually used. Space planning, storage, lighting, materials, comfort, and maintenance all need attention before execution begins. Bright Arena Interiors creates residential interiors around these practical details, with design solutions shaped for apartments, independent homes, and villas across Hyderabad.
 A home should look refined without becoming difficult to maintain. That means choosing finishes that suit everyday use, furniture that fits the available space, storage that handles real household needs and lighting that works at different times of the day. Professional home interior designers in Hyderabad can bring these decisions together through a planned design and execution process rather than treating every room as an isolated decoration project.
 For homeowners searching for interior designers in Hyderabad, the right choice should offer more than attractive portfolio images. Design experience, material understanding, execution planning, communication, and attention to detail all influence the finished result. Bright Arena Interiors brings these elements together through practical interior design services in Hyderabad, helping homeowners move from an empty floor plan to a finished home with greater clarity and control.
 Complete Interior Design Services for Hyderabad Homes
-A complete residential interior project can involve many connected elements, including modular kitchens, wardrobes, living rooms, bedrooms, lighting, electrical planning, false ceilings, furniture, and decorative finishes. [Home Interior Design Services Hyderabad](/) should coordinate these areas instead of allowing separate decisions to clash during installation. A connected approach helps maintain consistency while keeping practical requirements visible throughout the project.
+A complete residential interior project can involve many connected elements, including modular kitchens, wardrobes, living rooms, bedrooms, lighting, electrical planning, false ceilings, furniture, and decorative finishes. Home Interior Design Services Hyderabad should coordinate these areas instead of allowing separate decisions to clash during installation. A connected approach helps maintain consistency while keeping practical requirements visible throughout the project.
 The scope can be adapted according to property size, lifestyle, budget, and design preference. Some homes require complete turnkey execution, while others need selected rooms or specific furniture packages. Bright Arena Interiors develops the scope around the actual property rather than assuming that every homeowner needs the same combination of products. This makes the design process more relevant and keeps unnecessary additions under control.
 Professional planning also reduces avoidable site problems. Furniture dimensions, electrical points, appliance positions, storage depth, and circulation need to work together before manufacturing begins. A beautiful drawing can still fail if practical measurements are ignored. Experienced Home Interior Designers Hyderabad focus on these connections so the finished space remains useful long after installation is complete.
 Interior Designers in Hyderabad for Residential Projects
@@ -129,28 +116,15 @@ Budget planning is also about sequencing. Items that are expensive to change lat
 Home Interior Design Process From Planning to Handover
 A professional process normally begins with consultation and site understanding before moving into space planning, design development, material selection, and detailed execution planning. The exact sequence can vary depending on the project, but every stage should have a clear purpose. This keeps design decisions connected instead of allowing changes to accumulate without control.
 During planning, furniture dimensions, storage requirements, electrical points, lighting, and circulation should be coordinated. Once the design direction is approved, production and installation can proceed with clearer specifications. Bright Arena Interiors keeps these stages connected so the finished result follows the approved design more closely and unnecessary site changes are reduced.
-The final stage should involve inspection and resolution of outstanding work before handover. A home interior is not complete simply because major furniture has been installed. Hardware, alignment, finishing, electrical points, and functional details deserve review. This structured approach gives [Home Interior Design Services Hyderabad](/) a stronger execution foundation.
+The final stage should involve inspection and resolution of outstanding work before handover. A home interior is not complete simply because major furniture has been installed. Hardware, alignment, finishing, electrical points, and functional details deserve review. This structured approach gives Home Interior Design Services Hyderabad a stronger execution foundation.
 Why Bright Arena Interiors for Hyderabad Home Interiors
 Bright Arena Interiors focuses on residential interiors that combine practical planning, contemporary design, and organised execution. The approach is based on understanding the property first, identifying the household's requirements, and then developing a suitable scope. This keeps the design connected to real use rather than relying entirely on visual trends.
 Bright Arena Interiors also recognises that every project involves trade-offs. Budget, space, materials, maintenance and timelines influence one another. Instead of presenting every premium feature as essential, the design process can distinguish between elements that genuinely improve the home and additions that mainly increase the specification.
 For homeowners considering Hire Home Interior Designer Hyderabad, the objective is straightforward: make the process clearer from the first discussion to the final handover. Whether the requirement is a compact apartment, a 3BHK, a villa, a premium residence, or a complete turnkey project, Bright Arena Interiors can discuss the scope and develop a suitable direction.
 Get a Quote for Home Interior Design in Hyderabad
-The right time to discuss interiors is before expensive decisions become fixed. A floor plan, property details, room requirements, preferred style, and approximate budget provide a useful starting point for a professional consultation. From there, the scope can be assessed, and suitable design options can be discussed without relying on generic package assumptions.
+The right time to discuss interiors is before expensive decisions become fixed. A floor plan, property details, room requirements, preferred style, and approximate budget provide a useful starting point for a professional consultation. From there, the scope can be assessed and suitable design options can be discussed without relying on generic package assumptions.
 Bright Arena Interiors provides a practical route for homeowners seeking Home Interior Design in Hyderabad, from initial planning through design development and execution. The service can be tailored for apartments, independent homes and villas, with options covering modern, premium, luxury, customised and turnkey requirements.
-Ready to plan the next home interior project? Contact Bright Arena Interiors today to discuss the property, understand the scope and request a personalised quote. For homeowners searching for Hire Home Interior Designer Hyderabad, the consultation is the first step towards a better-planned, more functional and visually refined home.
-Frequently Asked Questions
-1. What services are included in home interior design in Hyderabad? 
-Home interiors can include space planning, modular kitchens, wardrobes, living room and bedroom interiors, furniture, lighting, electrical coordination, ceilings, finishes, and installation. The exact scope depends on the property and requirements. Bright Arena Interiors can discuss complete or selected-room solutions during a consultation.
-2. How can the best interior designers in Hyderabad be selected? 
-Compare portfolio relevance, material transparency, design process, project coordination, workmanship, communication and after-sales support. The cheapest quotation is not always the best value. A detailed consultation can reveal whether the designer understands the property's layout, lifestyle requirements, budget and expected level of customisation.
-3. How much does Home Interior Design in Hyderabad cost? 
-There is no single suitable price because costs depend on property size, materials, furniture, kitchen and wardrobe scope, hardware, lighting, electrical work and customisation. A site-specific quotation provides a more realistic figure. Bright Arena Interiors can assess the project requirements before preparing a tailored scope and quote.
-4. Is turnkey home interior design suitable for apartments? 
-Yes. Turnkey Home Interior Design Hyderabad can suit homeowners who prefer one team to coordinate design, manufacturing and installation. It can reduce the effort involved in managing separate vendors. The scope, materials, payment stages, timelines, exclusions and responsibilities should be clearly documented before work begins.
-5. Can affordable home interior design still look premium? 
-Yes. A refined result depends on proportion, colour, lighting, storage and material coordination rather than using expensive finishes everywhere. Affordable Home Interior Design Hyderabad can focus investment on high-use areas while simplifying lower-priority decorative elements. Smart specification decisions can protect the budget without making the home look basic.
-6. How can a consultation with Bright Arena Interiors be started? 
-Share the property details, floor plan if available, number of rooms, broad design preference, storage requirements, and approximate budget. Bright Arena Interiors can then discuss suitable options for the residence. A consultation helps clarify scope before major design or execution decisions are made.`,
+Ready to plan the next home interior project? [Contact Bright Arena Interiors](/contact/) today to discuss the property, understand the scope and request a personalised quote. For homeowners searching for Hire Home Interior Designer Hyderabad, the consultation is the first step towards a better-planned, more functional and visually refined home.`,
     phone: "+91 89782 22980",
     workingDays: "Monday – Saturday",
     workingHours: "9 AM to 9 PM",
@@ -163,41 +137,30 @@ Share the property details, floor plan if available, number of rooms, broad desi
       "/projectsImg/sumadhura-horizon/master-bedroom-one.webp",
       "/projectsImg/sumadhura-horizon/open-kitchen.webp",
     ],
-    stats: [
-      { value: "15+", label: "Years of experience in home interiors" },
-      { value: "250+", label: "Residences & villas delivered" },
-      { value: "200+", label: "Experts designing spaces that suit your taste" },
-    ],
-    highlights: [
-      { title: "Elegance", text: "Refined layouts and finishes that give your home a timeless, graceful character." },
-      { title: "Aesthetics", text: "Colour, texture and light balanced into a cohesive design that feels personal to you." },
-      { title: "Calmness", text: "Uncluttered, soothing spaces that make your home feel like a retreat." },
-      { title: "Everyday Function", text: "Smart storage and practical planning so beauty never gets in the way of daily living." },
-    ],
-    gallery: [
-      { src: "/hall-area.webp", alt: "Living hall interior design by Bright Arena Interiors" },
-      { src: "/Bed-room.webp", alt: "Bedroom interior design by Bright Arena Interiors" },
-      { src: "/projectsImg/bougainvillea-villa/kitchen.webp", alt: "Modular kitchen interior design in Hyderabad" },
-      { src: "/projectsImg/sumadhura-horizon/hall-area-two.webp", alt: "Modern living hall interior in Hyderabad" },
-      { src: "/projectsImg/sumadhura-horizon/master-bedroom-one.webp", alt: "Master bedroom interior design in Hyderabad" },
-      { src: "/projectsImg/sumadhura-horizon/open-kitchen.webp", alt: "Open kitchen with breakfast counter in Hyderabad" },
-    ],
     faqs: [
       {
-        q: "What does home interior design include?",
-        a: "Space planning, modular kitchens, wardrobes, living room and bedroom interiors, lighting, ceilings, finishes and installation. We can do a full home or selected rooms.",
+        q: "What services are included in home interior design in Hyderabad?",
+        a: "Home interiors can include space planning, modular kitchens, wardrobes, living room and bedroom interiors, furniture, lighting, electrical coordination, ceilings, finishes, and installation. The exact scope depends on the property and requirements. Bright Arena Interiors can discuss complete or selected-room solutions during a consultation.",
       },
       {
-        q: "How much does home interior design cost in Hyderabad?",
-        a: "It depends on property size, materials, furniture, hardware and customisation. We prepare a site-specific quotation after understanding your requirements.",
+        q: "How can the best interior designers in Hyderabad be selected?",
+        a: "Compare portfolio relevance, material transparency, design process, project coordination, workmanship, communication and after-sales support. The cheapest quotation is not always the best value. A detailed consultation can reveal whether the designer understands the property's layout, lifestyle requirements, budget and expected level of customisation.",
       },
       {
-        q: "Do you handle turnkey projects?",
-        a: "Yes. One team coordinates design, manufacturing and installation, with scope, timelines and payment stages documented before work begins.",
+        q: "How much does Home Interior Design in Hyderabad cost?",
+        a: "There is no single suitable price because costs depend on property size, materials, furniture, kitchen and wardrobe scope, hardware, lighting, electrical work and customisation. A site-specific quotation provides a more realistic figure. Bright Arena Interiors can assess the project requirements before preparing a tailored scope and quote.",
       },
       {
-        q: "How do I start a consultation?",
-        a: "Share your property details, floor plan if available, room requirements, style preference and approximate budget, and we will guide you from there.",
+        q: "Is turnkey home interior design suitable for apartments?",
+        a: "Yes. Turnkey Home Interior Design Hyderabad can suit homeowners who prefer one team to coordinate design, manufacturing and installation. It can reduce the effort involved in managing separate vendors. The scope, materials, payment stages, timelines, exclusions and responsibilities should be clearly documented before work begins.",
+      },
+      {
+        q: "Can affordable home interior design still look premium?",
+        a: "Yes. A refined result depends on proportion, colour, lighting, storage and material coordination rather than using expensive finishes everywhere. Affordable Home Interior Design Hyderabad can focus investment on high-use areas while simplifying lower-priority decorative elements. Smart specification decisions can protect the budget without making the home look basic.",
+      },
+      {
+        q: "How can a consultation with Bright Arena Interiors be started?",
+        a: "Share the property details, floor plan if available, number of rooms, broad design preference, storage requirements, and approximate budget. Bright Arena Interiors can then discuss suitable options for the residence. A consultation helps clarify scope before major design or execution decisions are made.",
       },
     ],
     benefits: [
@@ -209,7 +172,7 @@ Share the property details, floor plan if available, number of rooms, broad desi
     seo: {
       metaTitle: "Best Home Interior Design in Hyderabad for Modern Living Spaces",
       description: "Transform your home with expert home interior design in Hyderabad by Bright Arena Interiors. We create customized, luxury interiors backed by 15+ years of expertise.",
-      keywords: "Home interior design, residential interior designers, villa interior design, luxury 3BHK interiors, 4BHK interior design, Bright Arena Interiors",
+      keywords: "Home Interior Design in Hyderabad, Home Interior Designers Hyderabad, Interior Designers in Hyderabad, 2BHK Home Interior Design Hyderabad, 3BHK Home Interior Design Hyderabad, Villa Home Interior Design Hyderabad, Luxury Home Interior Designers Hyderabad, Affordable Home Interior Design Hyderabad, Turnkey Home Interior Design Hyderabad, Residential Interior Design Hyderabad, Bright Arena Interiors",
       h1: "Best Home Interior Design in Hyderabad"
     }
   },
@@ -217,9 +180,6 @@ Share the property details, floor plan if available, number of rooms, broad desi
     id: 2,
     slug: "commercial-interior-designers-in-hyderabad",
     title: "Commercial Interior Design",
-    heroTitle: "Transforming Commercial Spaces with Purpose",
-    subtitle: "Premium commercial interiors designed for modern businesses and customer experiences.",
-    description: "We design visually impactful and highly functional commercial environments.",
     longDescription: "From retail outlets to hospitality spaces and showrooms, Bright Arena Interiors creates commercial interiors that elevate brand identity and enhance customer engagement.",
     content: `Commercial Interior Designers in Hyderabad
 A commercial space has to do more than look impressive. It needs to support staff, customers, equipment, storage, and daily business activity without creating unnecessary friction. Commercial Interior Designers in Hyderabad need to understand those operational details before selecting finishes or furniture. Bright Arena Interiors plans commercial spaces around function, brand identity, durability, budget, and execution.
@@ -316,20 +276,7 @@ Whether the requirement involves an office, showroom, gym, restaurant, hotel, cl
 Get a Commercial Interior Design Quote in Hyderabad
 A commercial project becomes easier to plan when the initial information is clear. Property location, floor area, business category, existing site condition, required spaces, preferred style, and expected timeline provide a useful starting point. A professional consultation can then identify priorities before major design and execution decisions are made.
 Bright Arena Interiors supports businesses looking for Commercial Interior Design Services Hyderabad, from initial planning through execution. The scope can be tailored for offices, retail spaces, restaurants, gyms, clinics, hotels, and other commercial properties. Existing spaces can also be assessed for renovation, refurbishment, or complete fit-out.
-Ready to discuss the commercial space? Contact Bright Arena Interiors to schedule a consultation and request a project-specific quote. Whether the requirement is a new office, retail showroom, restaurant, clinic, gym, hotel, or renovation, the first step is a practical discussion about the property, business goals, budget and timeline.
-Frequently Asked Questions
-1. What does commercial interior design include? 
-Commercial interior design can include space planning, furniture layouts, partitions, ceilings, flooring, lighting, electrical coordination, storage, reception areas, joinery, branding elements, and complete fit-out execution. The scope depends on the property and business type. Bright Arena Interiors can define a suitable project scope after reviewing the site and operational requirements.
-2. How should commercial interior designers in Hyderabad be selected? 
-Compare relevant commercial experience, planning capability, material transparency, execution process, project coordination and communication. Office, retail, hospitality, healthcare and gym projects have different requirements. A provider with experience relevant to the proposed property can understand operational needs more effectively than a generic interior service.
-3. How much does commercial interior design cost in Hyderabad? 
-Cost depends on floor area, existing site condition, materials, furniture, electrical work, ceilings, flooring, partitions, custom joinery, and the overall fit-out scope. There is no single reliable price for every commercial project. A site assessment and project-specific scope provide a more meaningful quotation.
-4. What is included in turnkey commercial interior solutions? 
-Turnkey services can combine design, procurement, manufacturing, installation and project coordination. This can reduce the need to manage several independent contractors. The exact scope should be documented before work begins, including materials, deliverables, exclusions, timelines and payment stages.
-5. Can affordable commercial interior design still look professional? 
-Yes. A controlled commercial budget can prioritise areas that affect customers, employees, durability and daily operations. Simpler specifications can be used where premium finishes offer little practical benefit. The goal of Affordable Commercial Interior Design Hyderabad is sensible value rather than simply selecting the cheapest available option.
-6. How can a commercial project with Bright Arena Interiors be started? 
-Share the property location, approximate area, business type, floor plan if available, required spaces, preferred design direction, and target timeline. Bright Arena Interiors can review the requirements and discuss suitable design, fit-out, renovation, or turnkey options before preparing a project-specific scope and quotation.`,
+Ready to discuss the commercial space? [Contact Bright Arena Interiors](/contact/) to schedule a consultation and request a project-specific quote. Whether the requirement is a new office, retail showroom, restaurant, clinic, gym, hotel, or renovation, the first step is a practical discussion about the property, business goals, budget and timeline.`,
     phone: "+91 89782 22980",
     workingDays: "Monday – Saturday",
     workingHours: "9 AM to 9 PM",
@@ -339,30 +286,31 @@ Share the property location, approximate area, business type, floor plan if avai
       "/projectsImg/banali/bf-img2.png",
       "/projectsImg/banali/bf-img1.png",
     ],
-    stats: [
-      { value: "15+", label: "Years of experience in interior design" },
-      { value: "250+", label: "Residences, villas & commercial spaces delivered" },
-      { value: "200+", label: "Experts designing spaces that suit your business" },
-    ],
-    highlights: [
-      { title: "Brand DNA", text: "Interiors that carry your brand's identity, values and personality into every detail." },
-      { title: "Customer Experience", text: "Layouts and atmosphere designed to welcome visitors and encourage them to stay." },
-      { title: "Smooth Operations", text: "Planning that supports your daily workflow, staff movement and service flow." },
-      { title: "Built to Last", text: "Durable materials and clean execution suited to high-use commercial spaces." },
-    ],
-    gallery: [
-      { src: "/projectsImg/banali/bf-img3.png", alt: "Commercial interior design in Hyderabad" },
-      { src: "/projectsImg/banali/bf-img5.png", alt: "Commercial fit-out by Bright Arena Interiors" },
-      { src: "/projectsImg/banali/bf-img2.png", alt: "Retail and commercial space interior" },
-      { src: "/projectsImg/banali/bf-img1.png", alt: "Commercial interior layout in Hyderabad" },
-      { src: "/projectsImg/banali/bf-img4.png", alt: "Commercial interior detailing" },
-      { src: "/projectsImg/etna/sr-img1.webp", alt: "Commercial interior project by Bright Arena Interiors" },
-    ],
     faqs: [
-      { q: "What does commercial interior design include?", a: "Space planning, partitions, ceilings, flooring, lighting, electrical coordination, joinery, branding elements and complete fit-out execution, depending on your property and business type." },
-      { q: "How much does commercial interior design cost in Hyderabad?", a: "Cost depends on floor area, site condition, materials, furniture, electrical work and fit-out scope. We prepare a project-specific quotation after a site assessment." },
-      { q: "What is included in a turnkey commercial solution?", a: "Design, procurement, manufacturing, installation and project coordination under one team, with scope, timelines and payment stages documented before work begins." },
-      { q: "How do I start a commercial project?", a: "Share the location, approximate area, business type, floor plan if available and your target timeline, and we will discuss design, fit-out or turnkey options." },
+      {
+        q: "What does commercial interior design include?",
+        a: "Commercial interior design can include space planning, furniture layouts, partitions, ceilings, flooring, lighting, electrical coordination, storage, reception areas, joinery, branding elements, and complete fit-out execution. The scope depends on the property and business type. Bright Arena Interiors can define a suitable project scope after reviewing the site and operational requirements.",
+      },
+      {
+        q: "How should commercial interior designers in Hyderabad be selected?",
+        a: "Compare relevant commercial experience, planning capability, material transparency, execution process, project coordination and communication. Office, retail, hospitality, healthcare and gym projects have different requirements. A provider with experience relevant to the proposed property can understand operational needs more effectively than a generic interior service.",
+      },
+      {
+        q: "How much does commercial interior design cost in Hyderabad?",
+        a: "Cost depends on floor area, existing site condition, materials, furniture, electrical work, ceilings, flooring, partitions, custom joinery, and the overall fit-out scope. There is no single reliable price for every commercial project. A site assessment and project-specific scope provide a more meaningful quotation.",
+      },
+      {
+        q: "What is included in turnkey commercial interior solutions?",
+        a: "Turnkey services can combine design, procurement, manufacturing, installation and project coordination. This can reduce the need to manage several independent contractors. The exact scope should be documented before work begins, including materials, deliverables, exclusions, timelines and payment stages.",
+      },
+      {
+        q: "Can affordable commercial interior design still look professional?",
+        a: "Yes. A controlled commercial budget can prioritise areas that affect customers, employees, durability and daily operations. Simpler specifications can be used where premium finishes offer little practical benefit. The goal of Affordable Commercial Interior Design Hyderabad is sensible value rather than simply selecting the cheapest available option.",
+      },
+      {
+        q: "How can a commercial project with Bright Arena Interiors be started?",
+        a: "Share the property location, approximate area, business type, floor plan if available, required spaces, preferred design direction, and target timeline. Bright Arena Interiors can review the requirements and discuss suitable design, fit-out, renovation, or turnkey options before preparing a project-specific scope and quotation.",
+      },
     ],
     benefits: [
       "Modern commercial layouts",
@@ -373,7 +321,7 @@ Share the property location, approximate area, business type, floor plan if avai
     seo: {
       metaTitle: "Best Commercial Interior Designers in Hyderabad | Bright Arena Interiors",
       description: "Discover commercial interior designers in Hyderabad delivering customized office, retail, and corporate interiors with 15+ years of expertise and quality craftsmanship.",
-      keywords: "Commercial interior design, retail interiors, showroom interior designers, hospitality interior design, business space interiors",
+      keywords: "Commercial Interior Designers in Hyderabad, Commercial Interior Design in Hyderabad, Commercial Interior Design Services Hyderabad, Retail Interior Designers Hyderabad, Showroom Interior Design Hyderabad, Restaurant Interior Design Hyderabad, Clinic Interior Design Hyderabad, Gym Interior Design Hyderabad, Hotel Interior Design Hyderabad, Office Interior Designers Hyderabad, Bright Arena Interiors",
       h1: "Best Commercial Interior Designers in Hyderabad"
     }
   },
@@ -381,9 +329,6 @@ Share the property location, approximate area, business type, floor plan if avai
     id: 3,
     slug: "office-interior-designers-in-hyderabad",
     title: "Office Interior Design",
-    heroTitle: "Workspaces Designed for Productivity & Creativity",
-    subtitle: "Modern office interiors that balance innovation, comfort, and brand identity.",
-    description: "We create inspiring office spaces that improve collaboration and workflow efficiency.",
     longDescription: "Bright Arena Interiors designs modern workspaces tailored for productivity and employee well-being. From executive cabins to collaborative work environments, every detail is crafted thoughtfully.",
     content: `Office Interior Designer in Hyderabad
 A workplace is judged long before the first meeting begins. The reception, movement between desks, privacy of cabins, lighting over workstations, and even the location of a printer quietly shape how an office feels. Office Interior Designer in Hyderabad services should therefore solve operational problems first and decorate second, creating a workplace that looks credible because it works properly.
@@ -504,20 +449,7 @@ Bright Arena Interiors can support startups, professional practices, corporate t
 Get a Professional Office Interior Quote in Hyderabad
 The first step does not need to be complicated. A basic floor plan, property location, approximate area, employee count, required rooms, existing-condition photographs, and expected timeline can provide enough information for an initial discussion.
 Bright Arena Interiors can review the requirement and identify the major planning considerations before the project moves into detailed design. This helps establish whether the office needs a new layout, renovation, fit-out, furniture planning, or a more comprehensive interior solution.
-Ready to plan the next workplace? Contact Bright Arena Interiors for a consultation and project-specific quote. Share the office details and current floor plan where available, and the discussion can begin with practical requirements, budget priorities, and the right execution approach.
-Frequently Asked Questions
-1. What does an Office Interior Designer in Hyderabad actually handle? 
-An office interior designer can plan workspace layouts, cabins, meeting rooms, reception areas, storage, lighting, partitions, furniture, and finishes. Depending on the agreed scope, the service may also include drawings, procurement, renovation, office fit-out, manufacturing, installation and project coordination.
-2. How can a small office be designed without feeling crowded? 
-Small office interior design starts with accurate space planning. Workstations, circulation, storage, cabins and meeting areas should be sized according to actual requirements. Integrated storage, correctly scaled furniture and flexible spaces can improve usability without filling the floor with unnecessary elements.
-3. What affects office interior design costs in Hyderabad? 
-Cost depends on floor area, existing site condition, furniture quantity, partitions, electrical work, ceilings, flooring, lighting, storage, materials, customization, and project scope. A clear site assessment and specification are more reliable than judging the cost from a generic per-square-foot figure.
-4. Can office renovation happen while employees continue working? 
-Depending on the project, renovation can sometimes be phased around business hours or completed zone by zone. The approach depends on noise, dust, access, electrical work, building rules, and the extent of changes. A proper sequence can reduce disruption, but every occupied-site renovation needs individual planning.
-5. What is included in office fit-out services? 
-Office fit-out can include partitions, ceilings, flooring, electrical work, lighting, painting, furniture, storage and finishing, depending on the agreed scope and property condition. The exact inclusions should be documented before work starts so responsibilities, specifications, costs and timelines remain clear.
-6. How should a business choose the best office interior designer in Hyderabad? 
-Look beyond portfolio photographs. Assess relevant office experience, planning ability, site understanding, material knowledge, execution capability, documentation, communication and scope clarity. A good designer should be able to explain why a particular layout or specification suits the business rather than simply presenting attractive designs.`,
+Ready to plan the next workplace? [Contact Bright Arena Interiors](/contact/) for a consultation and project-specific quote. Share the office details and current floor plan where available, and the discussion can begin with practical requirements, budget priorities, and the right execution approach.`,
     phone: "+91 89782 22980",
     workingDays: "Monday – Saturday",
     workingHours: "9 AM to 9 PM",
@@ -528,30 +460,31 @@ Look beyond portfolio photographs. Assess relevant office experience, planning a
       "/projectsImg/varaprasad/vp-img13.png",
       "/projectsImg/varaprasad/vp-img14.png",
     ],
-    stats: [
-      { value: "15+", label: "Years of experience in interior design" },
-      { value: "250+", label: "Residences, villas & commercial spaces delivered" },
-      { value: "200+", label: "Experts designing workspaces that suit your team" },
-    ],
-    highlights: [
-      { title: "Company DNA", text: "Workspaces that reflect your culture, brand and the way your team works." },
-      { title: "Productivity", text: "Thoughtful planning, lighting and ergonomics that help people do their best work." },
-      { title: "Collaboration", text: "Meeting, focus and breakout zones balanced so teams can connect and concentrate." },
-      { title: "Comfort & Calm", text: "Pleasant, well-lit environments that reduce stress and keep teams engaged." },
-    ],
-    gallery: [
-      { src: "/office-spaces.webp", alt: "Office interior design in Hyderabad" },
-      { src: "/projectsImg/varaprasad/vp-img11.png", alt: "Modern workspace interior in Hyderabad" },
-      { src: "/projectsImg/varaprasad/vp-img15.png", alt: "Office interior detailing by Bright Arena Interiors" },
-      { src: "/projectsImg/varaprasad/vp-img13.png", alt: "Collaborative office environment" },
-      { src: "/projectsImg/varaprasad/vp-img14.png", alt: "Premium office interior" },
-      { src: "/projectsImg/etna/sr-img3.webp", alt: "Workspace fit-out in Hyderabad" },
-    ],
     faqs: [
-      { q: "What does an office interior designer handle?", a: "Space planning, workstations, meeting rooms, ceilings, lighting, electrical and data coordination, joinery and complete fit-out execution." },
-      { q: "How can a small office be designed without feeling crowded?", a: "Through careful layout planning, compact storage, flexible furniture and good lighting so the space stays functional and open." },
-      { q: "Can renovation happen while employees keep working?", a: "In many cases yes. Work can be phased and scheduled to limit disruption, which we plan before execution begins." },
-      { q: "How do I start an office project?", a: "Share the location, area, team size, floor plan if available and your timeline, and we will discuss a suitable scope and quotation." },
+      {
+        q: "What does an Office Interior Designer in Hyderabad actually handle?",
+        a: "An office interior designer can plan workspace layouts, cabins, meeting rooms, reception areas, storage, lighting, partitions, furniture, and finishes. Depending on the agreed scope, the service may also include drawings, procurement, renovation, office fit-out, manufacturing, installation and project coordination.",
+      },
+      {
+        q: "How can a small office be designed without feeling crowded?",
+        a: "Small office interior design starts with accurate space planning. Workstations, circulation, storage, cabins and meeting areas should be sized according to actual requirements. Integrated storage, correctly scaled furniture and flexible spaces can improve usability without filling the floor with unnecessary elements.",
+      },
+      {
+        q: "What affects office interior design costs in Hyderabad?",
+        a: "Cost depends on floor area, existing site condition, furniture quantity, partitions, electrical work, ceilings, flooring, lighting, storage, materials, customization, and project scope. A clear site assessment and specification are more reliable than judging the cost from a generic per-square-foot figure.",
+      },
+      {
+        q: "Can office renovation happen while employees continue working?",
+        a: "Depending on the project, renovation can sometimes be phased around business hours or completed zone by zone. The approach depends on noise, dust, access, electrical work, building rules, and the extent of changes. A proper sequence can reduce disruption, but every occupied-site renovation needs individual planning.",
+      },
+      {
+        q: "What is included in office fit-out services?",
+        a: "Office fit-out can include partitions, ceilings, flooring, electrical work, lighting, painting, furniture, storage and finishing, depending on the agreed scope and property condition. The exact inclusions should be documented before work starts so responsibilities, specifications, costs and timelines remain clear.",
+      },
+      {
+        q: "How should a business choose the best office interior designer in Hyderabad?",
+        a: "Look beyond portfolio photographs. Assess relevant office experience, planning ability, site understanding, material knowledge, execution capability, documentation, communication and scope clarity. A good designer should be able to explain why a particular layout or specification suits the business rather than simply presenting attractive designs.",
+      },
     ],
     benefits: [
       "Modern workspace planning",
@@ -562,7 +495,7 @@ Look beyond portfolio photographs. Assess relevant office experience, planning a
     seo: {
       metaTitle: "Luxury Office Interior Designer in Hyderabad | Bright Arena Interiors",
       description: "Discover office interior designers in Hyderabad creating modern, functional workspaces with 15+ years of expertise, customized designs, and quality craftsmanship.",
-      keywords: "Office interior designers, corporate interior design, modern workspace layouts, ergonomic office design, commercial office interiors",
+      keywords: "Office Interior Designer in Hyderabad, Office Interior Design in Hyderabad, Office Interior Designers Hyderabad, Corporate Office Interior Design Hyderabad, Modern Office Interior Design Hyderabad, Luxury Office Interior Design Hyderabad, Small Office Interior Design Hyderabad, Office Fit-Out Hyderabad, Workspace Design Hyderabad, Bright Arena Interiors",
       h1: "Luxury Office Interior Designers in Hyderabad"
     }
   },
@@ -570,11 +503,8 @@ Look beyond portfolio photographs. Assess relevant office experience, planning a
     id: 4,
     slug: "2d-3d-interior-design-services-in-hyderabad",
     title: "2D & 3D Virtual Design",
-    heroTitle: "Visualize Your Dream Space Before Execution",
-    subtitle: "Immersive 2D planning and realistic 3D rendering services for modern interiors.",
-    description: "Experience your interiors through advanced visualization and virtual walkthroughs.",
     longDescription: "Bright Arena Interiors provides realistic 2D layouts, 3D renders, and immersive VR experiences that help clients visualize spaces before execution begins.",
-    content: `2D and 3D Interior Designer  in Hyderabad
+    content: `2D and 3D Interior Design in Hyderabad
 A beautiful interior can still go wrong if the layout is wrong. A sofa may look perfect in a render but block circulation in reality, or a wardrobe may fit visually while leaving an uncomfortable opening beside the bed. 2D Interior Design in Hyderabad establishes the practical layout first, while 3D design helps assess how that planned space will actually look and feel.
 Bright Arena Interiors combines both stages so design decisions are easier to understand before materials are purchased or site work begins. The process considers dimensions, furniture, circulation, storage, lighting, finishes, and proportions instead of treating visualization as a collection of attractive pictures.
 For homeowners, builders, offices, and commercial spaces, the [best Interior Design in Hyderabad](/) can remove much of the guesswork from the design stage. The purpose is not simply to create a realistic image. It is to create a clearer design direction that can be reviewed, adjusted, and translated into practical drawings.
@@ -670,23 +600,10 @@ Turn Design Ideas Into a Clear Project Direction
 The strongest benefit of combining 2D and 3D is confidence. The 2D plan answers whether the space works; the 3D view answers how the proposed space may look and feel. Together, they create a more complete basis for discussing furniture, materials, proportions, and execution.
 That does not mean every design decision can be predicted perfectly. Real materials can vary from samples, site conditions can change, and lighting behaves differently in occupied spaces. Professional design reduces uncertainty; it does not pretend that construction has no variables.
 Bright Arena Interiors keeps that distinction clear. The purpose of design visualization is to improve decisions before execution, not to promise an artificial level of certainty. A practical design process leaves room for site realities while providing enough information to move forward confidently.
-Start 2D and 3D Interior Designer in Hyderabad.
+Start 2D and 3D Interior Design in Hyderabad
 A project can begin with basic information: property type, approximate area, floor plan, location, required rooms, and the intended scope. Existing photographs or drawings can also help establish the current condition before a detailed consultation.
 Bright Arena Interiors can assess the requirement and determine whether the project needs 2D floor plan design, 3D visualization, detailed elevations, room-wise design, complete residential planning, or commercial design support. The scope should match the complexity of the project rather than forcing every requirement into one package.
-For homeowners, builders, and businesses ready to move from ideas to a defined design, contact Bright Arena Interiors for an Interior Design Consultation in Hyderabad. A project-specific discussion can establish the right deliverables, design direction, and next steps before work begins.
-Frequently Asked Questions
-1. What is the difference between 2D and 3D interior design? 
-Interior design focuses on plans, dimensions, furniture placement, room layouts, and spatial relationships. 3D interior design adds visual depth, showing materials, colours, furniture, lighting and proportions. Used together, they provide both technical planning and visual understanding before interior work begins.
-2. Is 2D floor plan design necessary if 3D renders are available? 
-Yes. A 3D render shows appearance but does not replace accurate spatial documentation. A 2D floor plan establishes dimensions, furniture positions, circulation, and room relationships. For execution, measurable drawings are essential because contractors and manufacturers need practical information rather than only perspective images.
-3. How many 3D views are needed for a home interior? 
-The requirement depends on the home's size and design complexity. Important rooms and areas with significant design decisions generally deserve clearer visualisation. A compact apartment may need fewer views than a villa with extensive custom furniture. The focus should remain on visualising decisions that could otherwise be difficult to judge.
-4. Can 2D and 3D interior design help reduce project mistakes? 
-They can reduce design-related uncertainty by identifying layout, proportion, furniture and material issues before execution. A 2D plan can expose circulation conflicts, while a 3D view can reveal visual problems. Site conditions can still create changes, but coordinated design usually makes the process more predictable.
-5. Is 3D interior rendering the same as complete interior design? 
-No. Rendering is one part of the design process. Complete interior design may include site assessment, space planning, furniture layouts, elevations, material selection, lighting coordination, and other documentation. A render communicates appearance, while the broader design process determines how that appearance can be achieved.
-6. How can the right 2D and 3D interior designer be selected in Hyderabad? 
-Review relevant residential or commercial portfolios, but also ask about the design process, drawings, revisions, site assessment, deliverables, and execution coordination. A strong designer should connect 2D plans with 3D visualization rather than treating renders as independent images. Clear scope and communication are equally important.`,
+For homeowners, builders, and businesses ready to move from ideas to a defined design, [contact Bright Arena Interiors](/contact/) for an Interior Design Consultation in Hyderabad. A project-specific discussion can establish the right deliverables, design direction, and next steps before work begins.`,
     phone: "+91 89782 22980",
     workingDays: "Monday – Saturday",
     workingHours: "9 AM to 9 PM",
@@ -696,30 +613,31 @@ Review relevant residential or commercial portfolios, but also ask about the des
       "/projectsImg/kollur/kl-img10.webp",
       "/projectsImg/kollur/kl-img12.webp",
     ],
-    stats: [
-      { value: "15+", label: "Years of experience in interior design" },
-      { value: "250+", label: "Residences, villas & commercial spaces delivered" },
-      { value: "200+", label: "Experts visualising spaces that suit your taste" },
-    ],
-    highlights: [
-      { title: "Clarity", text: "See your layout and finishes clearly before a single piece is built." },
-      { title: "Accuracy", text: "Dimension-true plans and renders that carry through to execution." },
-      { title: "Confidence", text: "Approve colours, materials and lighting knowing exactly how they will look." },
-      { title: "Fewer Surprises", text: "Catch layout problems early and avoid costly changes on site." },
-    ],
-    gallery: [
-      { src: "/projectsImg/varaprasad/vp-img15.png", alt: "3D interior visualisation in Hyderabad" },
-      { src: "/projectsImg/varaprasad/vp-img14.png", alt: "2D and 3D interior design example" },
-      { src: "/projectsImg/kollur/kl-img10.webp", alt: "3D interior render of a residence" },
-      { src: "/projectsImg/kollur/kl-img12.webp", alt: "Interior design visualisation by Bright Arena Interiors" },
-      { src: "/projectsImg/rajapushpa/rp-img1.webp", alt: "Interior design concept in Hyderabad" },
-      { src: "/projectsImg/forest-edge/fe-img1.webp", alt: "Residential interior visualisation" },
-    ],
     faqs: [
-      { q: "What is the difference between 2D and 3D interior design?", a: "2D plans show dimensions, layouts and positions. 3D renders show how the finished space will look, with materials, colours and lighting." },
-      { q: "Is a 2D plan still needed if I have 3D renders?", a: "Yes. A render shows appearance, but accurate 2D drawings document dimensions, furniture positions and circulation for execution." },
-      { q: "Can 2D and 3D design reduce mistakes?", a: "Yes. Reviewing layouts and visuals before work begins helps catch problems early and avoids costly changes on site." },
-      { q: "How do I get started?", a: "Share your floor plan or property details, room requirements and style preference, and we will guide you through the 2D and 3D process." },
+      {
+        q: "What is the difference between 2D and 3D interior design?",
+        a: "2D interior design focuses on plans, dimensions, furniture placement, room layouts, and spatial relationships. 3D interior design adds visual depth, showing materials, colours, furniture, lighting and proportions. Used together, they provide both technical planning and visual understanding before interior work begins.",
+      },
+      {
+        q: "Is 2D floor plan design necessary if 3D renders are available?",
+        a: "Yes. A 3D render shows appearance but does not replace accurate spatial documentation. A 2D floor plan establishes dimensions, furniture positions, circulation, and room relationships. For execution, measurable drawings are essential because contractors and manufacturers need practical information rather than only perspective images.",
+      },
+      {
+        q: "How many 3D views are needed for a home interior?",
+        a: "The requirement depends on the home's size and design complexity. Important rooms and areas with significant design decisions generally deserve clearer visualisation. A compact apartment may need fewer views than a villa with extensive custom furniture. The focus should remain on visualising decisions that could otherwise be difficult to judge.",
+      },
+      {
+        q: "Can 2D and 3D interior design help reduce project mistakes?",
+        a: "They can reduce design-related uncertainty by identifying layout, proportion, furniture and material issues before execution. A 2D plan can expose circulation conflicts, while a 3D view can reveal visual problems. Site conditions can still create changes, but coordinated design usually makes the process more predictable.",
+      },
+      {
+        q: "Is 3D interior rendering the same as complete interior design?",
+        a: "No. Rendering is one part of the design process. Complete interior design may include site assessment, space planning, furniture layouts, elevations, material selection, lighting coordination, and other documentation. A render communicates appearance, while the broader design process determines how that appearance can be achieved.",
+      },
+      {
+        q: "How can the right 2D and 3D interior designer be selected in Hyderabad?",
+        a: "Review relevant residential or commercial portfolios, but also ask about the design process, drawings, revisions, site assessment, deliverables, and execution coordination. A strong designer should connect 2D plans with 3D visualization rather than treating renders as independent images. Clear scope and communication are equally important.",
+      },
     ],
     benefits: [
       "Immersive 3D walkthroughs",
@@ -730,7 +648,7 @@ Review relevant residential or commercial portfolios, but also ask about the des
     seo: {
       metaTitle: "Best 2D and 3D Interior Design Services in Hyderabad | Bright Arena Interiors",
       description: "Transform your vision into reality with Bright Arena Interiors' 2D and 3D Interior Design Services in Hyderabad, featuring realistic visualizations and expert planning.",
-      keywords: "3D interior rendering, 2D floor plans, virtual interior design, 3D architectural visualization, interior walkthroughs",
+      keywords: "2D and 3D Interior Design in Hyderabad, 2D Interior Design in Hyderabad, 3D Interior Design in Hyderabad, 2D Floor Plan Design Hyderabad, 3D Interior Visualization Hyderabad, 3D Home Interior Design Hyderabad, 3D Interior Rendering Services Hyderabad, Interior Layout Design Hyderabad, 3D Interior Designer Hyderabad, Bright Arena Interiors",
       h1: "2D & 3D Interior Design Services in Hyderabad"
     }
   },

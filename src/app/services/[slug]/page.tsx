@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SEO from "@/components/SEO";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { findService, serviceSeoProps } from "@/lib/routeSeo";
 import { servicesData } from "@/views/data/servicesData";
@@ -27,6 +28,7 @@ export default async function Page({ params }: PageProps<"/services/[slug]">) {
   return (
     <>
       <SEO path={`/services/${slug}/`} {...serviceSeoProps(service)} />
+      <FaqJsonLd faqs={service.faqs} />
       <ServiceDetailsPage slug={slug} />
     </>
   );

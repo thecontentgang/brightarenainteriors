@@ -5,14 +5,11 @@ import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import { responsiveImage } from "@/lib/responsiveImage";
 import { projectsData } from "@/views/data/ProjectsData";
+import { localAreasData } from "@/views/data/localAreasData";
+import { SERVICE_LINKS } from "@/views/data/internalLinks";
 
-const AREAS = [
-  { label: "Gachibowli", href: "/interior-designer-gachibowli/" },
-  { label: "Madhapur", href: "/interior-designer-madhapur/" },
-  { label: "HITEC City", href: "/interior-designer-hitec-city/" },
-  { label: "Kondapur", href: "/interior-designer-kondapur/" },
-  { label: "Whitefields", href: "/interior-designer-whitefields/" },
-];
+// Area pages come from the local SEO data, so new areas show up here automatically.
+const AREAS = localAreasData.map((a) => ({ label: a.area, href: a.path, title: `Interior designer in ${a.area}` }));
 
 // Featured projects come from the portfolio data, so names, images and links stay in sync.
 const PROJECTS = [
@@ -52,6 +49,7 @@ const LocalExpertiseSection: React.FC = () => {
               <li key={area.href}>
                 <Link
                   href={area.href}
+                  title={area.title}
                   className="inline-flex items-center gap-2 rounded-[0.8rem] border border-[#4a1c13]/15 bg-white px-4 py-2.5 text-sm text-[#4a1c13] transition-colors duration-300 hover:border-[#ff7043] hover:text-[#ff7043] focus-visible:border-[#ff7043] focus-visible:text-[#ff7043]"
                 >
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 text-[#ff7043]" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
@@ -59,6 +57,19 @@ const LocalExpertiseSection: React.FC = () => {
                     <circle cx="12" cy="10" r="2.3" />
                   </svg>
                   {area.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Interior design services">
+            {SERVICE_LINKS.map((service) => (
+              <li key={service.href}>
+                <Link
+                  href={service.href}
+                  className="text-[#4a1c13]/70 underline decoration-[#ff7043]/40 underline-offset-4 transition-colors hover:text-[#ff7043] hover:decoration-[#ff7043]"
+                >
+                  {service.label}
                 </Link>
               </li>
             ))}
