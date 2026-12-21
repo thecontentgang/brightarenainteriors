@@ -68,14 +68,14 @@ const Breadcrumb = () => {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         aria-label="Breadcrumb"
-        className="fixed top-24 md:top-28 right-6 md:right-12 lg:right-16 z-40 pointer-events-none"
+        className="fixed top-24 md:top-28 right-4 md:right-12 lg:right-16 z-40 pointer-events-none max-w-[calc(100vw-2rem)] md:max-w-none"
       >
         <ol 
-          className={`flex flex-wrap items-center gap-2 px-5 py-2.5 bg-white/80 backdrop-blur-md border border-[#4a1c13]/10 shadow-sm rounded-full text-[10px] md:text-[11px] uppercase tracking-[0.25em] font-bold text-[#8A7570] ${
+          className={`flex flex-nowrap md:flex-wrap items-center gap-2 px-3 py-1.5 md:px-5 md:py-2.5 bg-white/80 backdrop-blur-md border border-[#4a1c13]/10 shadow-sm rounded-full text-[9px] md:text-[11px] uppercase tracking-[0.15em] md:tracking-[0.25em] font-bold text-[#8A7570] ${
             isTop ? "pointer-events-auto" : "pointer-events-none"
           }`}
         >
-          <motion.li whileHover={{ x: -2 }}>
+          <motion.li whileHover={{ x: -2 }} className="hidden md:block">
             <Link href="/" className="hover:text-[#ff7043] transition-colors">
               Home
             </Link>
@@ -88,17 +88,17 @@ const Breadcrumb = () => {
 
             return (
               <React.Fragment key={to}>
-                <li aria-hidden="true" className="opacity-40">/</li>
+                <li aria-hidden="true" className="hidden md:block opacity-40">/</li>
                 <motion.li
                   whileHover={!last ? { x: 2 } : {}}
                   className={
                     last
-                      ? "text-[#4a1c13] cursor-default"
-                      : "hover:text-[#ff7043] transition-colors"
+                      ? "text-[#4a1c13] cursor-default min-w-0 truncate"
+                      : "hidden md:block hover:text-[#ff7043] transition-colors"
                   }
                 >
                   {last ? (
-                    <span className="capitalize">{label}</span>
+                    <span aria-current="page" className="capitalize">{label}</span>
                   ) : (
                     <Link href={`${to}/`} className="capitalize">
                       {label}

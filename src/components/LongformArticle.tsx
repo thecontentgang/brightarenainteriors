@@ -31,7 +31,7 @@ export function parseLinks(text: string) {
   });
 }
 
-function parseContent(content: string) {
+export function parseContent(content: string) {
   const lines = content.split("\n").map((l) => l.trim()).filter(Boolean);
   const marked = lines.some((l) => l.startsWith("## "));
   const title = plain(lines[0] ?? "");
