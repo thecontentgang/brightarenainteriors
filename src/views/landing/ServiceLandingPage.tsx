@@ -34,12 +34,12 @@ export interface LandingConfig {
   cards: { id: string; eyebrow: string; h: H; items: [RegExp, string, Img, string[], string[]][] };
   mid: { h: H; p: string; img: string };
   finder: FinderData & { h: H; lede: string };
-  turnkey: { match: RegExp; tail: string; seq: string[]; scopeH: string; scopeP: string; scope: string[] };
+  turnkey: { match: RegExp; eyebrow?: string; tail: string; seq: string[]; scopeH: string; scopeP: string; scope: string[] };
   process: { match: RegExp; eyebrow: string; tail: string; steps: H[]; phases: string[] };
   compare: { h: H; cols: H; rows: [string, string, string][] };
   cost: { match: RegExp; tail: string; drivers: string[]; quote: H[]; early: H; flexible: H };
   choose: { h: H; items: [RegExp, string, string][] };
-  near: { match: RegExp; tail: string; img: string; alt: string; siteP: string; site: string[] };
+  near: { match: RegExp; tail: string; img: string; alt: string; siteH?: string; siteP: string; site: string[] };
   why: { match: RegExp; tail: string; pillars: H[] };
   /** Client stories strip; omit to leave it out. */
   stories?: { h: H; lede: string; items: H[] };
@@ -269,7 +269,7 @@ export default function ServiceLandingPage({ service, config: c }: { service: Se
       <section className="sec tk" id="turnkey" aria-labelledby="tk-h">
         <div className="wrap tk-grid">
           <div data-rv>
-            <span className="eyebrow">One coordinated route</span>
+            <span className="eyebrow">{c.turnkey.eyebrow ?? "One coordinated route"}</span>
             <h2 id="tk-h" style={{ marginTop: 16 }}><Em text={turnkey.heading} tail={c.turnkey.tail} /></h2>
             {rm(turnkey, { style: { marginTop: 22 } })}
             <div className="seq" aria-label="Stages in sequence">
@@ -366,7 +366,7 @@ export default function ServiceLandingPage({ service, config: c }: { service: Se
           <div data-rv style={rd(".1s")}>
             <figure className="near-photo" style={{ margin: "0 0 12px" }}>{img(c.near.img, "(min-width: 920px) 540px, 100vw", c.near.alt)}</figure>
             <div className="site">
-              <h3>Site details we check locally</h3>
+              <h3>{c.near.siteH ?? "Site details we check locally"}</h3>
               <p>{c.near.siteP}</p>
               <ol>{c.near.site.map((t) => <li key={t}>{t}</li>)}</ol>
             </div>

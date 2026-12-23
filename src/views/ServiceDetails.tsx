@@ -4,12 +4,16 @@ import LongformArticle from "@/components/LongformArticle";
 import ServiceLandingPage, { type LandingConfig } from "./landing/ServiceLandingPage";
 import { homeInteriorConfig } from "./landing/configs/homeInterior";
 import { commercialConfig } from "./landing/configs/commercial";
+import { officeConfig } from "./landing/configs/office";
+import { design2d3dConfig } from "./landing/configs/design2d3d";
 import NotFoundPage from "./NotFoundPage";
 
 // Services rendered with the landing-page design; the rest use the long-form article layout.
 const LANDING: Record<string, LandingConfig> = {
   "home-interior-designs-hyderabad": homeInteriorConfig,
   "commercial-interior-designers-in-hyderabad": commercialConfig,
+  "office-interior-designers-in-hyderabad": officeConfig,
+  "2d-3d-interior-design-services-in-hyderabad": design2d3dConfig,
 };
 
 export default function ServiceDetailsPage({ slug }: { slug: string }) {
