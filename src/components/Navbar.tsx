@@ -87,7 +87,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 w-full z-50 flex items-start justify-between px-4 py-4 md:px-5 md:py-5 lg:px-10 pointer-events-none antialiased" style={{ viewTransitionName: "site-header" }}>
+      <header className="fixed top-0 left-0 w-full z-50 flex items-start justify-between px-4 py-4 md:px-5 md:py-5 lg:px-10 pointer-events-none antialiased" data-site-header style={{ viewTransitionName: "site-header" }}>
         
         {/* ========================================= */}
         {/* DESKTOP LOGO (Hidden on mobile)           */}

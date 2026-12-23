@@ -2,39 +2,7 @@
 
 import { motion } from "framer-motion";
 import { responsiveImage } from "@/lib/responsiveImage";
-
-const trustedLogos = [
-  "/logos/aparna-luxor-park.png",
-  "/logos/aparna-srovar-zenith.jpg",
-  "/logos/aparna-zenon.png",
-  "/logos/apr-golden-leaf.jpg",
-  "/logos/asbl-spire.png",
-  "/logos/auro-regent.svg",
-  "/logos/avani-tulasi-vanam.png",
-  "/logos/candeur-40.png",
-  "/logos/dsr-park-ridge.jpg",
-  "/logos/elegance-emperia.png",
-  "/logos/epil-carnerstone.png",
-  "/logos/forest-edge.jpg",
-  "/logos/gem-nakshtra.png",
-  "/logos/hallmark-skyrena.png",
-  "/logos/indis-sia-prospera.png",
-  "/logos/indis-viva-city.jpg",
-  "/logos/indus-peblcity.png",
-  "/logos/jayabheri-trendset.png",
-  "/logos/my-home-bhooja.png",
-  "/logos/my-home-sayuk.jpg",
-  "/logos/my-home-tarkshya.jpg",
-  "/logos/nyla-tema4.png",
-  "/logos/rainbow-vistas.jpg",
-  "/logos/rajapushpa-imperia.jpg",
-  "/logos/rajapushpa-provincia.jpg",
-  "/logos/souhithi-infra-projects.jpg",
-  "/logos/sumadhura-horizon.jpg",
-  "/logos/the-botanika.jpg",
-  "/logos/tripura-lm-3.jpg",
-  "/logos/vaishnavi-oasis.png",
-];
+import { trustedLogos } from "@/views/data/trustedLogos";
 
 const row1 = [...trustedLogos, ...trustedLogos];
 const row2 = [...trustedLogos].reverse();
