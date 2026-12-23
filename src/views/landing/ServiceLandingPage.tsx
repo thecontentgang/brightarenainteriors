@@ -18,6 +18,9 @@ import "./landing.css";
 type H = [string, string];
 type Img = string | null;
 
+/** Page copy source: a service (servicesData) or a local area page (localAreasData). */
+export type LandingSource = Pick<ServiceItem, "content" | "faqs" | "phone" | "workingDays" | "workingHours"> & { slug?: string } & { faqIntro?: string[] };
+
 export interface LandingConfig {
   banner: { img: string; pill: H; h1Tail: string; sub: string; ticks: string[]; stats: H[] };
   /** Community logo marquee label; omit to leave the marquee out. */
@@ -31,14 +34,14 @@ export interface LandingConfig {
   /** Tabs: [heading match, tab label, image or null for a plain dark panel, tag, caption, caption note, chips]. */
   tabs: { id: string; eyebrow: string; h: H; label: string; items: [RegExp, string, Img, string, string, string, string[]][] };
   /** Cards: [heading match, kicker, image or null (swatch bar only), swatch colours, chips]. */
-  cards: { id: string; eyebrow: string; h: H; items: [RegExp, string, Img, string[], string[]][] };
+  cards?: { id: string; eyebrow: string; h: H; items: [RegExp, string, Img, string[], string[]][] };
   mid: { h: H; p: string; img: string };
   finder: FinderData & { h: H; lede: string };
   turnkey: { match: RegExp; eyebrow?: string; tail: string; seq: string[]; scopeH: string; scopeP: string; scope: string[] };
   process: { match: RegExp; eyebrow: string; tail: string; steps: H[]; phases: string[] };
   compare: { h: H; cols: H; rows: [string, string, string][] };
   cost: { match: RegExp; tail: string; drivers: string[]; quote: H[]; early: H; flexible: H };
-  choose: { h: H; items: [RegExp, string, string][] };
+  choose?: { eyebrow?: string; h: H; items: [RegExp, string, string][] };
   near: { match: RegExp; tail: string; img: string; alt: string; siteH?: string; siteP: string; site: string[] };
   why: { match: RegExp; tail: string; pillars: H[] };
   /** Client stories strip; omit to leave it out. */
@@ -62,8 +65,10 @@ const img = (src: string, sizes: string, alt: string, eager = false) => (
   <img {...responsiveImage(src, sizes)} alt={alt} loading={eager ? undefined : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" />
 );
 
-export default function ServiceLandingPage({ service, config: c }: { service: ServiceItem; config: LandingConfig }) {
-  const { title, intro, sections } = parseContent(service.content ?? "");
+export default function ServiceLandingPage({ service, config: c }: { service: LandingSource; config: LandingConfig }) {
+  const raw = service.content ?? "";
+  // Local area copy marks some sections with ### (sub-headings in the article layout); here each gets its own block.
+  const { title, intro, sections } = parseContent(/^## /m.test(raw) ? raw.replace(/^### /gm, "## ") : raw);
   const pick = (re: RegExp): Section => {
     const s = sections.find((x) => re.test(x.heading));
     if (!s) throw new Error(`${service.slug} content has no section matching ${re}`);
@@ -218,6 +223,7 @@ export default function ServiceLandingPage({ service, config: c }: { service: Se
       </section>
 
       {/* ── CARDS ── */}
+      {c.cards && (
       <section className="sec" id={c.cards.id} aria-labelledby="cards-h">
         <div className="wrap">
           <div className="sec-hd" data-rv>
@@ -225,7 +231,7 @@ export default function ServiceLandingPage({ service, config: c }: { service: Se
             <h2 id="cards-h"><Hd h={c.cards.h} /></h2>
           </div>
           <div className="styles-grid">
-            {c.cards.items.map(([re, k, src, sw, pal], i) => {
+            {c.cards!.items.map(([re, k, src, sw, pal], i) => {
               const s = pick(re);
               return (
                 <article key={k} className="sty" data-rv style={rd(`${(i % 3) * 0.08}s`)}>
@@ -243,6 +249,7 @@ export default function ServiceLandingPage({ service, config: c }: { service: Se
           </div>
         </div>
       </section>
+      )}
 
       {/* ── MID CTA ── */}
       <section className="mid" aria-labelledby="mid-h">
@@ -338,21 +345,23 @@ export default function ServiceLandingPage({ service, config: c }: { service: Se
       </section>
 
       {/* ── CHOOSING A DESIGNER ── */}
+      {c.choose && (
       <section className="sec" id="choose" aria-labelledby="ch-h">
         <div className="wrap">
           <div className="sec-hd" data-rv>
-            <span className="eyebrow">Choosing the right team</span>
+            <span className="eyebrow">{c.choose.eyebrow ?? "Choosing the right team"}</span>
             <h2 id="ch-h"><Hd h={c.choose.h} /></h2>
           </div>
           <ChooseTabs
             label="Topics"
-            tabs={c.choose.items.map(([re, label, q]) => {
+            tabs={c.choose!.items.map(([re, label, q]) => {
               const s = pick(re);
               return { label, content: <><h3>{s.heading}</h3><p className="ch-q">{q}</p>{rm(s)}</> };
             })}
           />
         </div>
       </section>
+      )}
 
       {/* ── NEAR ME ── */}
       <section className="sec near" id="near" aria-labelledby="near-h">
@@ -432,6 +441,7 @@ export default function ServiceLandingPage({ service, config: c }: { service: Se
               <span className="eyebrow">FAQ</span>
               <h2 id="fq-h" style={{ marginTop: 16 }}>Frequently Asked <em>Questions</em></h2>
               <p className="lede" style={{ marginTop: 16 }}>{c.faqLede}</p>
+              {service.faqIntro && service.faqIntro.length > 0 && <ReadMore className="lede" first={parseLinks(service.faqIntro[0])} rest={service.faqIntro.slice(1).map((p) => parseLinks(p))} />}
               <button type="button" className="btn btn-dark" data-talk style={{ marginTop: 8 }}>Start a consultation <span className="ar" aria-hidden="true">&rarr;</span></button>
             </div>
             <Faq items={service.faqs} />
