@@ -1,15 +1,22 @@
 import { servicesData, type ServiceItem } from "../views/data/servicesData";
 import { AREA_LINKS, EXTRA_LINKS, SERVICE_LINKS } from "./data/internalLinks";
 import LongformArticle from "@/components/LongformArticle";
-import HomeInteriorPage from "./HomeInteriorPage";
+import ServiceLandingPage, { type LandingConfig } from "./landing/ServiceLandingPage";
+import { homeInteriorConfig } from "./landing/configs/homeInterior";
+import { commercialConfig } from "./landing/configs/commercial";
 import NotFoundPage from "./NotFoundPage";
+
+// Services rendered with the landing-page design; the rest use the long-form article layout.
+const LANDING: Record<string, LandingConfig> = {
+  "home-interior-designs-hyderabad": homeInteriorConfig,
+  "commercial-interior-designers-in-hyderabad": commercialConfig,
+};
 
 export default function ServiceDetailsPage({ slug }: { slug: string }) {
   const service = servicesData.find((item: ServiceItem) => item.slug === slug);
   if (!service?.content) return <NotFoundPage />;
-  if (slug === "home-interior-designs-hyderabad") {
-    return <HomeInteriorPage service={service} />;
-  }
+  const landing = LANDING[slug];
+  if (landing) return <ServiceLandingPage service={service} config={landing} />;
   return (
     <LongformArticle
       content={service.content}

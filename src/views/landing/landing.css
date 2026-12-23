@@ -1,4 +1,4 @@
-/* Home interior service page (src/views/HomeInteriorPage.tsx). Every rule is scoped under .hi. */
+/* Service landing pages (src/views/landing/ServiceLandingPage.tsx). Every rule is scoped under .hi. */
 .hi{
   --bg:#F7F4EE;--paper:#FFFFFF;--stone:#F4EDDB;--sand:#E6D8BF;--line:#ECE2D0;
   --ink:#4A1C13;--ink2:#6E5A52;--ink3:#7A5B53;

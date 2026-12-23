@@ -4,8 +4,8 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEv
 import TalkNowModal, { preloadProjectModal } from "@/components/LazyProjectModal";
 
 /*
- * Interactive pieces of the home interior service page (HomeInteriorPage.tsx). Markup and class names follow
- * the page design in home-interior.css; all text is server-rendered and passed in as props.
+ * Interactive pieces of the service landing pages (ServiceLandingPage.tsx). Markup and class names follow
+ * the page design in landing.css; all text is server-rendered and passed in as props.
  */
 
 const reduceMotion = () => typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -152,31 +152,24 @@ export function Gallery({ head, action, children }: { head: ReactNode; action: R
   );
 }
 
-/* ── Route finder: three questions, then a suggested route ── */
-const QS: { q: string; opts: [string, string, string, string][] }[] = [
-  { q: "What kind of home is it?", opts: [["2BHK apartment", "▢", "2BHK apartment", "Compact, fixed layout"], ["3BHK apartment", "▣", "3BHK apartment", "Family, guest and work zones"], ["Villa", "⌂", "Villa", "Larger rooms, varied ceilings"], ["Independent home", "▤", "Independent home", "More freedom, more coordination"]] },
-  { q: "How much do you want done?", opts: [["Complete home (turnkey)", "◎", "The complete home", "Design, manufacturing, installation"], ["Selected rooms", "◐", "Selected rooms", "Kitchen, wardrobes, living or bedrooms"]] },
-  { q: "What matters most to you?", opts: [["value", "₹", "Value for budget", "Spend where it matters"], ["premium", "✦", "A premium finish", "Detailing, materials, lighting"], ["custom", "✎", "Built around us", "Custom storage and furniture"], ["time", "◷", "Less hassle", "One team to coordinate"]] },
-];
-const ROUTES: Record<string, { t: string; x: string; read: string; tags: string[] }> = {
-  value: { t: "Value-first interiors", x: "Focus investment on kitchens, wardrobes, electrical work and high-use surfaces, and simplify lower-priority decorative elements. A controlled palette, good lighting and strong storage can still look refined.", read: "#cost", tags: ["Prioritised spend", "Clear scope", "Itemised quotation"] },
-  premium: { t: "Premium & luxury interiors", x: "Proportion, detailing, lighting, material coordination and execution quality matter more than expensive finishes alone. Restraint keeps a premium home composed rather than overloaded.", read: "#styles", tags: ["Layered lighting", "Custom furniture", "Careful detailing"] },
-  custom: { t: "Customised interiors", x: "Custom wardrobes, kitchens and units can use awkward corners and irregular walls better than off-the-shelf products, as long as every custom element solves a real requirement.", read: "#styles", tags: ["Custom cabinetry", "Specialised storage", "Consistent materials"] },
-  time: { t: "Turnkey, one coordinated team", x: "One project route from design development through execution, with materials, finishes, timelines, payment stages and exclusions documented upfront.", read: "#turnkey", tags: ["Single point of contact", "Defined stages", "Less coordination effort"] },
-};
+/* ── Route finder: three questions, then a suggested route (questions and routes come from the page config) ── */
+/** [value, icon, label, note, short name used in the result title (defaults to value)] */
+export type FinderOption = [string, string, string, string, string?];
+export type FinderData = { qs: { q: string; opts: FinderOption[] }[]; routes: Record<string, { t: string; x: string; read: string; tags: string[] }> };
 
-export function Finder() {
+export function Finder({ qs, routes }: FinderData) {
   const [ans, setAns] = useState<string[]>([]);
   const q = ans.length;
-  const r = q === 3 ? ROUTES[ans[2]] : null;
+  const r = q === qs.length ? routes[ans[q - 1]] : null;
+  const short = qs[0].opts.find((o) => o[0] === ans[0])?.[4] ?? ans[0];
   return (
     <div className="fd" data-rv>
       {r ? (
         <div className="fd-q fd-res on" aria-live="polite">
           <span className="eyebrow">Your suggested route</span>
-          <h3 style={{ marginTop: 12 }}>{r.t} for your {ans[0].replace(" apartment", "")}</h3>
+          <h3 style={{ marginTop: 12 }}>{r.t} for your {short}</h3>
           <p style={{ margin: 0 }}>{r.x}</p>
-          <div className="tagl">{[ans[0], ans[1], ...r.tags].map((t) => <span key={t}>{t}</span>)}</div>
+          <div className="tagl">{[...ans.slice(0, -1), ...r.tags].map((t) => <span key={t}>{t}</span>)}</div>
           <div className="bn-cta">
             <button type="button" className="btn btn-bronze" data-talk>Get a quote for this <span className="ar" aria-hidden="true">&rarr;</span></button>
             <a className="btn btn-line" href={r.read}>Read more on this</a>
@@ -185,10 +178,10 @@ export function Finder() {
         </div>
       ) : (
         <div className="fd-q on" key={q}>
-          <div className="fd-top"><span>Question {q + 1} of 3</span><span className="fd-dots">{[0, 1, 2].map((i) => <i key={i} className={i <= q ? "on" : undefined} />)}</span></div>
-          <h3>{QS[q].q}</h3>
+          <div className="fd-top"><span>Question {q + 1} of {qs.length}</span><span className="fd-dots">{qs.map((_, i) => <i key={i} className={i <= q ? "on" : undefined} />)}</span></div>
+          <h3>{qs[q].q}</h3>
           <div className="fd-opts">
-            {QS[q].opts.map(([v, ic, l, s]) => (
+            {qs[q].opts.map(([v, ic, l, s]) => (
               <button key={v} type="button" onClick={() => setAns([...ans, v])}><i aria-hidden="true">{ic}</i><span>{l}<small>{s}</small></span></button>
             ))}
           </div>
