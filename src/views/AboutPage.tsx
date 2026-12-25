@@ -3,6 +3,7 @@
 import { motion, type Variants, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
+import { COMMITMENTS } from "./data/commitments";
 
 const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -21,8 +22,6 @@ const IMAGES = {
   heroRoom: "/projectsImg/forest-edge/fe-img5.webp",
   studioWork: "/projectsImg/varaprasad/vp-img11.png",
   philosophyBg: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1400&q=80",
-  founderA: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80",
-  founderB: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80",
 };
 
 const founders = [
@@ -37,7 +36,7 @@ const founders = [
     role: "Co-Founder & Director of Operations & Growth",
     description:
       "Bhawani Shankar Guruvelli is the Co-Founder of Bright Arena, leading business operations, strategic planning, and project execution. With expertise in business management, client relationships, and operational excellence, he ensures every project is delivered with efficiency and quality. His vision for innovation, sustainable growth, and customer satisfaction continues to strengthen Bright Arena's reputation as a trusted interior design company.",
-    stats: ["15+ Years Experience", "350+ Commercial Spaces", "Creative Lead"],
+    stats: ["15+ Years Experience", "380+ Commercial Spaces", "Creative Lead"],
   }
 ];
 
@@ -164,7 +163,7 @@ export default function AboutPage() {
                     <p className="mt-2 text-gray-600">Design Professionals</p>
                   </div>
                   <div>
-                    <h3 className="text-5xl font-serif text-[#4a1c13]">98%</h3>
+                    <h3 className="text-5xl font-serif text-[#4a1c13]">100%</h3>
                     <p className="mt-2 text-gray-600">Client Satisfaction</p>
                   </div>
                 </div>
@@ -188,35 +187,17 @@ export default function AboutPage() {
               <motion.div variants={fadeUp} className="w-full h-[1px] bg-[#4a1c13]/10" aria-hidden="true" />
             </motion.div>
 
-            {/* Founders Grid -> Now Horizontal Cards */}
-            <div className="space-y-16 lg:space-y-24">
-              {founders.map((founder, index) => (
+            <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+              {founders.map((founder) => (
                 <motion.div
                   key={founder.name}
                   initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={stagger}
-                  // The magic layout classes: Stack on mobile, side-by-side on desktop. Alternate left/right on desktop.
-                  className={`flex flex-col ${index % 2 !== 0 ? "lg:flex-row-reverse" : "lg:flex-row"
-                    } items-stretch w-full max-w-6xl mx-auto bg-white rounded-[2rem] md:rounded-[3rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#4a1c13]/5 overflow-hidden`}
+                  className="bg-white rounded-[2rem] md:rounded-[3rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#4a1c13]/5 overflow-hidden"
                 >
 
-                  {/* Image Section */}
-                  <motion.div variants={fadeUp} className="relative w-full lg:w-2/5 min-h-[350px] lg:min-h-full shrink-0 overflow-hidden bg-gray-100">
-                    <img
-                      src={index === 0 ? IMAGES.founderA : IMAGES.founderB}
-                      alt={`Portrait of ${founder.name}, ${founder.role} at Bright Arena`}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                    />
-                    {/* Subtle gradient overlay */}
-                    <div className={`absolute inset-0 bg-gradient-to-t from-black/20 to-transparent lg:bg-gradient-to-r lg:from-transparent ${index % 2 !== 0 ? 'lg:to-white/10' : 'lg:to-white/10'}`} />
-                  </motion.div>
-
                   {/* Content Section */}
-                  <motion.div variants={fadeUp} className="flex flex-col justify-center w-full lg:w-3/5 p-8 md:p-12 lg:p-16">
-
-
-                    <h3 className="text-[#4a1c13] text-3xl md:text-5xl font-serif tracking-tight mb-2 md:mb-4">
+                  <motion.div variants={fadeUp} className="flex flex-col w-full p-8 md:p-12">
+                    <h3 className="text-[#4a1c13] text-3xl md:text-4xl font-serif tracking-tight mb-2 md:mb-4">
                       {founder.name}
                     </h3>
 
@@ -255,14 +236,7 @@ export default function AboutPage() {
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { title: "Expert Consultation", desc: "Guidance from India's finest minds, available throughout your project.", icon: "◇" },
-              { title: "Reflects Your Style", desc: "We listen deeply before we draw. Every corner is a reflection of you.", icon: "◈" },
-              { title: "Customised Designs", desc: "Tailored to your unique lifestyle and aesthetic not drawn from a catalogue.", icon: "✦" },
-              { title: "Transparent Pricing", desc: "Detailed, itemised quotes with zero hidden charges ever.", icon: "◉" },
-              { title: "Qualified Staff", desc: "200+ trained professionals, each vetted for craft, punctuality, and care.", icon: "⬡" },
-              { title: "Timely Handover", desc: "We have never missed a handover date. We don't intend to start.", icon: "◎" },
-            ].map((item, i) => (
+            {COMMITMENTS.map((item, i) => (
               <motion.div
                 key={item.title}
                 variants={fadeUp}

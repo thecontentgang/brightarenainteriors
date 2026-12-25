@@ -9,7 +9,7 @@ import { servicesData } from "./data/servicesData";
 const STATS = [
   { value: "15+", label: "Years of practice" },
   { value: "380+", label: "Projects delivered" },
-  { value: "200+", label: "Design experts" },
+  { value: "40+", label: "Design professionals" },
 ];
 
 /** Zooms in from the bottom left, which leaves the watermark at the top right outside the frame. */

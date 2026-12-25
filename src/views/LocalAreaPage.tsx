@@ -16,11 +16,14 @@ import WhatWeDesign from "@/components/WhatWeDesign";
 import WhyUs from "@/components/WhyUs";
 import { buildGuide } from "@/lib/serviceGuide";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { COMMITMENTS } from "./data/commitments";
 import { localAreaCopy, type PropertyType } from "./data/localAreaCopy";
 import { findLocalArea, type LocalArea } from "./data/localAreasData";
 import NotFoundPage from "./NotFoundPage";
 import { ICON } from "./serviceIcons";
 import { PROJECTS } from "./ServicePage";
+
+const COMMITMENT_ICONS = [ICON.chat, ICON.home, ICON.custom, ICON.rupee, ICON.people, ICON.clock];
 
 const NOTES: Record<PropertyType, string> = {
   "2 BHK": "Compact homes",
@@ -188,12 +191,7 @@ export default function LocalAreaPage({ slug }: { slug: string }) {
         <WhyUs
           heading={<>Why choose <em>Bright Arena Interiors</em></>}
           text={copy.why}
-          reasons={[
-            { name: "Floor plan first", text: "Your layout and routines shape the design before any style is chosen.", icon: ICON.plan },
-            { name: "Personalised", text: "Homes with the same BHK label don’t get identical interiors.", icon: ICON.custom },
-            { name: "Seen in 2D / 3D", text: "Important decisions are easier to understand before you approve them.", icon: ICON.cube },
-            { name: "Coordinated", text: "The agreed concept stays connected to what happens on site.", icon: ICON.route },
-          ]}
+          reasons={COMMITMENTS.map(({ title, desc }, i) => ({ name: title, text: desc, icon: COMMITMENT_ICONS[i] }))}
           stats={[["380+", "Homes"], ["30+", "Communities"], ["15+", "Years"]]}
           link={{ label: "How to compare designers", guide: guide.to("why") }}
         />

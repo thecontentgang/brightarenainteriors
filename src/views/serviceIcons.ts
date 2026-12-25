@@ -33,4 +33,8 @@ export const ICON = {
   building: "M5 21V3h9v18M14 9h5v12M3 21h18M8 7h3M8 11h3M8 15h3",
   factory: "M3 21V10l6 4v-4l6 4V4h5v17zM7 18h2M13 18h2",
   chair: "M8 3h8v9H8zM6 10v5h12v-5M12 15v4M7 21l5-2 5 2",
+  chat: "M4 5h16v11H10l-5 4v-4H4z",
+  people: "M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 5.5a3 3 0 0 1 0 5.500M18 13.500a5 5 0 0 1 3 4.500v2",
+  clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2",
+  rupee: "M7 4h10M7 8h10M7 4h3a4 4 0 0 1 0 8H7l7 8",
 } as const;
