@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import TalkNowButton from "./TalkNowButton";
 
-export type GuideChapter = { title: string; topics: { heading: string; text: string[] }[] };
+export type GuideChapter = { title: string; topics: { heading: string; text: ReactNode[] }[] };
 
 const LINK = "min-h-11 cursor-pointer text-[13px] font-semibold underline decoration-[#ff7043] decoration-2 underline-offset-[5px] transition-colors hover:text-(--accent) focus-visible:outline-2 focus-visible:outline-(--accent) sm:text-[15px]";
 
@@ -84,7 +84,7 @@ export default function CompleteGuide({ heading, summary, chapters }: { heading:
                 {c.topics.map((t, j) => (
                   <div key={t.heading} id={`guide-${i + 1}-${j + 1}`} className="scroll-mt-[100px] mt-5 max-w-[68ch] sm:mt-8 sm:not-first-of-type:mt-11">
                     <h4 className="font-primary text-[20px] leading-tight text-balance sm:text-[25px]">{t.heading}</h4>
-                    {t.text.map((p) => <p key={p} className="mt-2.5 text-[15px] leading-[1.7] text-current/85 sm:mt-4 sm:text-[16.5px] sm:leading-[1.75]">{p}</p>)}
+                    {t.text.map((p, k) => <p key={k} className="mt-2.5 text-[15px] leading-[1.7] text-current/85 sm:mt-4 sm:text-[16.5px] sm:leading-[1.75]">{p}</p>)}
                   </div>
                 ))}
                 {open && (

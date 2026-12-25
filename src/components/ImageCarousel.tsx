@@ -9,7 +9,7 @@ import { responsiveImage } from "@/lib/responsiveImage";
  * Endless loop: the first two images are repeated at the end of the strip, and reaching either end of the
  * strip moves it instantly to the same image's other copy. Needs at least two images.
  */
-export default function ImageCarousel({ images, label, sizes, imgClassName }: { images: { src: string; alt: string }[]; label: string; sizes: string; imgClassName: string }) {
+export default function ImageCarousel({ images, label, sizes, imgClassName }: { images: { src: string; alt: string; crop?: string }[]; label: string; sizes: string; imgClassName: string }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -52,14 +52,15 @@ export default function ImageCarousel({ images, label, sizes, imgClassName }: { 
           className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-2xl [scrollbar-width:none] motion-reduce:scroll-auto sm:rounded-[28px] [&::-webkit-scrollbar]:hidden"
         >
           {slides.map((image, i) => (
+            <div key={i} className="w-full shrink-0 snap-start overflow-hidden">
             <img
-              key={i}
               {...responsiveImage(image.src, sizes)}
               alt={i < count ? image.alt : ""}
               decoding="sync"
               fetchPriority={i % count === 0 ? "high" : "low"}
-              className={`w-full shrink-0 snap-start object-cover ${imgClassName}`}
+              className={`w-full object-cover ${imgClassName} ${image.crop ?? ""}`}
             />
+            </div>
           ))}
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center pb-1 sm:pb-3">

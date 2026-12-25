@@ -1,33 +1,10 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
-import BudgetGuide from "@/components/BudgetGuide";
-import ClientStories from "@/components/ClientStories";
-import CompleteGuide from "@/components/CompleteGuide";
-import ConsultationCta from "@/components/ConsultationCta";
-import FaqList from "@/components/FaqList";
-import HomeTypePicker, { type HomeType } from "@/components/HomeTypePicker";
-import ImageCarousel from "@/components/ImageCarousel";
-import JsonLd from "@/components/JsonLd";
-import ProcessStages from "@/components/ProcessStages";
-import ProjectsShowcase from "@/components/ProjectsShowcase";
-import SmoothScroll from "@/components/SmoothScroll";
-import StyleCards, { type StyleCard } from "@/components/StyleCards";
-import TalkNowButton from "@/components/TalkNowButton";
-import TrustedCommunities from "@/components/TrustedCommunities";
-import TurnkeyScope from "@/components/TurnkeyScope";
-import WhatWeDesign from "@/components/WhatWeDesign";
-import { serviceJsonLd } from "@/lib/serviceJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
+import type { StyleCard } from "@/components/StyleCards";
+import type { TypeOption } from "@/components/TypePicker";
 import { HOME_INTERIOR_GUIDE } from "./data/homeInteriorGuide";
-import { projectsData } from "./data/ProjectsData";
 import type { ServiceItem } from "./data/servicesData";
-
-// Souhithi's own cover is the bedroom already shown in WhatWeDesign, right above the projects.
-const PROJECTS = projectsData.map(({ slug, title, shortDescription, heroImage }) => ({
-  slug,
-  title,
-  shortDescription,
-  heroImage: slug.startsWith("souhithi") ? "/projectsImg/souhithi-svr-mansion/breakfast-counter.webp" : heroImage,
-}));
+import { ICON } from "./serviceIcons";
+import ServicePage from "./ServicePage";
 
 const HERO_IMAGES = [
   { src: "/hall-area.webp", alt: "Living room with a backlit marble TV wall" },
@@ -36,16 +13,7 @@ const HERO_IMAGES = [
   { src: "/hom-interiors-service.webp", alt: "Living and dining area with a decorative partition and staircase" },
 ];
 
-const STATS = [
-  { value: "350+", label: "Luxury homes" },
-  { value: "30+", label: "Communities" },
-  { value: "15+", label: "Years" },
-  { value: "100%", label: "Satisfaction" },
-];
-
-const POINTS = ["Free consultation", "Turnkey homes", "Clear scope"];
-
-const HOME_TYPES: HomeType[] = [
+const HOME_TYPES: TypeOption[] = [
   {
     name: "Every property",
     note: "Apartments, homes, villas",
@@ -180,117 +148,109 @@ const STYLES: StyleCard[] = [
   },
 ];
 
-/** Background of one section: a soft beige strip across the full width, or the plain cream page. Sections take their text, line and accent colours from it, so any section can sit on either. */
-function Band({ tinted = false, className = "", children }: { tinted?: boolean; className?: string; children: ReactNode }) {
-  return (
-    <div className={`py-14 sm:py-24 [&_:is(h1,h2)]:capitalize [&_:is(h1,h2)_em]:text-(--em) [&>section]:mt-0 ${tinted ? "bg-[#ece1d1] [--accent:#a63c19] [--em:#d64a1e]" : "[--accent:#bf4720] [--em:#e8582b]"} ${className}`}>
-      {children}
-    </div>
-  );
-}
-
 export default function HomeInteriorPage({ service }: { service: ServiceItem }) {
   return (
-    <div data-dark-bands className="[--text-heading:clamp(1.5rem,0.95rem+2.9vw,3.25rem)] flow-root min-h-screen bg-[#f7f4ee] font-secondary text-[#4a1c13] antialiased">
-      <JsonLd data={serviceJsonLd(service)} />
-      <SmoothScroll />
-
-      {/* A cream section right after another one drops its top space (pt-0), so the gaps match; the photo rows around the portfolio get 15px more. */}
-      {/* HERO. The top padding clears the fixed navbar; the image crops hide the photos' top right watermark. */}
-      <Band className="mt-2 pt-[78px]! sm:mt-4 sm:pt-[70px]! md:pt-[94px]! xl:pt-[72px]!">
-        <section aria-labelledby="hero-h" className="mx-auto max-w-6xl px-4 text-center sm:px-8">
-          <p className="inline-flex items-center gap-1.5 rounded-full border border-current/15 bg-white p-1.5 pr-2.5 text-[#4a1c13] text-[clamp(9px,2.8vw,11px)] font-semibold whitespace-nowrap sm:gap-2.5 sm:pr-4 sm:text-[13px]">
-            <span className="rounded-full bg-[#ff7043] px-2 py-1.5 font-label text-[10px] font-normal uppercase leading-none tracking-[0.12em] lg:font-bold lg:tracking-[2px] text-white sm:px-3 sm:py-2">Hyderabad</span>
-            Apartments · Independent homes · Villas
-          </p>
-          <h1 id="hero-h" className="mx-auto mt-5 sm:mt-7 max-w-5xl font-primary text-[clamp(32px,5vw,64px)] leading-[0.98] tracking-tight text-balance">
-            Home Interior Design in Hyderabad for <em>Modern Homes</em>
-          </h1>
-          <div className="mt-6 sm:mt-8">
-            <ImageCarousel
-              images={HERO_IMAGES}
-              label="Home interiors by Bright Arena"
-              sizes="(min-width: 1152px) 1088px, 100vw"
-              imgClassName="aspect-[4/3] object-left lg:aspect-[21/10] lg:object-bottom"
-            />
-          </div>
-          <dl className="mt-6 grid grid-cols-4 divide-x divide-current/15 sm:mt-10">
-            {STATS.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse justify-end gap-1.5 px-0.5 sm:gap-2">
-                <dt className="text-[clamp(9px,2.8vw,14px)] leading-tight text-current/75">{s.label}</dt>
-                <dd className="font-primary text-[clamp(24px,4vw,44px)] leading-none tracking-tight">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mx-auto mt-6 max-w-3xl text-lead leading-relaxed text-current/80 text-balance sm:mt-10">
-            From an empty floor plan to a finished home: kitchens, wardrobes, living spaces and complete turnkey interiors, planned around how your family actually lives.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-            <TalkNowButton className="btn btn-accent w-full sm:w-auto">Get My Free Quote</TalkNowButton>
-            <Link href="/portfolio/" className="btn btn-outline w-full sm:w-auto">See Projects</Link>
-          </div>
-          <ul className="mt-8 flex justify-center gap-[clamp(8px,3vw,32px)] text-[clamp(9.5px,2.9vw,15px)] font-semibold whitespace-nowrap">
-            {POINTS.map((point) => (
-              <li key={point} className="flex items-center gap-1 sm:gap-2.5">
-                <svg viewBox="0 0 24 24" className="size-3.5 shrink-0 rounded-full bg-[#ff7043] p-[3px] text-white sm:size-5 sm:p-1" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-                {point}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </Band>
-
-      <Band className="pt-0! [&_.font-secondary]:font-label [&_.font-secondary]:text-[10px] [&_.font-secondary]:font-normal lg:[&_.font-secondary]:leading-[15px] lg:[&_.font-secondary]:font-bold lg:[&_.font-secondary]:tracking-[2px] lg:[&_.font-secondary]:text-[#ff7043]">
-        <TrustedCommunities />
-      </Band>
-
-      <Band tinted>
-        <HomeTypePicker homes={HOME_TYPES} />
-      </Band>
-
-      <Band>
-        <WhatWeDesign />
-      </Band>
-
-      <Band className="pt-[15px]!">
-        <ProjectsShowcase projects={PROJECTS} />
-      </Band>
-
-      <Band className="pt-[15px]!">
-        <StyleCards styles={STYLES} />
-      </Band>
-
-      <Band tinted>
-        <ProcessStages />
-      </Band>
-
-      <Band>
-        <TurnkeyScope />
-      </Band>
-
-      <Band className="pt-0!">
-        <BudgetGuide />
-      </Band>
-
-      <Band className="pt-0!">
-        <ClientStories />
-      </Band>
-
-      <Band className="pt-0!">
-        <ConsultationCta />
-      </Band>
-
-      <Band className="pt-0!">
-        <FaqList faqs={FAQS} />
-      </Band>
-
-      <Band className="pt-0! pb-2! md:pb-0!">
-        <CompleteGuide
-          heading={<>Home interior design in Hyderabad: <em>the complete guide</em></>}
-          summary="6 chapters, 24 topics, about 17 minutes of reading"
-          chapters={HOME_INTERIOR_GUIDE}
-        />
-      </Band>
-    </div>
+    <>
+      {/* This page's questions are here and not in servicesData, so the route cannot add their schema. */}
+      <FaqJsonLd faqs={FAQS} />
+      <ServicePage
+        service={service}
+        hero={{
+          pill: "Apartments · Independent homes · Villas",
+          h1: <>Home Interior Design in Hyderabad for <em>Modern Homes</em></>,
+          images: HERO_IMAGES,
+          label: "Home interiors by Bright Arena",
+          stats: [
+            { value: "350+", label: "Luxury homes" },
+            { value: "30+", label: "Communities" },
+            { value: "15+", label: "Years" },
+            { value: "100%", label: "Satisfaction" },
+          ],
+          text: "From an empty floor plan to a finished home: kitchens, wardrobes, living spaces and complete turnkey interiors, planned around how your family actually lives.",
+          points: ["Free consultation", "Turnkey homes", "Clear scope"],
+        }}
+        types={{ heading: <>Which home are you <em>planning?</em></>, hint: "Pick your home type to see how we plan it.", label: "Home type", items: HOME_TYPES }}
+        design={{
+          heading: <>Interior design for <em>every room</em></>,
+          text: "Complete interiors or selected rooms, planned as one connected home.",
+          rooms: [
+            { name: "Bedrooms", src: "/projectsImg/souhithi-svr-mansion/master-bed-room.webp", alt: "Bedroom with fitted wardrobes, an arched wall mural and a green bed", crop: "" },
+            { name: "Modular kitchens", src: "/projectsImg/etna/sr-img16.webp", alt: "Green modular kitchen with patterned backsplash", crop: "object-left-bottom origin-bottom-left scale-115 sm:scale-100" },
+            { name: "Living rooms", src: "/projectsImg/varaprasad/vp-img1.png", alt: "Living room with a long grey sofa and round wall art", crop: "object-left-bottom origin-bottom-left scale-115 sm:scale-100" },
+            { name: "Home theatres", src: "/projectsImg/varaprasad/vp-img15.png", alt: "Home theatre with a starlit ceiling and floor seating", crop: "object-right-top origin-top-right scale-115 sm:scale-100" },
+          ],
+          elements: [
+            { name: "Wardrobes", icon: ICON.storage },
+            { name: "Lighting", icon: ICON.lighting },
+            { name: "Electrical planning", icon: ICON.electrical },
+            { name: "False ceilings", icon: ICON.ceiling },
+            { name: "Furniture", icon: ICON.furniture },
+            { name: "Decorative finishes", icon: ICON.finishes },
+          ],
+          link: { label: "How we plan a complete home", guide: "#guide-1-7" },
+        }}
+        projectsHeading={<>Homes we have <br /><em>handed over</em></>}
+        styles={{ heading: <>From warm modern <br />to <em>quiet luxury</em></>, text: "Every style can be planned at the right budget.", styles: STYLES }}
+        process={{
+          heading: <>From first meeting <em>to handover</em></>,
+          text: "Seven clear stages, so every decision stays connected.",
+          scene: "living",
+          stages: [
+            { name: "Consultation", note: "Site understanding" },
+            { name: "Space planning", note: "Layout & circulation" },
+            { name: "Design development", note: "Direction approved" },
+            { name: "Material selection", note: "Finishes & hardware" },
+            { name: "Execution planning", note: "Detailed specs" },
+            { name: "Production & installation", note: "Coordinated trades" },
+            { name: "Inspection & handover", note: "Every detail reviewed" },
+          ],
+        }}
+        turnkey={{
+          heading: <>One team from <em>design to handover</em></>,
+          text: "One point of contact for design, materials, production and installation, with every item written into the scope.",
+          link: { label: "Read about turnkey and our process", guide: "#guide-3" },
+          scopeTitle: "What a turnkey scope should document",
+          scope: ["Materials", "Finishes", "Furniture", "Installation", "Timelines", "Payment stages", "Exclusions", "Responsibilities"],
+        }}
+        budget={{
+          heading: <>What decides <em>your interior budget</em></>,
+          text: "There is no single price. These are the factors that shape your quotation.",
+          factors: [
+            { name: "Property size", icon: ICON.home },
+            { name: "Scope", icon: ICON.scope },
+            { name: "Materials", icon: ICON.materials },
+            { name: "Customisation", icon: ICON.custom },
+            { name: "Hardware", icon: ICON.hardware },
+            { name: "Furniture", icon: ICON.furniture },
+            { name: "Lighting", icon: ICON.lighting },
+            { name: "Electrical work", icon: ICON.electrical },
+            { name: "Execution", icon: ICON.tools },
+          ],
+          quote: {
+            title: "A good quotation shows",
+            text: "Compare quotes on what they include, not just the total.",
+            rows: [
+              ["Material brands or grades", "identified"],
+              ["Quantities", "listed"],
+              ["Hardware & finishes", "specified"],
+              ["Installation", "included or not"],
+              ["Exclusions", "stated upfront"],
+            ],
+          },
+          link: { label: "Full cost and budget guide", guide: "#guide-4" },
+        }}
+        stories={{ heading: <>Hear it from <em>Hyderabad homeowners</em></> }}
+        consultation={{
+          text: "Share your property details, room requirements and approximate budget. A consultation helps clarify scope before major design or execution decisions are made.",
+          image: { src: "/projectsImg/rajapushpa/rp-img2.webp", alt: "Living room with a curved mustard sofa under a backlit leaf mural", crop: "origin-bottom-left scale-125 object-[35%_100%]" },
+        }}
+        faq={{ text: "Still deciding? A consultation helps clarify scope before major design or execution decisions are made.", faqs: FAQS }}
+        guide={{
+          heading: <>Home interior design in Hyderabad: <em>the complete guide</em></>,
+          summary: "6 chapters, 24 topics, about 17 minutes of reading",
+          chapters: HOME_INTERIOR_GUIDE,
+        }}
+      />
+    </>
   );
 }

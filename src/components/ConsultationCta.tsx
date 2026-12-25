@@ -2,17 +2,17 @@ import { responsiveImage } from "@/lib/responsiveImage";
 import TalkNowButton from "./TalkNowButton";
 
 /** "Free consultation": one button that opens the Talk Now form, and the phone number for people who would rather call. */
-export default function ConsultationCta() {
+export default function ConsultationCta({ text, image }: { text: string; image: { src: string; alt: string; crop: string } }) {
   return (
     <section id="consultation" aria-labelledby="consultation-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] px-4 sm:mt-24 sm:px-8">
       <div className="overflow-hidden rounded-3xl bg-[#4a1c13] text-[#f7f4ee] [--em:#ff7043] md:grid md:grid-cols-2 lg:rounded-[32px]">
         <div className="relative h-[150px] overflow-hidden sm:h-[260px] md:order-2 md:h-full">
-          {/* Zoomed from the bottom left to keep the watermark outside the frame. */}
-          <img {...responsiveImage("/projectsImg/rajapushpa/rp-img2.webp", "(min-width: 768px) 900px, 125vw")} alt="Living room with a curved mustard sofa under a backlit leaf mural" loading="lazy" decoding="async" className="absolute inset-0 size-full origin-bottom-left scale-125 object-cover object-[35%_100%]" />
+          {/* `crop` keeps the watermark outside the frame. */}
+          <img {...responsiveImage(image.src, "(min-width: 768px) 900px, 125vw")} alt={image.alt} loading="lazy" decoding="async" className={`absolute inset-0 size-full object-cover ${image.crop}`} />
         </div>
         <div className="px-5 pt-5 pb-6 text-center sm:px-10 sm:py-12 md:text-left lg:px-14 lg:py-16">
           <h2 id="consultation-h" className="font-primary text-heading leading-[1.05] tracking-tight text-balance">Book a <em>free consultation</em></h2>
-          <p className="mx-auto mt-2.5 max-w-md text-[14px] leading-normal text-current/85 text-pretty sm:mt-5 sm:text-[16px] sm:leading-[1.7] md:mx-0">Share your property details, room requirements and approximate budget. A consultation helps clarify scope before major design or execution decisions are made.</p>
+          <p className="mx-auto mt-2.5 max-w-md text-[14px] leading-normal text-current/85 text-pretty sm:mt-5 sm:text-[16px] sm:leading-[1.7] md:mx-0">{text}</p>
           <TalkNowButton className="btn btn-accent mt-4 sm:mt-8">Book free consultation</TalkNowButton>
           <div className="mt-3 sm:mt-8">
             <a href="tel:+918978222980" className="inline-flex min-h-11 items-center gap-2.5 font-primary text-[25px] leading-none whitespace-nowrap transition-colors hover:text-[#ffb199] focus-visible:outline-2 focus-visible:outline-white sm:text-[32px] md:text-[26px] lg:text-[32px]">

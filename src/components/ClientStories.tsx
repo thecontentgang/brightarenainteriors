@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { responsiveImage } from "@/lib/responsiveImage";
 import { lockPageScroll } from "@/lib/scrollLock";
@@ -32,7 +32,7 @@ const GoogleLogo = () => (
 );
 
 /** "Client stories": six video testimonials that play in a dialog, and an endless row of Google reviews. */
-export default function ClientStories() {
+export default function ClientStories({ heading }: { heading: ReactNode }) {
   const [playing, setPlaying] = useState<(typeof VIDEOS)[number] | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -45,7 +45,7 @@ export default function ClientStories() {
   return (
     <section id="stories" aria-labelledby="stories-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] sm:mt-24">
       <div className="px-4 text-center sm:px-8">
-        <h2 id="stories-h" className="font-primary text-heading leading-[1.1] tracking-tight text-balance sm:leading-[1.05]">Hear it from <em>Hyderabad homeowners</em></h2>
+        <h2 id="stories-h" className="font-primary text-heading leading-[1.1] tracking-tight text-balance sm:leading-[1.05]">{heading}</h2>
       </div>
 
       <ul className={`mt-4 gap-2.5 sm:mt-9 sm:gap-4 lg:grid-cols-6 ${rail}`}>

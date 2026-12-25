@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useInView } from "framer-motion";
 import Link from "next/link";
 import ArrowButtons from "@/components/ArrowButtons";
 import { responsiveImage } from "@/lib/responsiveImage";
 import type { Project } from "@/views/data/ProjectsData";
 
-type ShowcaseProject = Pick<Project, "slug" | "title" | "shortDescription" | "heroImage">;
+export type ShowcaseProject = Pick<Project, "slug" | "title" | "shortDescription" | "heroImage">;
 
 const HOLD_MS = 3200;
 
@@ -15,7 +15,7 @@ const HOLD_MS = 3200;
  * "Portfolio": an endless row of project cards running off the right edge, sized so half of the last one shows.
  * The list is there twice; a finished move past either copy lands on the same card in the other one.
  */
-export default function ProjectsShowcase({ projects }: { projects: ShowcaseProject[] }) {
+export default function ProjectsShowcase({ heading, projects }: { heading: ReactNode; projects: ShowcaseProject[] }) {
   const row = useRef<HTMLUListElement>(null);
   const [held, setHeld] = useState(false);
   const [presses, setPresses] = useState(0);
@@ -74,7 +74,7 @@ export default function ProjectsShowcase({ projects }: { projects: ShowcaseProje
       {/* --edge lines the row up with the page's content column. */}
       <div className="relative grid justify-items-center gap-y-4 [--edge:max(12px,calc(50cqw-544px))] sm:gap-y-8 sm:[--edge:max(32px,calc(50cqw-544px))] md:grid-cols-[1fr_auto] md:items-end">
         <div className="px-(--edge) text-center md:justify-self-start md:pr-0 md:text-left">
-          <h2 id="projects-h" className="font-primary text-heading leading-[1.1] tracking-tight text-balance sm:leading-[1.05]">Homes we have <br /><em>handed over</em></h2>
+          <h2 id="projects-h" className="font-primary text-heading leading-[1.1] tracking-tight text-balance sm:leading-[1.05]">{heading}</h2>
         </div>
 
         <ul
