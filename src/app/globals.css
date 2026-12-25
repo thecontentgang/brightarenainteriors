@@ -13,6 +13,8 @@
   --font-primary-bold: var(--font-tt-bakers-bold), sans-serif;
   --font-primary: var(--font-tt-bakers), sans-serif;
   --font-secondary: var(--font-inter), sans-serif;
+  /* Segoe UI ships with Windows only; other devices use their own system font. */
+  --font-label: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 /*
@@ -78,6 +80,16 @@
 ::view-transition-new(site-header),
 ::view-transition-new(social-bar) {
   animation: none;
+}
+
+/* Small label above a heading. */
+@utility section-label {
+  margin-bottom: 6px;
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 /* Current stage in ProcessStages.tsx: lights up, then settles into a steady glow. */

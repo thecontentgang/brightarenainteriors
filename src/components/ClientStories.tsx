@@ -45,7 +45,7 @@ export default function ClientStories() {
   return (
     <section id="stories" aria-labelledby="stories-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] sm:mt-24">
       <div className="px-4 text-center sm:px-8">
-        <p className="text-[13px] font-semibold text-[#bf4720] sm:text-[15px]">Client stories</p>
+        <p className="section-label text-[#bf4720]">Client stories</p>
         <h2 id="stories-h" className="mt-0.5 font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">Hear it from <em>Hyderabad homeowners</em></h2>
       </div>
 

@@ -88,7 +88,7 @@ export default function StyleCards({ styles }: { styles: StyleCard[] }) {
       onBlur={() => setHeld(false)}
     >
       <div className="relative text-center">
-        <p className="text-[13px] font-semibold text-[#bf4720] sm:text-[15px]">Styles &amp; budgets</p>
+        <p className="section-label text-[#bf4720]">Styles &amp; budgets</p>
         <h2 id="styles-h" className="mt-0.5 font-primary text-heading leading-[1.05] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">From warm modern to <em>quiet luxury</em></h2>
         <p className="mt-1.5 text-[13px] text-[#4a1c13]/75 sm:mt-3 sm:text-[16px] lg:mt-6">Every style can be planned at the right budget.</p>
         <ArrowButtons items="style" onMove={(step) => open((active + step + count) % count)} className="mt-2 justify-center sm:mt-4 lg:absolute lg:right-0 lg:-bottom-3 lg:mt-0" />

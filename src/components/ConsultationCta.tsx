@@ -11,7 +11,7 @@ export default function ConsultationCta() {
           <img {...responsiveImage("/projectsImg/rajapushpa/rp-img2.webp", "(min-width: 768px) 900px, 125vw")} alt="Living room with a curved mustard sofa under a backlit leaf mural" loading="lazy" decoding="async" className="absolute inset-0 size-full origin-bottom-left scale-125 object-cover object-[35%_100%]" />
         </div>
         <div className="px-5 pt-5 pb-6 text-center sm:px-10 sm:py-12 md:text-left lg:px-14 lg:py-16">
-          <p className="text-[13px] font-semibold text-[#ffb199] sm:text-[15px]">Free consultation</p>
+          <p className="section-label text-[#ffb199]">Free consultation</p>
           <h2 id="consultation-h" className="mt-1 font-primary text-heading leading-[1.05] tracking-tight text-balance sm:mt-2">Book a <em>free consultation</em></h2>
           <p className="mx-auto mt-2.5 max-w-md text-[14px] leading-normal text-current/85 text-pretty sm:mt-5 sm:text-[16px] sm:leading-[1.7] md:mx-0">Share your property details, room requirements and approximate budget. A consultation helps clarify scope before major design or execution decisions are made.</p>
           <TalkNowButton className="btn btn-accent mt-4 w-full sm:mt-8 sm:w-auto">Book free consultation</TalkNowButton>

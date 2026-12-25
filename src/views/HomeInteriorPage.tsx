@@ -195,21 +195,18 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
       <JsonLd data={serviceJsonLd(service)} />
       <SmoothScroll />
 
-      {/* Brown cards and cream space take turns down the page. */}
+      {/* A cream section right after another one drops its top space (pt-0), so every gap is the same. */}
       {/* HERO. The top padding clears the fixed navbar, and from md the breadcrumb; the image crops hide the photos' top right watermark. */}
       <Band dark className="mt-2 pt-[78px]! sm:mt-4 sm:pt-[70px]! md:pt-[140px]! lg:pt-[94px]! xl:pt-[72px]!">
         <section aria-labelledby="hero-h" className="mx-auto max-w-6xl px-4 text-center sm:px-8">
           <p className="inline-flex items-center gap-1.5 rounded-full border border-current/15 bg-[#f7f4ee] p-1.5 pr-2.5 text-[#4a1c13] text-[clamp(9px,2.8vw,11px)] font-semibold whitespace-nowrap sm:gap-2.5 sm:pr-4 sm:text-[13px]">
-            <span className="rounded-full bg-[#ff7043] px-2 py-1.5 text-[9px] font-extrabold uppercase leading-none tracking-[0.12em] text-white sm:px-3 sm:py-2 sm:text-[11px]">Hyderabad</span>
+            <span className="rounded-full bg-[#ff7043] px-2 py-1.5 font-label text-[10px] font-normal uppercase leading-none tracking-[0.12em] text-white sm:px-3 sm:py-2">Hyderabad</span>
             Apartments · Independent homes · Villas
           </p>
-          <div className="relative mt-3 sm:mt-4">
-            {/* Dark on the photos' bright ceilings, with a soft light edge for the darker spots. Swipes pass through. */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 px-3 pt-4 text-[#4a1c13] [--em:#bf4720] [text-shadow:0_0_3px_#fff,0_0_10px_#fff,0_0_26px_#fff] sm:px-8 sm:pt-5">
-              <h1 id="hero-h" className="mx-auto max-w-5xl font-primary text-[5.3vw] leading-[0.98] tracking-tight text-balance md:text-[clamp(38px,4.6vw,60px)]">
-                Home Interior Design in Hyderabad for <em>Modern Homes</em>
-              </h1>
-            </div>
+          <h1 id="hero-h" className="mx-auto mt-5 sm:mt-7 max-w-5xl font-primary text-[clamp(32px,5vw,64px)] leading-[0.98] tracking-tight text-balance">
+            Home Interior Design in Hyderabad for <em>Modern Homes</em>
+          </h1>
+          <div className="mt-6 sm:mt-8">
             <ImageCarousel
               images={HERO_IMAGES}
               label="Home interiors by Bright Arena"
@@ -243,7 +240,7 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
         </section>
       </Band>
 
-      <Band>
+      <Band className="[&_.font-secondary]:font-label [&_.font-secondary]:text-[10px] [&_.font-secondary]:font-normal">
         <TrustedCommunities />
       </Band>
 
@@ -255,11 +252,11 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
         <WhatWeDesign />
       </Band>
 
-      <Band dark>
+      <Band className="pt-0!">
         <ProjectsShowcase projects={PROJECTS} />
       </Band>
 
-      <Band>
+      <Band className="pt-0!">
         <StyleCards styles={STYLES} />
       </Band>
 
@@ -271,15 +268,14 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
         <TurnkeyScope />
       </Band>
 
-      <Band dark>
+      <Band className="pt-0!">
         <BudgetGuide />
       </Band>
 
-      <Band>
+      <Band className="pt-0!">
         <ClientStories />
       </Band>
 
-      {/* Three cream sections in a row: only the first keeps its top space, so every gap is the same. */}
       <Band className="pt-0!">
         <ConsultationCta />
       </Band>
@@ -288,7 +284,7 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
         <FaqList faqs={FAQS} />
       </Band>
 
-      <Band dark>
+      <Band className="pt-0!">
         <CompleteGuide
           heading={<>Home interior design in Hyderabad: <em>the complete guide</em></>}
           summary="6 chapters, 24 topics, about 17 minutes of reading"

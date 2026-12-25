@@ -25,7 +25,7 @@ export default function BudgetGuide() {
   return (
     <section id="budget" aria-labelledby="budget-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] px-4 sm:mt-24 sm:px-8">
       <div className="text-center">
-        <p className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">Cost &amp; budget</p>
+        <p className="section-label text-(--accent)">Cost &amp; budget</p>
         <h2 id="budget-h" className="mt-0.5 font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">What decides <em>your interior budget</em></h2>
         <p className="mt-2 text-[13px] leading-normal text-current/75 text-balance sm:mt-3 sm:text-[16px]">There is no single price. These are the factors that shape your quotation.</p>
       </div>

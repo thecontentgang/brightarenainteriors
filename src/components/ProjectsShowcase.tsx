@@ -74,7 +74,7 @@ export default function ProjectsShowcase({ projects }: { projects: ShowcaseProje
       {/* --edge lines the row up with the page's content column. */}
       <div className="grid justify-items-center gap-y-4 [--edge:max(12px,calc(50cqw-544px))] sm:gap-y-8 sm:[--edge:max(32px,calc(50cqw-544px))] md:grid-cols-[1fr_auto] md:items-end">
         <div className="px-(--edge) text-center md:justify-self-start md:pr-0 md:text-left">
-          <p className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">Portfolio</p>
+          <p className="section-label text-(--accent)">Portfolio</p>
           <h2 id="projects-h" className="mt-0.5 font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">Homes we have <em>handed over</em></h2>
         </div>
 

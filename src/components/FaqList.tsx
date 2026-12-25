@@ -7,7 +7,7 @@ export default function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) 
     <section id="faq" aria-labelledby="faq-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] px-4 sm:mt-24 sm:px-8 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-x-20">
       <FaqJsonLd faqs={faqs} />
       <div className="text-center lg:sticky lg:top-32 lg:self-start lg:text-left">
-        <p className="text-[13px] font-semibold text-[#bf4720] sm:text-[15px]">FAQ</p>
+        <p className="section-label text-[#bf4720]">FAQ</p>
         <h2 id="faq-h" className="mt-0.5 font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">Frequently <em>Asked Questions</em></h2>
         <p className="mx-auto mt-1.5 max-w-md text-[13px] leading-normal text-[#4a1c13]/75 text-balance sm:mt-3 sm:text-[16px] sm:leading-[1.7] lg:mx-0 lg:mt-5 lg:text-pretty">Still deciding? A consultation helps clarify scope before major design or execution decisions are made.</p>
         <TalkNowButton className="btn btn-primary mt-3.5 sm:mt-6 lg:mt-8">Start a consultation</TalkNowButton>

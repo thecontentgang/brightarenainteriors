@@ -120,7 +120,7 @@ export default function ProcessStages() {
   return (
     <section id="process" aria-labelledby="process-h" className="mx-auto mt-16 max-w-6xl scroll-mt-[86px] px-4 sm:mt-24 sm:px-8">
       <div className="text-center">
-        <p className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">How it works</p>
+        <p className="section-label text-(--accent)">How it works</p>
         <h2 id="process-h" className="mt-0.5 font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">From first meeting <em>to handover</em></h2>
         <p className="mt-1.5 text-[clamp(11.5px,3.4vw,13px)] text-current/75 sm:mt-3 sm:text-[16px]">Seven clear stages, so every decision stays connected.</p>
       </div>

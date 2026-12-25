@@ -43,7 +43,7 @@ export default function HomeTypePicker({ homes }: { homes: HomeType[] }) {
     <section id="home-types" aria-labelledby="home-types-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] px-4 sm:mt-20 sm:px-8 md:scroll-mt-28">
       <div className="text-center md:flex md:items-end md:justify-between md:gap-8 md:text-left">
         <div>
-          <p className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">Start with your home</p>
+          <p className="section-label text-(--accent)">Start with your home</p>
           <h2 id="home-types-h" className="mt-0.5 font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">Which home are you <em>planning?</em></h2>
         </div>
         <p className="mt-1 text-[13px] text-current/75 sm:mt-3 sm:text-[16px] md:shrink-0 md:pb-1">Pick your home type to see how we plan it.</p>
@@ -91,7 +91,7 @@ export default function HomeTypePicker({ homes }: { homes: HomeType[] }) {
               <a href={home.guide} className="mt-0.5 inline-flex min-h-11 items-center text-[13px] font-semibold text-(--accent) underline decoration-[#ff7043] decoration-2 underline-offset-[5px] transition-colors hover:text-[#4a1c13] focus-visible:outline-2 focus-visible:outline-(--accent) sm:mt-3 sm:text-[15px]">Read the full guide: {home.name}</a>
             </div>
             <div className="border-t border-current/15 pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-8">
-              <h4 className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">What we plan for</h4>
+              <h4 className="section-label text-(--accent)">What we plan for</h4>
               <ul className="mt-1.5 grid gap-1 text-[13px] font-medium sm:mt-4 sm:gap-2.5 sm:text-[15px]">
                 {home.plansFor.map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
