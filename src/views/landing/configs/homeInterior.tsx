@@ -13,7 +13,7 @@ export const homeInteriorConfig: LandingConfig = {
     h1Tail: "Modern Homes",
     sub: "Space planning, storage, lighting, materials, comfort, and maintenance, decided before execution begins. From an empty floor plan to a finished home, with greater clarity and control.",
     ticks: ["Free consultation with the design team", "Complete turnkey homes or selected rooms", "Clear scope: materials, finishes, timelines and exclusions"],
-    stats: [["350+", "Luxury homes"], ["30+", "Communities"], ["15+", "Years exp"], ["100%", "Satisfaction"]],
+    stats: [["380+", "Luxury homes"], ["30+", "Communities"], ["15+", "Years exp"], ["100%", "Satisfaction"]],
   },
   tiles: {
     h: ["What are you", "planning?"],

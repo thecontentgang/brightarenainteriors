@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 import { responsiveImage } from "@/lib/responsiveImage";
 import TalkNowButton from "./TalkNowButton";
 
@@ -33,9 +34,47 @@ const Plan = () => (
   </svg>
 );
 
-/** "See it before it is built": drag across the frame to wipe between a 2D plan and a 3D view. */
+/** "See it before it is built": the 3D view wipes over the 2D plan once on arrival, then follows a drag, a tap or the arrow keys. */
 export default function PlanCompare({ heading, text, steps, image }: { heading: ReactNode; text: string; steps: string[]; image: { src: string; alt: string; crop: string } }) {
   const [split, setSplit] = useState(50);
+  const [dragging, setDragging] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
+  const press = useRef<{ x: number; y: number } | null>(null);
+  const touched = useRef(false);
+  const inView = useInView(frame, { once: true, amount: 0.6 });
+  const still = useReducedMotion();
+
+  // Plan, then room, then half and half, so the picture explains itself.
+  useEffect(() => {
+    if (!inView || still) return;
+    const timers = [[100, 100], [1300, 0], [2900, 50]].map(([ms, to]) => setTimeout(() => { if (!touched.current) setSplit(to); }, ms));
+    return () => timers.forEach(clearTimeout);
+  }, [inView, still]);
+
+  const moveTo = (value: number) => {
+    touched.current = true;
+    setSplit(Math.min(100, Math.max(0, value)));
+  };
+  const follow = (e: { clientX: number }) => {
+    const box = frame.current!.getBoundingClientRect();
+    moveTo(((e.clientX - box.left) / box.width) * 100);
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!press.current) return;
+    if (!dragging) {
+      // A mostly vertical move is the page scrolling, not a drag.
+      const dx = Math.abs(e.clientX - press.current.x);
+      if (dx < 5 || dx < Math.abs(e.clientY - press.current.y)) return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setDragging(true);
+    }
+    follow(e);
+  };
+  const release = () => {
+    press.current = null;
+    setDragging(false);
+  };
+  const glide = `ease-out motion-reduce:transition-none ${dragging ? "duration-100" : "duration-1000"}`;
   return (
     <section id="plan" aria-labelledby="plan-h" className="mx-auto max-w-6xl scroll-mt-[86px] px-4 sm:px-8">
       <div className="grid rounded-3xl bg-[#4a1c13] px-5 py-7 text-[#f7f4ee] [--em:#ff7043] sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-14 lg:rounded-[32px] lg:pl-14">
@@ -52,17 +91,26 @@ export default function PlanCompare({ heading, text, steps, image }: { heading: 
         </ol>
       </div>
 
-      <div className="relative mt-5 aspect-[10/7] overflow-hidden rounded-2xl text-[#4a1c13] sm:mt-9 sm:rounded-3xl lg:row-span-2 lg:mt-0">
-        <img {...responsiveImage(image.src, "(min-width: 1024px) 860px, 130vw")} alt={image.alt} loading="lazy" decoding="async" className={`absolute inset-0 size-full object-cover ${image.crop}`} />
-        <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>
+      {/* The whole frame drags, not only the handle. The hidden slider below serves the keyboard and screen readers. */}
+      <div
+        ref={frame}
+        onPointerDown={(e) => { if (e.isPrimary && e.button === 0) press.current = { x: e.clientX, y: e.clientY }; }}
+        onPointerMove={onPointerMove}
+        onPointerUp={release}
+        onPointerCancel={release}
+        onPointerLeave={() => { if (!dragging) release(); }}
+        onClick={follow}
+        className="relative mt-5 aspect-[10/7] cursor-ew-resize touch-pan-y overflow-hidden rounded-2xl text-[#4a1c13] select-none sm:mt-9 sm:rounded-3xl lg:row-span-2 lg:mt-0"
+      >
+        <img {...responsiveImage(image.src, "(min-width: 1024px) 860px, 130vw")} alt={image.alt} draggable={false} loading="lazy" decoding="async" className={`absolute inset-0 size-full object-cover ${image.crop}`} />
+        <div className={`absolute inset-0 transition-[clip-path] ${glide}`} style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>
           <Plan />
         </div>
-        <span className={`${LABEL} left-2.5 sm:left-4`}>2D plan</span>
-        <span className={`${LABEL} right-2.5 sm:right-4`}>3D view</span>
-        {/* The whole frame is the slider, so a drag can start anywhere and the arrow keys work. */}
-        <input type="range" min={0} max={100} value={split} onChange={(e) => setSplit(Number(e.target.value))} aria-label="Compare the 2D plan with the 3D view" aria-valuetext={`${split}% 2D plan`} className="peer absolute inset-0 size-full cursor-ew-resize touch-pan-y appearance-none opacity-0" />
-        <span aria-hidden="true" style={{ left: `${split}%` }} className="pointer-events-none absolute inset-y-0 -ml-px grid w-0.5 place-items-center bg-[#ff7043] outline-offset-2 peer-focus-visible:outline-2 peer-focus-visible:outline-white">
-          <span className="grid size-11 place-items-center rounded-full bg-[#ff7043] text-white shadow-lg sm:size-13">
+        <span className={`${LABEL} left-2.5 transition-opacity duration-300 sm:left-4 ${split < 20 ? "opacity-0" : ""}`}>2D plan</span>
+        <span className={`${LABEL} right-2.5 transition-opacity duration-300 sm:right-4 ${split > 80 ? "opacity-0" : ""}`}>3D view</span>
+        <input type="range" min={0} max={100} step={5} value={Math.round(split)} onChange={(e) => moveTo(Number(e.target.value))} aria-label="Compare the 2D plan with the 3D view" aria-valuetext={`${Math.round(split)}% 2D plan`} className="peer pointer-events-none absolute inset-0 size-full appearance-none opacity-0" />
+        <span aria-hidden="true" style={{ left: `${split}%` }} className={`pointer-events-none absolute inset-y-0 -ml-px transition-[left] ${glide} w-0.5 bg-[#ff7043] outline-offset-2 peer-focus-visible:outline-2 peer-focus-visible:outline-white`}>
+          <span className="absolute top-1/2 left-1/2 grid size-11 -translate-1/2 place-items-center rounded-full bg-[#ff7043] text-white shadow-lg sm:size-13">
             <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" /></svg>
           </span>
         </span>

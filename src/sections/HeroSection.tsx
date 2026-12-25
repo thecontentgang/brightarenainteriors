@@ -257,7 +257,7 @@ const MinimalHero: React.FC = () => {
           >
             <div className="flex items-center justify-center gap-8 md:gap-10 w-full md:w-auto">
               <div className="flex flex-col items-center">
-                <span className="text-white text-2xl md:text-3xl font-bold">350+</span>
+                <span className="text-white text-2xl md:text-3xl font-bold">380+</span>
                 <span className="text-white/70 text-[10px] md:text-xs tracking-[0.2em] uppercase mt-0.5 md:mt-1">Projects</span>
               </div>
               <div className="w-px h-10 md:h-12 bg-white/20" />

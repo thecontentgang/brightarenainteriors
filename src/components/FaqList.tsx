@@ -39,7 +39,7 @@ export default function FaqList({ text, faqs, topics, whatsapp }: {
         <h2 id="faq-h" className="font-primary text-heading leading-[1.1] tracking-tight text-balance sm:leading-[1.05]">Frequently <em>Asked Questions</em></h2>
         <p className="mx-auto mt-1.5 max-w-md text-[13px] leading-normal text-[#4a1c13]/75 text-balance sm:mt-3 sm:text-[16px] sm:leading-[1.7] lg:mx-0 lg:mt-5 lg:text-pretty">{text}</p>
         {filters && (
-          <div role="group" aria-label="Filter the questions" className="mt-3 flex justify-center gap-1.5 sm:mt-6 sm:gap-2 lg:justify-start">
+          <div role="group" aria-label="Filter the questions" className="mt-3 flex flex-wrap justify-center gap-1.5 sm:mt-6 sm:gap-2 lg:justify-start">
             {Object.entries(filters).map(([name, list]) => (
               <button key={name} type="button" aria-pressed={name === topic} onClick={() => setTopic(name)} className="flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-current/20 bg-white px-3 text-[12.5px] font-semibold transition-colors hover:border-[#ff7043] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bf4720] aria-pressed:border-transparent aria-pressed:bg-[#4a1c13] aria-pressed:text-white sm:text-[14px]">
                 {name}

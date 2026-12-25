@@ -38,7 +38,7 @@ export default function Design2d3dPage({ service }: { service: ServiceItem }) {
         ],
         label: "3D interior views by Bright Arena",
         stats: [
-          { value: "350+", label: "Luxury homes" },
+          { value: "380+", label: "Luxury homes" },
           { value: "15+", label: "Years" },
           { value: "2D+3D", label: "One process" },
           { value: "100%", label: "Satisfaction" },

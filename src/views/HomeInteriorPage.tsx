@@ -161,7 +161,7 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
           images: HERO_IMAGES,
           label: "Home interiors by Bright Arena",
           stats: [
-            { value: "350+", label: "Luxury homes" },
+            { value: "380+", label: "Luxury homes" },
             { value: "30+", label: "Communities" },
             { value: "15+", label: "Years" },
             { value: "100%", label: "Satisfaction" },

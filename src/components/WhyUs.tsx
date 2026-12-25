@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import TalkNowButton from "./TalkNowButton";
 
-/** "Why Bright Arena": four short reasons in panels, then the numbers and a button. */
+/** "Why Bright Arena": short reasons in panels, then the numbers and a button. */
 export default function WhyUs({ heading, text, reasons, stats, link }: { heading: ReactNode; text: string; reasons: { name: string; text: string; icon: string }[]; stats: [value: string, label: string][]; link: { label: string; guide: string } }) {
   return (
     <section id="why" aria-labelledby="why-h" className="mx-auto max-w-6xl scroll-mt-[86px] px-4 sm:px-8">
@@ -10,9 +10,10 @@ export default function WhyUs({ heading, text, reasons, stats, link }: { heading
       <h2 id="why-h" className="font-primary text-heading leading-[1.1] tracking-tight text-balance sm:leading-[1.05]">{heading}</h2>
       <p className="mx-auto mt-2 max-w-xl text-[13.5px] leading-normal text-current/85 text-balance sm:mt-3 sm:text-[16px] lg:mx-0 lg:max-w-[330px] lg:pb-1">{text}</p>
       </div>
-      <ul className="mt-5 grid grid-cols-2 gap-2 sm:mt-9 sm:gap-4 lg:grid-cols-4">
+      {/* Four in one row; five as three and two. */}
+      <ul className={`mt-5 grid grid-cols-2 gap-2 sm:mt-9 sm:gap-4 ${reasons.length === 5 ? "lg:grid-cols-6 lg:*:col-span-2 lg:*:nth-[n+4]:col-span-3" : "lg:grid-cols-4"}`}>
         {reasons.map((r) => (
-          <li key={r.name} className="rounded-2xl border border-white/20 bg-white/8 p-3.5 sm:rounded-3xl sm:p-6">
+          <li key={r.name} className="rounded-2xl border border-white/20 bg-white/8 p-3.5 max-lg:last:odd:col-span-2 sm:rounded-3xl sm:p-6">
             <svg viewBox="0 0 24 24" className="size-9 rounded-xl bg-[#ff7043] p-2 text-white sm:size-11 sm:p-2.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={r.icon} /></svg>
             <h3 className="mt-3 font-primary text-[18px] leading-tight text-balance sm:mt-4 sm:text-[24px]">{r.name}</h3>
             <p className="mt-1 text-[12.5px] leading-normal text-current/85 text-pretty sm:mt-2.5 sm:text-[15px] sm:leading-relaxed">{r.text}</p>

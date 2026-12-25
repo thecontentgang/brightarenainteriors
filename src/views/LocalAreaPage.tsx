@@ -1,4 +1,4 @@
-import AreasMap, { type AreaName } from "@/components/AreasMap";
+import AreaList from "@/components/AreaList";
 import ClientStories from "@/components/ClientStories";
 import CompleteGuide from "@/components/CompleteGuide";
 import ConsultationCta from "@/components/ConsultationCta";
@@ -81,7 +81,7 @@ export default function LocalAreaPage({ slug }: { slug: string }) {
         images={copy.hero.images}
         label="Interiors by Bright Arena"
         stats={[
-          { value: "350+", label: "Homes" },
+          { value: "380+", label: "Homes" },
           { value: "30+", label: "Communities" },
           { value: "15+", label: "Years" },
           { value: "2D/3D", label: "Before work" },
@@ -194,13 +194,13 @@ export default function LocalAreaPage({ slug }: { slug: string }) {
             { name: "Seen in 2D / 3D", text: "Important decisions are easier to understand before you approve them.", icon: ICON.cube },
             { name: "Coordinated", text: "The agreed concept stays connected to what happens on site.", icon: ICON.route },
           ]}
-          stats={[["350+", "Homes"], ["30+", "Communities"], ["15+", "Years"]]}
+          stats={[["380+", "Homes"], ["30+", "Communities"], ["15+", "Years"]]}
           link={{ label: "How to compare designers", guide: guide.to("why") }}
         />
       </Band>
 
       <Band className="pt-0!">
-        <AreasMap heading={<>Areas we serve <em>around {area}</em></>} text={copy.areas.text} current={area as AreaName} areas={copy.areas.list} whatsapp={whatsapp} />
+        <AreaList heading={<>Areas we serve <em>around {area}</em></>} current={area} areas={copy.areas} />
       </Band>
 
       <Band className="pt-0!">

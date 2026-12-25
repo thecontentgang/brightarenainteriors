@@ -8,7 +8,7 @@ import { servicesData } from "./data/servicesData";
 
 const STATS = [
   { value: "15+", label: "Years of practice" },
-  { value: "350+", label: "Projects delivered" },
+  { value: "380+", label: "Projects delivered" },
   { value: "200+", label: "Design experts" },
 ];
 

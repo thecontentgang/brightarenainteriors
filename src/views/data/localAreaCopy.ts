@@ -1,5 +1,3 @@
-import type { AreaName } from "@/components/AreasMap";
-
 type Photo = { src: string; alt: string; crop?: string };
 type CroppedPhoto = Required<Photo>;
 /** Heading, text and three planning points of one property type. */
@@ -14,7 +12,7 @@ export interface LocalAreaCopy {
   turnkey: string;
   budget: string;
   why: string;
-  areas: { text: string; list: { name: AreaName; note: string; href?: string }[] };
+  areas: { name: string; href?: string }[];
   consultation: { text: string; image: CroppedPhoto };
 }
 
@@ -81,17 +79,7 @@ export const localAreaCopy: Record<string, LocalAreaCopy> = {
     turnkey: "Discussion to site in a logical order. A clearly defined scope makes it easier to understand what will move forward during execution.",
     budget: "Bedroom count alone cannot produce a dependable estimate. See what does.",
     why: "Two similar apartments can belong to people with very different routines, so we plan around yours.",
-    areas: {
-      text: "Our studio is here, so your site is never far from the team planning it.",
-      list: [
-        { name: "Gachibowli", note: "Gated apartments, larger homes and workplaces." },
-        { name: "Kondapur", note: "Apartments and professional households.", href: link.kondapur },
-        { name: "HITEC City", note: "High-rise homes close to work.", href: link.hitec },
-        { name: "Financial District", note: "New apartments close to work." },
-        { name: "Nanakramguda", note: "Larger residential properties." },
-        { name: "Kokapet", note: "Larger residential properties." },
-      ],
-    },
+    areas: [{ name: "Gachibowli" }, { name: "Kondapur", href: link.kondapur }, { name: "HITEC City", href: link.hitec }, { name: "Financial District" }, { name: "Nanakramguda" }, { name: "Kokapet" }],
     consultation: {
       text: "Bring your floor plan and talk about what bothers you, what you need more of, and how you want each room to work.",
       image: { src: `${ETNA}/sr-img4.webp`, alt: "Living room with a pale sofa and brass wall panels", crop: "object-[60%_100%] origin-bottom scale-140" },
@@ -139,17 +127,7 @@ export const localAreaCopy: Record<string, LocalAreaCopy> = {
     turnkey: "One workflow from consultation to handover, so you don’t coordinate separate design and execution teams yourself.",
     budget: "Not the number of bedrooms alone. See how each choice moves your estimate.",
     why: "Personalised planning and functional design, connected from drawings to handover.",
-    areas: {
-      text: "One residential and commercial corridor in western Hyderabad, close to our Gachibowli studio.",
-      list: [
-        { name: "HITEC City", note: "Hybrid work, high-rise apartments, tech-heavy routines." },
-        { name: "Madhapur", note: "High-rise homes where furniture size and light matter early.", href: link.madhapur },
-        { name: "Kondapur", note: "Family homes with different storage needs.", href: link.kondapur },
-        { name: "Gachibowli", note: "Homes and workplaces. Our studio is here.", href: link.gachibowli },
-        { name: "Financial District", note: "Apartments and offices in one corridor." },
-        { name: "Nanakramguda", note: "Western Hyderabad homes and offices." },
-      ],
-    },
+    areas: [{ name: "HITEC City" }, { name: "Madhapur", href: link.madhapur }, { name: "Kondapur", href: link.kondapur }, { name: "Gachibowli", href: link.gachibowli }, { name: "Financial District" }, { name: "Nanakramguda" }],
     consultation: {
       text: "Share your property type, locality and the rooms you want to cover. We will call you back to discuss the scope.",
       image: { src: `${RAJ}/rp-img5.webp`, alt: "Breakfast counter beside a tall display shelf and pooja doors", crop: "object-[30%_100%] origin-bottom-left scale-130" },
@@ -197,17 +175,7 @@ export const localAreaCopy: Record<string, LocalAreaCopy> = {
     turnkey: "Each decision affects the next. Clear inclusions and exclusions prevent avoidable confusion once work moves to the site.",
     budget: "One fixed BHK number rarely tells the whole story. See what changes yours.",
     why: "Good design here also means society rules, service-lift timings and site coordination, planned early.",
-    areas: {
-      text: "Hyderabad’s western residential and business corridor, near our Gachibowli studio.",
-      list: [
-        { name: "Kondapur", note: "Apartments, gated communities and family homes." },
-        { name: "HITEC City", note: "High-rise apartments close to work.", href: link.hitec },
-        { name: "Madhapur", note: "New homes and renovations.", href: link.madhapur },
-        { name: "Gachibowli", note: "Larger gated-community homes. Our studio is here.", href: link.gachibowli },
-        { name: "Kothaguda", note: "Utility balconies and compact passages." },
-        { name: "Hafeezpet", note: "New homes and renovations." },
-      ],
-    },
+    areas: [{ name: "Kondapur" }, { name: "HITEC City", href: link.hitec }, { name: "Madhapur", href: link.madhapur }, { name: "Gachibowli", href: link.gachibowli }, { name: "Kothaguda" }, { name: "Hafeezpet" }],
     consultation: {
       text: "Bring your floor plan, explain the rooms that need attention, and share practical concerns before discussing finishes.",
       image: { src: `${KOLLUR}/kl-img3.webp`, alt: "Dining table under ring lights beside a marble kitchen counter", crop: "object-[35%_100%] origin-bottom-left scale-130" },
@@ -255,17 +223,7 @@ export const localAreaCopy: Record<string, LocalAreaCopy> = {
     turnkey: "Design and execution through one connected process. Rooms, materials, approvals and exclusions are understood before site work advances.",
     budget: "Bedroom count helps describe a home. It cannot explain an estimate; these choices can.",
     why: "Society permissions, material movement and service-lift access are part of the plan, not a surprise.",
-    areas: {
-      text: "Madhapur and the western Hyderabad corridor around it, near our Gachibowli studio.",
-      list: [
-        { name: "Madhapur", note: "Apartments that balance home, office and hybrid work." },
-        { name: "HITEC City", note: "High-rise apartments.", href: link.hitec },
-        { name: "Kondapur", note: "Gated-community homes.", href: link.kondapur },
-        { name: "Gachibowli", note: "Gated-community homes. Our studio is here.", href: link.gachibowli },
-        { name: "Jubilee Hills", note: "Different property sizes and layouts." },
-        { name: "Kavuri Hills", note: "Homes with renovation needs of their own." },
-      ],
-    },
+    areas: [{ name: "Madhapur" }, { name: "HITEC City", href: link.hitec }, { name: "Kondapur", href: link.kondapur }, { name: "Gachibowli", href: link.gachibowli }, { name: "Jubilee Hills" }, { name: "Kavuri Hills" }],
     consultation: {
       text: "Share the property type, location, rooms you want to cover, and the problems you want the design to solve.",
       image: { src: `${SUMA}/dine-area.webp`, alt: "Living and dining hall with a wooden ceiling and long bench", crop: "object-[25%_100%] origin-bottom-left scale-130" },
@@ -313,17 +271,7 @@ export const localAreaCopy: Record<string, LocalAreaCopy> = {
     turnkey: "The value comes from clarity around rooms, materials, approvals and exclusions, not from the word “turnkey” on a proposal.",
     budget: "The estimate depends on more than the number of bedrooms. See how each choice moves it.",
     why: "Similar apartments can belong to very different households, so the plan starts with yours.",
-    areas: {
-      text: "Whitefields and Hyderabad’s western corridor around it, near our Gachibowli studio.",
-      list: [
-        { name: "Whitefields", note: "Apartment communities, villas and workplaces." },
-        { name: "Kondapur", note: "Gated-community apartments.", href: link.kondapur },
-        { name: "HITEC City", note: "High-rise homes close to the technology district.", href: link.hitec },
-        { name: "Madhapur", note: "Apartments and homes near work.", href: link.madhapur },
-        { name: "Gachibowli", note: "Apartments and homes. Our studio is here.", href: link.gachibowli },
-        { name: "Kothaguda", note: "A mix of apartments and homes." },
-      ],
-    },
+    areas: [{ name: "Whitefields" }, { name: "Kondapur", href: link.kondapur }, { name: "HITEC City", href: link.hitec }, { name: "Madhapur", href: link.madhapur }, { name: "Gachibowli", href: link.gachibowli }, { name: "Kothaguda" }],
     consultation: {
       text: "Share your property type, location, rooms to be covered, and the everyday problems you want the interior to solve.",
       image: { src: `${SOUH}/master-bed-room-three.webp`, alt: "Bedroom with a window seat, wardrobes and an arched mural", crop: "object-bottom" },

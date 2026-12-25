@@ -77,7 +77,7 @@ export default function AboutPage() {
 
             <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/75 max-w-xl mx-auto leading-relaxed">
               Bright Arena Interiors is Hyderabad&apos;s premier luxury design studio
-              15 years, 350+ transformations, one obsession: spaces that feel
+              15 years, 380+ transformations, one obsession: spaces that feel
               unmistakably yours.
             </motion.p>
             <motion.div variants={fadeUp} className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
@@ -152,7 +152,7 @@ export default function AboutPage() {
               <motion.div className="lg:col-span-3" initial={{ opacity: 0, x: 60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
                 <div className="space-y-10">
                   <div className="border-b border-gray-300 pb-8">
-                    <h3 className="text-5xl font-serif text-[#4a1c13]">350+</h3>
+                    <h3 className="text-5xl font-serif text-[#4a1c13]">380+</h3>
                     <p className="mt-2 text-gray-600">Completed Interior Projects</p>
                   </div>
                   <div className="border-b border-gray-300 pb-8">

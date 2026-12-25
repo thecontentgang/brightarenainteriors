@@ -16,8 +16,9 @@ export interface TypeOption {
   plansFor: string[];
   /** Ends the button label "Plan my ...". */
   plan: string;
-  /** Link to the matching topic in CompleteGuide. */
+  /** Link to the matching topic in CompleteGuide, or to a page of its own with its label in `more`. */
   guide: string;
+  more?: string;
 }
 
 /** "Which home are you planning?": a card per type picks the plan shown in the panel below. All copy is in the server HTML. */
@@ -91,7 +92,7 @@ export default function TypePicker({ heading, hint, label, items: homes }: { hea
             <div>
               <h3 className="font-primary text-[20px] leading-[1.1] tracking-tight text-balance sm:text-[30px]">{home.heading}</h3>
               <p className="mt-1.5 max-w-xl text-[13px] leading-normal text-current/85 sm:mt-4 sm:text-[16px] sm:leading-[1.7]">{home.text}</p>
-              <a href={home.guide} className="mt-0.5 inline-flex min-h-11 items-center text-[13px] font-semibold text-(--accent) underline decoration-[#ff7043] decoration-2 underline-offset-[5px] transition-colors hover:text-[#4a1c13] focus-visible:outline-2 focus-visible:outline-(--accent) sm:mt-3 sm:text-[15px]">Read the full guide: {home.name}</a>
+              <a href={home.guide} className="mt-0.5 inline-flex min-h-11 items-center text-[13px] font-semibold text-(--accent) underline decoration-[#ff7043] decoration-2 underline-offset-[5px] transition-colors hover:text-[#4a1c13] focus-visible:outline-2 focus-visible:outline-(--accent) sm:mt-3 sm:text-[15px]">{home.more ?? `Read the full guide: ${home.name}`}</a>
             </div>
             <div className="border-t border-current/15 pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-8">
               <h4 className="section-label text-(--accent)">What we plan for</h4>

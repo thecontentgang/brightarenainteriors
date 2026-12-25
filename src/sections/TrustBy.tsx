@@ -21,7 +21,7 @@ const logoName = (src: string) => {
 const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const stats = [
-  { value: "350+", label: "Luxury Homes" },
+  { value: "380+", label: "Luxury Homes" },
   { value: "30+", label: "Premium Communities" },
   { value: "15+", label: "Years Experience" },
   { value: "100%", label: "Client Satisfaction" },
