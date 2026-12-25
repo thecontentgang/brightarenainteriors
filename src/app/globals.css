@@ -90,6 +90,13 @@
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  /* Laptop and desktop: the homepage's label style. !important wins over the colour class next to it. */
+  @media (width >= 64rem) {
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: 2px;
+    color: #ff7043 !important;
+  }
 }
 
 /* Current stage in ProcessStages.tsx: lights up, then settles into a steady glow. */

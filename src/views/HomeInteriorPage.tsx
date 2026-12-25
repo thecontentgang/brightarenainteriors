@@ -180,10 +180,10 @@ const STYLES: StyleCard[] = [
   },
 ];
 
-/** Background of one section: a soft beige card with curved corners, or the plain cream page. Sections take their text, line and accent colours from it, so any section can sit on either. */
+/** Background of one section: a soft beige strip across the full width, or the plain cream page. Sections take their text, line and accent colours from it, so any section can sit on either. */
 function Band({ tinted = false, className = "", children }: { tinted?: boolean; className?: string; children: ReactNode }) {
   return (
-    <div className={`py-14 sm:py-24 [&_:is(h1,h2)_em]:text-(--em) [&>section]:mt-0 ${tinted ? "mx-2 rounded-[28px] bg-[#ece1d1] max-sm:[&>section]:px-3 sm:mx-4 sm:rounded-[40px] [--accent:#a63c19] [--em:#d64a1e]" : "[--accent:#bf4720] [--em:#e8582b]"} ${className}`}>
+    <div className={`py-14 sm:py-24 [&_:is(h1,h2)]:capitalize [&_:is(h1,h2)_em]:text-(--em) [&>section]:mt-0 ${tinted ? "bg-[#ece1d1] [--accent:#a63c19] [--em:#d64a1e]" : "[--accent:#bf4720] [--em:#e8582b]"} ${className}`}>
       {children}
     </div>
   );
@@ -200,7 +200,7 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
       <Band className="mt-2 pt-[78px]! sm:mt-4 sm:pt-[70px]! md:pt-[94px]! xl:pt-[72px]!">
         <section aria-labelledby="hero-h" className="mx-auto max-w-6xl px-4 text-center sm:px-8">
           <p className="inline-flex items-center gap-1.5 rounded-full border border-current/15 bg-white p-1.5 pr-2.5 text-[#4a1c13] text-[clamp(9px,2.8vw,11px)] font-semibold whitespace-nowrap sm:gap-2.5 sm:pr-4 sm:text-[13px]">
-            <span className="rounded-full bg-[#ff7043] px-2 py-1.5 font-label text-[10px] font-normal uppercase leading-none tracking-[0.12em] text-white sm:px-3 sm:py-2">Hyderabad</span>
+            <span className="rounded-full bg-[#ff7043] px-2 py-1.5 font-label text-[10px] font-normal uppercase leading-none tracking-[0.12em] lg:font-bold lg:tracking-[2px] text-white sm:px-3 sm:py-2">Hyderabad</span>
             Apartments · Independent homes · Villas
           </p>
           <h1 id="hero-h" className="mx-auto mt-5 sm:mt-7 max-w-5xl font-primary text-[clamp(32px,5vw,64px)] leading-[0.98] tracking-tight text-balance">
@@ -240,7 +240,7 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
         </section>
       </Band>
 
-      <Band className="pt-0! [&_.font-secondary]:font-label [&_.font-secondary]:text-[10px] [&_.font-secondary]:font-normal">
+      <Band className="pt-0! [&_.font-secondary]:font-label [&_.font-secondary]:text-[10px] [&_.font-secondary]:font-normal lg:[&_.font-secondary]:leading-[15px] lg:[&_.font-secondary]:font-bold lg:[&_.font-secondary]:tracking-[2px] lg:[&_.font-secondary]:text-[#ff7043]">
         <TrustedCommunities />
       </Band>
 
