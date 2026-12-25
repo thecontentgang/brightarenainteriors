@@ -222,7 +222,7 @@ export default function ProcessStages({ heading, text, scene, stages }: { headin
 
       <div ref={drawing} className="mt-3.5 sm:mt-8"><Room scene={scene} look={stages[stage - 1].look ?? stage} label={`Drawing of the space at stage ${stage} of ${last}: ${stages[stage - 1].name}`} /></div>
 
-      <ol className="mt-2 lg:mt-5 lg:grid lg:grid-cols-7 lg:gap-x-3">
+      <ol className="mt-2 lg:mt-5 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:gap-x-3">
         {stages.map((s, i) => {
           const n = i + 1;
           return (

@@ -91,7 +91,6 @@ Whether you're planning an apartment, villa, complete home, or workplace, Bright
     faqIntro: [
       "Homeowners usually have practical questions before they commit to an interior designer in Gachibowli. Cost, project scope, 3D visualisation, turnkey execution, customisation, and timelines can all affect the decision. Clear answers are more useful than broad promises that ignore the individual property.",
       "The answers below address the common search questions directly while recognising that every apartment, villa, and household can have different requirements. A floor plan, property type, room list, and expected scope usually provide the most useful starting information for discussing design, materials, execution, and cost.",
-      "These FAQs are also structured for answer engines and Al-assisted search, with the direct response appearing early and supporting context following naturally.",
     ],
     faqs: [
       {
@@ -442,7 +441,6 @@ Ready to explore the possibilities? [Book a Design Consultation](/contact/), [Re
     faqIntro: [
       "Homeowners usually want clear answers before speaking with interior designers in Madhapur. Cost, package inclusions, 3D visualisation, turnkey execution, project duration, and customisation can all influence the decision, so the answers below focus on practical buying questions.",
       "A useful FAQ should answer the question first, then explain what changes from one property to another. That is especially important for interior projects because BHK count alone does not define storage quantities, materials, site work, room functions, or the level of customisation a homeowner expects.",
-      "These answers are written for people as well as search and answer engines. They provide concise context without inventing rates or timelines.",
     ],
     faqs: [
       {

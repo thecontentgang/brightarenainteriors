@@ -7,7 +7,7 @@ import type { ServiceItem } from "@/views/data/servicesData";
  * 0 is the opening paragraphs, shown under `introHeading`. Throws when a section is missing or used twice,
  * so the build fails instead of the page losing copy.
  */
-export function buildGuide(service: ServiceItem, introHeading: string, plan: [title: string, sections: number[]][]) {
+export function buildGuide(service: Pick<ServiceItem, "slug" | "content">, introHeading: string, plan: [title: string, sections: number[]][]) {
   const { intro, sections } = parseContent(service.content ?? "");
   const all = [{ heading: introHeading, text: intro }, ...sections.map((s) => ({ heading: s.heading, text: s.blocks.map((b) => b.text) }))];
   const used = plan.flatMap(([, numbers]) => numbers).sort((a, b) => a - b);
