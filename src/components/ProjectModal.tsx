@@ -158,7 +158,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose }) => {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 antialiased">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 text-left sm:p-4 antialiased">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

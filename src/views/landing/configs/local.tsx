@@ -26,7 +26,6 @@ export function localConfig(a: LocalArea): LandingConfig {
       ticks: ["Free consultation and site visit", `Apartments, villas and offices in ${N}`, "2D/3D visualisation before execution"],
       stats: home.banner.stats,
     },
-    trust: home.trust,
     tiles: { ...home.tiles, lede: `Pick one and tell us about your property in ${N}. Our experts call you back.` },
     intro: {
       img: im(1),

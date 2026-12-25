@@ -28,8 +28,8 @@ const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const Header: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   
-  // Default to true so it's open when they first land on the page
-  const [isDesktopExpanded, setIsDesktopExpanded] = useState(true);
+  // Closed at the top of the page; opens from the menu button or when scrolling up
+  const [isDesktopExpanded, setIsDesktopExpanded] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   // State to track which link is currently being hovered for the sliding pill
@@ -47,7 +47,7 @@ const Header: React.FC = () => {
 
     // 2. Expand/Collapse Logic
     if (latest <= 50) {
-      setIsDesktopExpanded(true);
+      setIsDesktopExpanded(false);
     }
     else if (latest > previous && latest > 50) {
       setIsDesktopExpanded(false);
@@ -87,7 +87,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 w-full z-50 flex items-start justify-between px-4 py-4 md:px-5 md:py-5 lg:px-10 pointer-events-none antialiased" data-site-header style={{ viewTransitionName: "site-header" }}>
+      <header className="fixed top-0 left-0 w-full z-50 flex items-start justify-between px-4 py-4 md:px-5 md:py-5 lg:px-10 pointer-events-none antialiased" data-site-header data-nav-open={isDesktopExpanded} style={{ viewTransitionName: "site-header" }}>
         
         {/* ========================================= */}
         {/* DESKTOP LOGO (Hidden on mobile)           */}
@@ -111,14 +111,19 @@ const Header: React.FC = () => {
         {/* ========================================= */}
         <div
           className="pointer-events-auto hidden lg:flex justify-end font-secondary pt-1 p-4 -mr-4"
-          onMouseEnter={() => setIsDesktopExpanded(true)}
           onMouseLeave={() => setHoveredIndex(null)}
         >
+          {/* While the menu is closed, keep its links in the server HTML for crawlers */}
+          {!isDesktopExpanded && (
+            <div hidden>
+              {navItems.map((item) => <Link key={item.name} href={item.path} prefetch={false}>{item.name}</Link>)}
+            </div>
+          )}
           <motion.nav
             layout
             transition={{ duration: 0.6, ease: smoothEase }}
             className={`flex items-center h-[52px] p-[6px] rounded-[1rem] ${
-              isDesktopExpanded ? "bg-white shadow-md border border-white" : glassClasses
+              isDesktopExpanded || !isScrolled ? "bg-white shadow-md border border-white" : glassClasses
             }`}
           >
             <AnimatePresence mode="wait">
@@ -156,6 +161,7 @@ const Header: React.FC = () => {
                         )}
                         <Link
                           href={item.path}
+                          onClick={() => setIsDesktopExpanded(false)}
                           className="text-[#4a1c13] text-[15px] font-bold tracking-wide relative z-10 px-4 py-2 block transition-colors duration-300 hover:text-white"
                         >
                           {item.name}
@@ -165,20 +171,24 @@ const Header: React.FC = () => {
                   </div>
                 </motion.div>
               ) : (
-                <motion.div
+                <motion.button
                   key="collapsed"
+                  type="button"
+                  aria-label="Open menu"
+                  aria-expanded={false}
+                  onClick={() => setIsDesktopExpanded(true)}
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.8 }}
                   transition={{ duration: 0.3, ease: smoothEase }}
-                  className="px-5 flex items-center justify-center text-[#4a1c13] hover:text-[#ff7043] transition-colors duration-300 group"
+                  className="h-full cursor-pointer px-5 flex items-center justify-center text-[#4a1c13] hover:text-[#ff7043] transition-colors duration-300 group"
                 >
                   <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg" className="overflow-visible">
                     <motion.line x1="0" y1="1" x2="20" y2="1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="transition-all duration-300 group-hover:translate-x-[2px]" />
                     <motion.line x1="0" y1="7" x2="14" y2="7" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="transition-all duration-300 group-hover:w-full group-hover:translate-x-[-2px]" />
                     <motion.line x1="0" y1="13" x2="18" y2="13" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" className="transition-all duration-300 group-hover:translate-x-[1px]" />
                   </svg>
-                </motion.div>
+                </motion.button>
               )}
             </AnimatePresence>
             <div className="h-full ml-2">

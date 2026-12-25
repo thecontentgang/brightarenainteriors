@@ -1,5 +1,6 @@
 import type { SEOProps } from "./seo";
 import { SITE_ORIGIN } from "./seo";
+import { responsiveImage } from "./responsiveImage";
 import { projectsData, type Project } from "@/views/data/ProjectsData";
 import { servicesData, type ServiceItem } from "@/views/data/servicesData";
 import { designsData, type Design } from "@/views/designsData";
@@ -20,6 +21,7 @@ export function serviceSeoProps(service: ServiceItem): SEOProps {
     title: service.seo?.metaTitle || `${service.title} | Bright Arena Interiors`,
     description: service.seo?.description,
     keywords: service.seo?.keywords,
+    image: service.seo?.image && `${SITE_ORIGIN}${responsiveImage(service.seo.image, "").src}`,
     url: `${SITE_ORIGIN}/services/${service.slug}`,
   };
 }

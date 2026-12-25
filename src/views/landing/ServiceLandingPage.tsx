@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { parseContent, parseLinks } from "@/components/LongformArticle";
+import TrustedCommunities from "@/components/TrustedCommunities";
 import { responsiveImage } from "@/lib/responsiveImage";
-import { trustedLogos } from "../data/trustedLogos";
 import type { ServiceItem } from "../data/servicesData";
 import { ChooseTabs, Faq, Finder, Gallery, HomesTabs, PageFx, ReadMore, type FinderData } from "./LandingParts";
 import "./landing.css";
@@ -23,8 +23,6 @@ export type LandingSource = Pick<ServiceItem, "content" | "faqs" | "phone" | "wo
 
 export interface LandingConfig {
   banner: { img: string; pill: H; h1Tail: string; sub: string; ticks: string[]; stats: H[] };
-  /** Community logo marquee label; omit to leave the marquee out. */
-  trust?: string;
   tiles: { h: H; lede: string; items: { t: string; s: string; img: string }[] };
   intro: { img: string; alt: string; cap: H; pull: H };
   /** On-page chip nav: [section id, label]. */
@@ -108,20 +106,7 @@ export default function ServiceLandingPage({ service, config: c }: { service: La
       </section>
 
       {/* ── TRUSTED COMMUNITIES ── */}
-      {c.trust && (
-        <section className="trust-sec" aria-label="Trusted communities">
-          <div className="trust" data-rv>
-            <p>{c.trust}</p>
-            <div className="marq"><div className="marq-in">
-              {[...trustedLogos, ...trustedLogos].map((src, i) => (
-                <span key={i} aria-hidden={i >= trustedLogos.length || undefined}>
-                  {img(src, "120px", src.split("/").pop()!.replace(/\.[^.]+$/, "").split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "))}
-                </span>
-              ))}
-            </div></div>
-          </div>
-        </section>
-      )}
+      <div data-rv><TrustedCommunities className="pb-2 pt-10 sm:pt-14" /></div>
 
       {/* ── TILES ── */}
       <section className="sec" id="start" aria-labelledby="start-h" style={{ paddingBottom: 40 }}>

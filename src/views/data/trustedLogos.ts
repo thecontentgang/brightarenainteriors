@@ -1,4 +1,4 @@
-// Community logos shown in the homepage TrustBy marquee and the home interior service page.
+// Community logos shown in the homepage TrustBy marquee and the service pages (components/TrustedCommunities.tsx).
 export const trustedLogos = [
   "/logos/aparna-luxor-park.png",
   "/logos/aparna-srovar-zenith.jpg",

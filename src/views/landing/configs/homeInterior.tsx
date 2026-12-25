@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { projectsData } from "../../data/ProjectsData";
 import type { LandingConfig } from "../ServiceLandingPage";
 
-// Landing page config for /services/home-interior-designs-hyderabad/.
+// Base config the local area pages build on (local.tsx). The home interior page itself is HomeInteriorPage.tsx.
 
 const ic = (d: ReactNode) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">{d}</svg>;
 
@@ -15,7 +15,6 @@ export const homeInteriorConfig: LandingConfig = {
     ticks: ["Free consultation with the design team", "Complete turnkey homes or selected rooms", "Clear scope: materials, finishes, timelines and exclusions"],
     stats: [["350+", "Luxury homes"], ["30+", "Communities"], ["15+", "Years exp"], ["100%", "Satisfaction"]],
   },
-  trust: "Trusted in 30+ premium Hyderabad communities",
   tiles: {
     h: ["What are you", "planning?"],
     lede: "Pick one and tell us about your home. Our experts call you back.",

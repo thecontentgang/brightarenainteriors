@@ -34,6 +34,16 @@
   --text-eyebrow: clamp(0.6875rem, 0.66rem + 0.12vw, 0.75rem);
 }
 
+/* Active progress line in ImageCarousel.tsx; its duration is how long each photo stays. */
+@theme {
+  --animate-carousel-progress: carousel-progress 5s linear both;
+  @keyframes carousel-progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
 /*
  * Page transition ("bands", see src/components/PageTransitionLayout.tsx). The page content runs its own JS-driven
  * clip-path sweep, so the browser's default crossfades are switched off: the old page snapshot simply holds still
@@ -68,6 +78,16 @@
 ::view-transition-new(site-header),
 ::view-transition-new(social-bar) {
   animation: none;
+}
+
+/* Logo row in TrustedCommunities.tsx: the strip holds the list twice, so half its width is one full loop. */
+@theme {
+  --animate-marquee: marquee 60s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /* Projects gallery autoplay rail (src/sections/ProjectsSection.tsx): the active segment fills over one interval. */

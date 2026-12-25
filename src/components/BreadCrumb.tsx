@@ -68,10 +68,12 @@ const Breadcrumb = () => {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         aria-label="Breadcrumb"
-        className="fixed top-24 md:top-28 right-4 md:right-12 lg:right-16 z-40 pointer-events-none max-w-[calc(100vw-2rem)] md:max-w-none"
+        // From lg it hangs off the navbar's bottom edge (Navbar.tsx: 24px top + 52px height), above the navbar's z-50
+        // so its links stay clickable. The home interior page has no room for it above its heading on phones.
+        className={`fixed top-24 md:top-28 right-4 md:right-12 lg:top-[76px] lg:right-14 z-40 lg:z-[51] pointer-events-none max-w-[calc(100vw-2rem)] md:max-w-none ${pathnames.includes("home-interior-designs-hyderabad") ? "max-md:hidden" : ""}`}
       >
         <ol 
-          className={`flex flex-nowrap md:flex-wrap items-center gap-2 px-3 py-1.5 md:px-5 md:py-2.5 bg-white/80 backdrop-blur-md border border-[#4a1c13]/10 shadow-sm rounded-full text-[9px] md:text-[11px] uppercase tracking-[0.15em] md:tracking-[0.25em] font-bold text-[#8A7570] ${
+          className={`flex flex-nowrap md:flex-wrap items-center gap-2 px-3 py-1.5 md:px-5 md:py-2.5 bg-white/80 backdrop-blur-md border border-[#4a1c13]/10 shadow-sm rounded-full text-[9px] md:text-[11px] uppercase tracking-[0.15em] md:tracking-[0.25em] lg:px-4 lg:pt-1 lg:pb-2 lg:text-[10px] lg:tracking-[0.12em] lg:rounded-xl lg:rounded-tr-none lg:[body:has([data-nav-open=true])_&]:rounded-tl-none lg:border-0 lg:bg-white lg:shadow-md font-bold text-[#8A7570] ${
             isTop ? "pointer-events-auto" : "pointer-events-none"
           }`}
         >
