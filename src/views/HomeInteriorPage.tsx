@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import BudgetGuide from "@/components/BudgetGuide";
 import ClientStories from "@/components/ClientStories";
 import CompleteGuide from "@/components/CompleteGuide";
@@ -46,6 +47,8 @@ const POINTS = ["Free consultation", "Turnkey homes", "Clear scope"];
 const HOME_TYPES: HomeType[] = [
   {
     name: "Every property",
+    note: "Apartments, homes, villas",
+    plan: "home",
     image: { src: "/projectsImg/sumadhura-horizon/hall-area-three.webp", alt: "Hall with a carved ceiling, TV wall and painted folding screen" },
     heading: "Every property, planned its own way",
     text: "Apartments, independent homes and villas each need a different plan. We start with how your rooms need to function, then shape storage, lighting and finishes so the whole home feels connected.",
@@ -54,6 +57,8 @@ const HOME_TYPES: HomeType[] = [
   },
   {
     name: "2BHK",
+    note: "Smart, compact living",
+    plan: "2BHK",
     image: { src: "/projectsImg/rajapushpa/rp-img2.webp", alt: "Living room with a curved mustard sofa and leaf mural" },
     heading: "2BHK: smart use of every square foot",
     text: "A 2BHK depends on careful use of floor area: a streamlined living space, efficient kitchen storage, well-organised wardrobes and flexible furniture that still suits your future needs.",
@@ -62,6 +67,8 @@ const HOME_TYPES: HomeType[] = [
   },
   {
     name: "3BHK & Villa",
+    note: "Room for every routine",
+    plan: "3BHK or villa",
     image: { src: "/projectsImg/bougainvillea-villa/living-room.webp", alt: "Villa living room with a lift, dining area and staircase" },
     heading: "3BHK & villas: space with intent",
     text: "More space still needs planning. In 3BHKs and villas we balance larger rooms and varying ceiling heights with clear zoning, layered lighting and room-by-room personalisation.",
@@ -70,6 +77,8 @@ const HOME_TYPES: HomeType[] = [
   },
   {
     name: "Apartments",
+    note: "Planned within the layout",
+    plan: "apartment",
     image: { src: "/projectsImg/kollur/kl-img1.webp", alt: "Apartment living room with a corner sofa and metal wall art" },
     heading: "Apartments: working with fixed layouts",
     text: "Apartments come with fixed conditions that cannot always be changed. We plan around them with built-in storage and visual continuity, so the flat feels larger and calmer.",
@@ -78,6 +87,8 @@ const HOME_TYPES: HomeType[] = [
   },
   {
     name: "Complete homes",
+    note: "One connected design",
+    plan: "complete home",
     image: { src: "/projectsImg/souhithi-svr-mansion/breakfast-counter-straight-view.webp", alt: "Blue and white kitchen with a breakfast counter beside the pooja doors" },
     heading: "Complete homes, planned as one",
     text: "A complete home is more than decorative styling: layouts, storage, lighting and finishes planned together, around your family’s routines and easy maintenance.",
@@ -168,80 +179,119 @@ const STYLES: StyleCard[] = [
   },
 ];
 
+/** Background of one section: a brown card with curved corners, or the plain cream page. Sections take their text, line and accent colours from it, so any section can sit on either. */
+function Band({ dark = false, className = "", children }: { dark?: boolean; className?: string; children: ReactNode }) {
+  return (
+    <div className={`py-12 sm:py-20 [&_:is(h1,h2)_em]:text-(--em) [&>section]:mt-0 ${dark ? "mx-2 rounded-[28px] bg-[#4a1c13] max-sm:[&>section]:px-3 sm:mx-4 sm:rounded-[40px] text-[#f7f4ee] [--accent:#ffb199] [--em:#ff7043]" : "[--accent:#bf4720] [--em:#e8582b]"} ${className}`}>
+      {children}
+    </div>
+  );
+}
+
 export default function HomeInteriorPage({ service }: { service: ServiceItem }) {
   return (
-    <div className="min-h-screen bg-[#f7f4ee] pb-16 pt-[86px] font-secondary text-[#4a1c13] antialiased sm:pb-24 md:pt-[156px] lg:pt-[110px] xl:pt-[88px]">
+    <div data-dark-bands className="flow-root min-h-screen bg-[#f7f4ee] font-secondary text-[#4a1c13] antialiased">
       <JsonLd data={serviceJsonLd(service)} />
 
-      {/* HERO. The top padding clears the fixed navbar, and from md the breadcrumb; the image crop hides the photos' corner watermark. */}
-      <section aria-labelledby="hero-h" className="mx-auto max-w-6xl px-4 text-center sm:px-8">
-        <p className="inline-flex items-center gap-1.5 rounded-full border border-[#4a1c13]/15 bg-white p-1.5 pr-2.5 text-[clamp(9px,2.8vw,11px)] font-semibold whitespace-nowrap sm:gap-2.5 sm:pr-4 sm:text-[13px]">
-          <span className="rounded-full bg-[#ff7043] px-2 py-1.5 text-[9px] font-extrabold uppercase leading-none tracking-[0.12em] text-white sm:px-3 sm:py-2 sm:text-[11px]">Hyderabad</span>
-          Apartments · Independent homes · Villas
-        </p>
-        <h1 id="hero-h" className="mx-auto mt-2.5 max-w-5xl font-primary text-[clamp(32px,5vw,64px)] leading-[0.98] tracking-tight text-balance">
-          Home Interior Design in Hyderabad for Modern Homes
-        </h1>
-        <div className="mt-6 sm:mt-8">
-          <ImageCarousel
-            images={HERO_IMAGES}
-            label="Home interiors by Bright Arena"
-            sizes="(min-width: 1152px) 1088px, 100vw"
-            imgClassName="aspect-[21/10] object-bottom lg:aspect-[21/9]"
-          />
-        </div>
-        <dl className="mt-6 grid grid-cols-4 divide-x divide-[#4a1c13]/15 sm:mt-10">
-          {STATS.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse justify-end gap-1.5 px-0.5 sm:gap-2">
-              <dt className="text-[clamp(9px,2.8vw,14px)] leading-tight text-[#4a1c13]/75">{s.label}</dt>
-              <dd className="font-primary text-[clamp(24px,4vw,44px)] leading-none tracking-tight">{s.value}</dd>
+      {/* Brown cards and cream space take turns down the page. */}
+      {/* HERO. The top padding clears the fixed navbar, and from md the breadcrumb; the image crops hide the photos' top right watermark. */}
+      <Band dark className="mt-2 pt-[78px]! sm:mt-4 sm:pt-[70px]! md:pt-[140px]! lg:pt-[94px]! xl:pt-[72px]!">
+        <section aria-labelledby="hero-h" className="mx-auto max-w-6xl px-4 text-center sm:px-8">
+          <p className="inline-flex items-center gap-1.5 rounded-full border border-current/15 bg-[#f7f4ee] p-1.5 pr-2.5 text-[#4a1c13] text-[clamp(9px,2.8vw,11px)] font-semibold whitespace-nowrap sm:gap-2.5 sm:pr-4 sm:text-[13px]">
+            <span className="rounded-full bg-[#ff7043] px-2 py-1.5 text-[9px] font-extrabold uppercase leading-none tracking-[0.12em] text-white sm:px-3 sm:py-2 sm:text-[11px]">Hyderabad</span>
+            Apartments · Independent homes · Villas
+          </p>
+          <div className="relative mt-3 sm:mt-4">
+            {/* Dark on the photos' bright ceilings, with a soft light edge for the darker spots. Swipes pass through. */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 px-3 pt-4 text-[#4a1c13] [--em:#bf4720] [text-shadow:0_0_3px_#fff,0_0_10px_#fff,0_0_26px_#fff] sm:px-8 sm:pt-5">
+              <h1 id="hero-h" className="mx-auto max-w-5xl font-primary text-[5.3vw] leading-[0.98] tracking-tight text-balance md:text-[clamp(36px,4.2vw,54px)]">
+                Home Interior Design in Hyderabad for <em>Modern Homes</em>
+              </h1>
             </div>
-          ))}
-        </dl>
-        <p className="mx-auto mt-6 max-w-3xl text-lead leading-relaxed text-[#4a1c13]/80 text-balance sm:mt-10">
-          From an empty floor plan to a finished home: kitchens, wardrobes, living spaces and complete turnkey interiors, planned around how your family actually lives.
-        </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-          <TalkNowButton className="btn btn-accent w-full sm:w-auto">Get My Free Quote</TalkNowButton>
-          <Link href="/portfolio/" className="btn btn-outline w-full sm:w-auto">See Projects</Link>
-        </div>
-        <ul className="mt-8 flex justify-center gap-[clamp(8px,3vw,32px)] text-[clamp(9.5px,2.9vw,15px)] font-semibold whitespace-nowrap">
-          {POINTS.map((point) => (
-            <li key={point} className="flex items-center gap-1 sm:gap-2.5">
-              <svg viewBox="0 0 24 24" className="size-3.5 shrink-0 rounded-full bg-[#ff7043] p-[3px] text-white sm:size-5 sm:p-1" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-              {point}
-            </li>
-          ))}
-        </ul>
-      </section>
+            <ImageCarousel
+              images={HERO_IMAGES}
+              label="Home interiors by Bright Arena"
+              sizes="(min-width: 1152px) 1088px, 100vw"
+              imgClassName="aspect-[4/3] object-left lg:aspect-[21/10] lg:object-bottom"
+            />
+          </div>
+          <dl className="mt-6 grid grid-cols-4 divide-x divide-current/15 sm:mt-10">
+            {STATS.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse justify-end gap-1.5 px-0.5 sm:gap-2">
+                <dt className="text-[clamp(9px,2.8vw,14px)] leading-tight text-current/75">{s.label}</dt>
+                <dd className="font-primary text-[clamp(24px,4vw,44px)] leading-none tracking-tight">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mx-auto mt-6 max-w-3xl text-lead leading-relaxed text-current/80 text-balance sm:mt-10">
+            From an empty floor plan to a finished home: kitchens, wardrobes, living spaces and complete turnkey interiors, planned around how your family actually lives.
+          </p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <TalkNowButton className="btn btn-accent w-full sm:w-auto">Get My Free Quote</TalkNowButton>
+            <Link href="/portfolio/" className="btn btn-ghost w-full sm:w-auto">See Projects</Link>
+          </div>
+          <ul className="mt-8 flex justify-center gap-[clamp(8px,3vw,32px)] text-[clamp(9.5px,2.9vw,15px)] font-semibold whitespace-nowrap">
+            {POINTS.map((point) => (
+              <li key={point} className="flex items-center gap-1 sm:gap-2.5">
+                <svg viewBox="0 0 24 24" className="size-3.5 shrink-0 rounded-full bg-[#ff7043] p-[3px] text-white sm:size-5 sm:p-1" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                {point}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </Band>
 
-      <TrustedCommunities className="mt-14 sm:mt-20" />
+      <Band>
+        <TrustedCommunities />
+      </Band>
 
-      <HomeTypePicker homes={HOME_TYPES} />
+      <Band dark>
+        <HomeTypePicker homes={HOME_TYPES} />
+      </Band>
 
-      <WhatWeDesign />
+      <Band>
+        <WhatWeDesign />
+      </Band>
 
-      <ProjectsShowcase projects={PROJECTS} />
+      <Band dark>
+        <ProjectsShowcase projects={PROJECTS} />
+      </Band>
 
-      <StyleCards styles={STYLES} />
+      <Band>
+        <StyleCards styles={STYLES} />
+      </Band>
 
-      <ProcessStages />
+      <Band dark>
+        <ProcessStages />
+      </Band>
 
-      <TurnkeyScope />
+      <Band>
+        <TurnkeyScope />
+      </Band>
 
-      <BudgetGuide />
+      <Band dark>
+        <BudgetGuide />
+      </Band>
 
-      <ClientStories />
+      <Band>
+        <ClientStories />
+      </Band>
 
-      <ConsultationCta />
+      <Band dark>
+        <ConsultationCta />
+      </Band>
 
-      <FaqList faqs={FAQS} />
+      <Band>
+        <FaqList faqs={FAQS} />
+      </Band>
 
-      <CompleteGuide
-        heading="Home interior design in Hyderabad: the complete guide"
-        summary="6 chapters, 24 topics, about 17 minutes of reading"
-        chapters={HOME_INTERIOR_GUIDE}
-      />
+      <Band dark>
+        <CompleteGuide
+          heading={<>Home interior design in Hyderabad: <em>the complete guide</em></>}
+          summary="6 chapters, 24 topics, about 17 minutes of reading"
+          chapters={HOME_INTERIOR_GUIDE}
+        />
+      </Band>
     </div>
   );
 }

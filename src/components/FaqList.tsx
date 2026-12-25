@@ -8,7 +8,7 @@ export default function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) 
       <FaqJsonLd faqs={faqs} />
       <div className="text-center lg:sticky lg:top-32 lg:self-start lg:text-left">
         <p className="text-[13px] font-semibold text-[#bf4720] sm:text-[15px]">FAQ</p>
-        <h2 id="faq-h" className="mt-0.5 font-primary text-[clamp(18px,6vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">Frequently Asked Questions</h2>
+        <h2 id="faq-h" className="mt-0.5 font-primary text-[clamp(18px,6vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">Frequently <em>Asked Questions</em></h2>
         <p className="mx-auto mt-1.5 max-w-md text-[13px] leading-normal text-[#4a1c13]/75 text-balance sm:mt-3 sm:text-[16px] sm:leading-[1.7] lg:mx-0 lg:mt-5 lg:text-pretty">Still deciding? A consultation helps clarify scope before major design or execution decisions are made.</p>
         <TalkNowButton className="btn btn-primary mt-3.5 sm:mt-6 lg:mt-8">Start a consultation</TalkNowButton>
       </div>

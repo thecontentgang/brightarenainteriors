@@ -6,35 +6,51 @@ import { responsiveImage } from "@/lib/responsiveImage";
 
 export interface HomeType {
   name: string;
+  /** One short line under the name on the photo card. */
+  note: string;
   image: { src: string; alt: string };
   heading: string;
   text: string;
   plansFor: string[];
+  /** Ends the button label "Plan my ...". */
+  plan: string;
   /** Link to the matching topic in CompleteGuide. */
   guide: string;
 }
 
-/** "Find your home type": a row of home names picks the plan (left) and square photo (right) below it.
- *  Below md everything is centred and compact, to fit one phone screen under the navbar. All copy is in the server HTML. */
+/** "Which home are you planning?": a photo card per home type picks the plan shown in the panel below. All copy is in the server HTML. */
 export default function HomeTypePicker({ homes }: { homes: HomeType[] }) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
+  const pick = (i: number) => {
+    setActive(i);
+    // Phones scroll the cards sideways: bring the picked one to the middle.
+    const card = tabs.current[i]!;
+    const row = card.parentElement!;
+    row.scrollTo({ left: card.offsetLeft - row.offsetLeft - (row.clientWidth - card.offsetWidth) / 2, behavior: "smooth" });
+  };
   const onKeyDown = (e: KeyboardEvent) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!step) return;
     e.preventDefault();
     const next = (active + step + homes.length) % homes.length;
-    tabs.current[next]?.focus();
-    setActive(next);
+    tabs.current[next]?.focus({ preventScroll: true });
+    pick(next);
   };
 
   return (
-    <section id="home-types" aria-labelledby="home-types-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] px-4 md:scroll-mt-28 text-center sm:mt-20 sm:px-8">
-      <h2 id="home-types-h" className="font-primary text-heading leading-[1.05] tracking-tight">Find your home type</h2>
-      <p className="mt-3 hidden text-[16px] text-[#4a1c13]/75 md:block">Choose one to see how we plan it.</p>
+    <section id="home-types" aria-labelledby="home-types-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] px-4 sm:mt-20 sm:px-8 md:scroll-mt-28">
+      <div className="text-center md:flex md:items-end md:justify-between md:gap-8 md:text-left">
+        <div>
+          <p className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">Start with your home</p>
+          <h2 id="home-types-h" className="mt-0.5 font-primary text-[clamp(16px,5.5vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">Which home are you <em>planning?</em></h2>
+        </div>
+        <p className="mt-1 text-[13px] text-current/75 sm:mt-3 sm:text-[16px] md:shrink-0 md:pb-1">Pick your home type to see how we plan it.</p>
+      </div>
 
-      <div role="tablist" aria-label="Home type" onKeyDown={onKeyDown} className="mt-3 flex flex-wrap justify-center gap-1.5 md:mt-6 lg:gap-2.5">
+      {/* The padding leaves room for the picked card's outline. */}
+      <div role="tablist" aria-label="Home type" onKeyDown={onKeyDown} className="-mx-3 mt-2.5 flex gap-2.5 overflow-x-auto p-1 px-3 [scrollbar-width:none] sm:-mx-1 sm:mt-7 sm:px-1 md:grid md:grid-cols-5 md:gap-3 [&::-webkit-scrollbar]:hidden">
         {homes.map((home, i) => (
           <button
             key={home.name}
@@ -45,56 +61,46 @@ export default function HomeTypePicker({ homes }: { homes: HomeType[] }) {
             aria-controls={`home-type-${i}`}
             aria-selected={i === active}
             tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
-            className={`min-h-8 cursor-pointer rounded-full border px-2.5 text-[12px] md:min-h-11 md:px-4 md:text-[15px] lg:px-[22px] font-medium whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bf4720] ${i === active ? "border-[#4a1c13] bg-[#4a1c13] text-white" : "border-[#4a1c13]/20 bg-white hover:border-[#ff7043] hover:text-[#bf4720]"}`}
+            onClick={() => pick(i)}
+            className={`group relative aspect-[3/4] w-[36%] shrink-0 cursor-pointer overflow-hidden rounded-[20px] text-left text-white transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent) sm:w-[27%] md:w-auto lg:rounded-[22px] ${i === active ? "shadow-[0_0_0_3px_#ff7043]" : ""}`}
           >
-            {home.name}
+            <img {...responsiveImage(home.image.src, "(min-width: 768px) 520px, 420px")} alt={home.image.alt} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+            <span className="absolute inset-0 bg-linear-to-b from-transparent from-40% to-[#2a110b]/85" />
+            {i === active && <svg viewBox="0 0 24 24" className="absolute top-2.5 right-2.5 size-6 rounded-full bg-[#ff7043] p-1.5 lg:top-3.5 lg:right-3.5 lg:size-7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}
+            <span className="absolute inset-x-3 bottom-2.5 lg:inset-x-4 lg:bottom-4">
+              <span className="block font-primary text-[17px] leading-[1.1] lg:text-[23px]">{home.name}</span>
+              <span className="mt-1 block text-[10.5px] leading-tight text-white/90 lg:text-[12.5px]">{home.note}</span>
+            </span>
           </button>
         ))}
       </div>
 
       {/* All homes share one grid cell, so switching never makes the page jump. */}
-      <div className="mt-3.5 grid md:mt-10">
+      <div className="mt-2.5 grid rounded-3xl bg-[#f7f4ee] text-[#4a1c13] [--accent:#bf4720] sm:mt-6 lg:rounded-[28px]">
         {homes.map((home, i) => (
           <div
             key={home.name}
             role="tabpanel"
             id={`home-type-${i}`}
             aria-labelledby={`home-type-tab-${i}`}
-            className={`grid scroll-mt-[230px] content-start gap-3.5 [grid-area:1/1] md:content-normal md:grid-cols-2 md:gap-10 lg:gap-16 transition-[opacity,visibility] duration-500 motion-reduce:transition-none ${i === active ? "" : "invisible opacity-0"}`}
+            className={`grid gap-3 p-4 transition-[opacity,visibility] duration-500 [grid-area:1/1] motion-reduce:transition-none sm:p-7 md:grid-cols-[1.3fr_0.7fr] md:gap-8 lg:gap-14 lg:p-10 ${i === active ? "" : "invisible opacity-0"}`}
           >
-            {/* The crops leave the photo's corner watermark out. */}
-            <img
-              {...responsiveImage(home.image.src, "(min-width: 1152px) 910px, (min-width: 768px) 85vw, 135vw")}
-              alt={home.image.alt}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[21/10] w-full self-start rounded-2xl object-cover object-bottom md:order-last md:rounded-[28px] md:aspect-[3/4] md:object-center lg:aspect-square"
-            />
-            <div className="md:self-center md:text-left">
-              <h3 className="font-primary text-[21px] md:text-[clamp(24px,2.8vw,38px)] leading-[1.1] tracking-tight text-balance">{home.heading}</h3>
-              <p className="mx-auto mt-1.5 max-w-md text-[13.5px] leading-normal text-[#4a1c13]/75 md:mx-0 md:mt-3 md:text-[15px] md:leading-[1.7] lg:mt-4 lg:text-[16px]">{home.text}</p>
-
-              <h4 className="sr-only text-[13px] text-[#4a1c13]/70 md:not-sr-only md:mt-6 lg:mt-8">What we plan for</h4>
-              <ul className="mt-2.5 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[13px] font-medium md:mt-2 md:block md:divide-y md:divide-[#4a1c13]/12 md:border-y md:border-[#4a1c13]/12 md:text-[15px] md:font-normal">
+            <div>
+              <h3 className="font-primary text-[20px] leading-[1.1] tracking-tight text-balance sm:text-[30px]">{home.heading}</h3>
+              <p className="mt-1.5 max-w-xl text-[13px] leading-normal text-current/85 sm:mt-4 sm:text-[16px] sm:leading-[1.7]">{home.text}</p>
+              <a href={home.guide} className="mt-0.5 inline-flex min-h-11 items-center text-[13px] font-semibold text-(--accent) underline decoration-[#ff7043] decoration-2 underline-offset-[5px] transition-colors hover:text-[#4a1c13] focus-visible:outline-2 focus-visible:outline-(--accent) sm:mt-3 sm:text-[15px]">Read the full guide: {home.name}</a>
+            </div>
+            <div className="border-t border-current/15 pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+              <h4 className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">What we plan for</h4>
+              <ul className="mt-1.5 grid gap-1 text-[13px] font-medium sm:mt-4 sm:gap-2.5 sm:text-[15px]">
                 {home.plansFor.map((item) => (
-                  <li key={item} className="flex flex-row-reverse items-center gap-1 md:flex-row md:justify-between md:gap-4 md:py-3">
+                  <li key={item} className="flex items-center gap-2.5">
+                    <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-[#ff7043] sm:size-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
                     {item}
-                    <svg viewBox="0 0 24 24" className="size-3.5 shrink-0 md:size-[18px] text-[#ff7043]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-3.5 flex items-center justify-center gap-x-4 gap-y-2 md:mt-6 md:flex-wrap md:justify-start md:gap-x-7">
-                <TalkNowButton className="btn btn-primary max-md:px-4 max-md:text-[11px]">Plan My Home</TalkNowButton>
-                <a
-                  href={home.guide}
-                  className="group inline-flex min-h-11 cursor-pointer items-center gap-2 text-[13px] font-medium whitespace-nowrap md:gap-3 md:text-[14px] transition-colors hover:text-[#bf4720] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bf4720]"
-                >
-                  <span>Read the full guide<span className="sr-only">: {home.name}</span></span>
-                  <svg viewBox="0 0 28 12" className="h-2.5 w-6 text-[#ff7043] md:h-3 md:w-7 transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1 6h26M22 1l5 5-5 5" /></svg>
-                </a>
-              </div>
+              <TalkNowButton className="btn btn-primary mt-3 max-md:w-full sm:mt-6">Plan my {home.plan}</TalkNowButton>
             </div>
           </div>
         ))}

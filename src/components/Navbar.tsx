@@ -81,9 +81,10 @@ const Header: React.FC = () => {
   };
 
   // --- Reusable Dynamic Background Classes (Upgraded for Apple Glassmorphism) ---
-  const glassClasses = isScrolled
+  // Pages with dark bands (data-dark-bands) need it nearly solid, or the dark logo and menu icon disappear.
+  const glassClasses = `[body:has([data-dark-bands])_&]:bg-white/90 ${isScrolled
     ? "bg-white/60 backdrop-blur-xl border border-white/50"
-    : "bg-white/30 backdrop-blur-lg border border-white/30";
+    : "bg-white/30 backdrop-blur-lg border border-white/30"}`;
 
   return (
     <>

@@ -23,7 +23,7 @@ const REVIEWS = [
 const rail = "flex snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 [scrollbar-width:none] sm:scroll-px-8 sm:px-8 lg:grid lg:overflow-visible";
 
 const GoogleLogo = () => (
-  <svg viewBox="0 0 24 24" className="size-5 shrink-0 sm:size-6" role="img" aria-label="Google review">
+  <svg viewBox="0 0 24 24" className="size-4.5 shrink-0 sm:size-5" role="img" aria-label="Google review">
     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
     <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
     <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
@@ -46,7 +46,7 @@ export default function ClientStories() {
     <section id="stories" aria-labelledby="stories-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] sm:mt-24">
       <div className="px-4 text-center sm:px-8">
         <p className="text-[13px] font-semibold text-[#bf4720] sm:text-[15px]">Client stories</p>
-        <h2 id="stories-h" className="mt-0.5 font-primary text-[clamp(15px,4.8vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">Hear it from Hyderabad homeowners</h2>
+        <h2 id="stories-h" className="mt-0.5 font-primary text-[clamp(15px,4.8vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">Hear it from <em>Hyderabad homeowners</em></h2>
       </div>
 
       <ul className={`mt-4 gap-2.5 sm:mt-9 sm:gap-4 lg:grid-cols-6 ${rail}`}>
@@ -72,22 +72,22 @@ export default function ClientStories() {
           {[...REVIEWS, ...REVIEWS, ...REVIEWS, ...REVIEWS].map((r, i) => {
             const repeat = i >= REVIEWS.length;
             return (
-              <li key={i} aria-hidden={repeat || undefined} className={`mr-3 w-[290px] shrink-0 rounded-2xl bg-white p-4 sm:mr-5 sm:w-[380px] sm:rounded-3xl sm:p-7 ${repeat ? "motion-reduce:hidden" : ""}`}>
-                <div className="flex items-center gap-3">
+              <li key={i} aria-hidden={repeat || undefined} className={`mr-2.5 w-[230px] shrink-0 rounded-2xl bg-white p-3 sm:mr-4 sm:w-[290px] sm:p-4.5 ${repeat ? "motion-reduce:hidden" : ""}`}>
+                <div className="flex items-center gap-2.5">
                   {r.photo
-                    ? <img {...responsiveImage(r.photo, "44px")} alt="" loading="lazy" decoding="async" className="size-10 rounded-full object-cover sm:size-11" />
-                    : <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-[#4a1c13] text-[17px] font-medium text-white sm:size-11">{r.name[0]}</span>}
+                    ? <img {...responsiveImage(r.photo, "44px")} alt="" loading="lazy" decoding="async" className="size-8 rounded-full object-cover sm:size-9" />
+                    : <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-[#4a1c13] text-[14px] font-medium text-white sm:size-9">{r.name[0]}</span>}
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[14px] leading-tight font-semibold sm:text-[16px]">{r.name}</p>
+                    <p className="truncate text-[13px] leading-tight font-semibold sm:text-[14px]">{r.name}</p>
                     <div role="img" aria-label={`${r.stars} out of 5 stars`} className="mt-1 flex gap-0.5">
                       {[1, 2, 3, 4, 5].map((n) => (
-                        <svg key={n} viewBox="0 0 24 24" className={`size-3.5 sm:size-4 ${n <= r.stars ? "text-[#fbbc04]" : "text-[#dadce0]"}`} fill="currentColor" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                        <svg key={n} viewBox="0 0 24 24" className={`size-3 sm:size-3.5 ${n <= r.stars ? "text-[#fbbc04]" : "text-[#dadce0]"}`} fill="currentColor" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
                       ))}
                     </div>
                   </div>
                   <GoogleLogo />
                 </div>
-                <blockquote className="mt-3 text-[13px] leading-normal text-[#4a1c13]/85 sm:mt-4 sm:text-[15px] sm:leading-relaxed">{r.text}</blockquote>
+                <blockquote className="mt-2 text-[12px] leading-normal text-[#4a1c13]/85 sm:mt-3 sm:text-[13px]">{r.text}</blockquote>
               </li>
             );
           })}

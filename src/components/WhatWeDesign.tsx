@@ -23,15 +23,15 @@ export default function WhatWeDesign() {
     <section id="what-we-design" aria-labelledby="what-we-design-h" className="mx-auto mt-16 grid max-w-6xl scroll-mt-[86px] px-4 text-center sm:mt-24 sm:px-8 lg:grid-cols-[1fr_auto] lg:gap-x-10 lg:text-left">
       <div className="lg:row-span-2 lg:self-end">
         <p className="text-[13px] font-semibold text-[#bf4720] sm:text-[15px]">What we design</p>
-        <h2 id="what-we-design-h" className="mt-0.5 font-primary text-[clamp(18px,6vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">Interior design for every room</h2>
+        <h2 id="what-we-design-h" className="mt-0.5 font-primary text-[clamp(18px,6vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">Interior design for <em>every room</em></h2>
       </div>
       <p className="mx-auto mt-1.5 max-w-[300px] text-[13px] leading-normal text-[#4a1c13]/75 text-balance sm:mt-3 sm:max-w-md sm:text-[16px] lg:mx-0 lg:mt-0 lg:max-w-[300px] lg:self-end lg:text-[15px]">Complete interiors or selected rooms, planned as one connected home.</p>
 
       <ul className="mt-3 grid auto-rows-[clamp(88px,28vw,170px)] grid-cols-2 gap-2 sm:mt-7 sm:grid-cols-4 sm:gap-3 lg:col-span-2 lg:mt-6 lg:auto-rows-[196px]">
         {ROOMS.map((room) => (
-          <li key={room.name} className={`relative overflow-hidden rounded-2xl rounded-bl-none sm:rounded-3xl sm:rounded-bl-none ${room.tile}`}>
+          <li key={room.name} className={`relative overflow-hidden rounded-2xl sm:rounded-3xl ${room.tile}`}>
             <img {...responsiveImage(room.src, room.tile ? "(min-width: 1152px) 540px, 60vw" : "(min-width: 1152px) 360px, 60vw")} alt={room.alt} loading="lazy" decoding="async" className={`size-full object-cover ${room.crop}`} />
-            <p className="absolute bottom-0 left-0 rounded-tr-xl bg-[#f7f4ee] pr-2.5 pt-1 text-[12px] font-medium leading-tight sm:rounded-tr-2xl sm:pr-4 sm:pt-2 sm:text-[15px]">{room.name}</p>
+            <p className="absolute bottom-1.5 left-1.5 rounded-[10px] bg-[#f7f4ee] px-2.5 py-1 text-[12px] font-medium leading-tight sm:bottom-3 sm:left-3 sm:rounded-xl sm:px-3.5 sm:py-2 sm:text-[15px]">{room.name}</p>
           </li>
         ))}
       </ul>

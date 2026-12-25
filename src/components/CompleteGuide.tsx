@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import TalkNowButton from "./TalkNowButton";
 
 export type GuideChapter = { title: string; topics: { heading: string; text: string[] }[] };
 
-const LINK = "min-h-11 cursor-pointer text-[13px] font-semibold underline decoration-[#ff7043] decoration-2 underline-offset-[5px] transition-colors hover:text-[#bf4720] focus-visible:outline-2 focus-visible:outline-[#bf4720] sm:text-[15px]";
+const LINK = "min-h-11 cursor-pointer text-[13px] font-semibold underline decoration-[#ff7043] decoration-2 underline-offset-[5px] transition-colors hover:text-(--accent) focus-visible:outline-2 focus-visible:outline-(--accent) sm:text-[15px]";
 
 /** Long read laid out like a book: a contents list and the opening lines, then every chapter once opened. All text is in the HTML either way. */
-export default function CompleteGuide({ heading, summary, chapters }: { heading: string; summary: string; chapters: GuideChapter[] }) {
+export default function CompleteGuide({ heading, summary, chapters }: { heading: ReactNode; summary: string; chapters: GuideChapter[] }) {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(0);
   const section = useRef<HTMLElement>(null);
@@ -52,24 +52,24 @@ export default function CompleteGuide({ heading, summary, chapters }: { heading:
   return (
     <section ref={section} id="guide" aria-labelledby="guide-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] px-4 sm:mt-24 sm:px-8">
       <div className="text-center">
-        <p className="text-[13px] font-semibold text-[#bf4720] sm:text-[15px]">The complete guide</p>
+        <p className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">The complete guide</p>
         <h2 id="guide-h" className="mx-auto mt-0.5 max-w-4xl font-primary text-[clamp(22px,7vw,32px)] leading-[1.1] tracking-tight text-balance sm:mt-2 sm:text-heading sm:leading-[1.05]">{heading}</h2>
-        <p className="mt-1.5 text-[clamp(11.5px,3.5vw,13px)] text-[#4a1c13]/75 sm:mt-3 sm:text-[16px]">{summary}</p>
+        <p className="mt-1.5 text-[clamp(11.5px,3.5vw,13px)] text-current/75 sm:mt-3 sm:text-[16px]">{summary}</p>
       </div>
 
       <div className="mt-4 sm:mt-10 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-x-20">
         <nav id="guide-chapters" aria-label="Guide chapters" className="scroll-mt-[86px] lg:sticky lg:top-32 lg:self-start">
-          <ol className="divide-y divide-[#4a1c13]/15 border-y border-[#4a1c13]/15">
+          <ol className="grid gap-1.5 sm:grid-cols-2 sm:gap-2.5 lg:grid-cols-1">
             {chapters.map((c, i) => (
               <li key={c.title}>
                 <a
                   href={`#guide-${i + 1}`}
                   aria-current={open && i === current ? "true" : undefined}
-                  className="flex min-h-11 items-center gap-3 py-2 font-primary text-[clamp(14.5px,4.4vw,17px)] leading-tight transition-colors hover:text-[#bf4720] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#bf4720] sm:min-h-14 sm:gap-4 sm:py-2.5 sm:text-[21px] lg:text-[19px] lg:aria-[current]:text-[#bf4720]"
+                  className="group flex min-h-11 items-center gap-2.5 rounded-full border border-current/25 bg-current/8 px-4 py-1.5 text-[clamp(12.5px,3.7vw,14px)] leading-tight font-medium transition-colors hover:border-[#ff7043] hover:bg-[#ff7043]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) sm:min-h-12 lg:aria-[current]:border-transparent lg:aria-[current]:bg-[#f7f4ee] lg:aria-[current]:text-[#4a1c13]"
                 >
-                  <span className="w-4 shrink-0 text-[#bf4720] sm:w-5">{i + 1}</span>
+                  <span className="shrink-0 font-semibold text-(--accent) lg:group-aria-[current]:text-[#bf4720]">{i + 1}</span>
                   {c.title}
-                  <span className="ml-auto shrink-0 font-secondary text-[12px] text-[#4a1c13]/75 sm:text-[14px]">{c.topics.length} {c.topics.length === 1 ? "topic" : "topics"}</span>
+                  <span className="ml-auto shrink-0 text-[11.5px] font-normal text-current/75 sm:text-[13px]">{c.topics.length} {c.topics.length === 1 ? "topic" : "topics"}</span>
                 </a>
               </li>
             ))}
@@ -80,13 +80,13 @@ export default function CompleteGuide({ heading, summary, chapters }: { heading:
         <div className="mt-5 sm:mt-10 lg:mt-0">
           <div ref={text} id="guide-text" className={open ? "" : "max-h-44 overflow-clip mask-[linear-gradient(#000_35%,transparent)] sm:max-h-64 lg:max-h-[20.5rem]"}>
             {chapters.map((c, i) => (
-              <section key={c.title} id={`guide-${i + 1}`} aria-labelledby={`guide-${i + 1}-h`} className="scroll-mt-[100px] not-first:mt-12 not-first:border-t not-first:border-[#4a1c13]/15 not-first:pt-10 sm:not-first:mt-16 sm:not-first:pt-14">
-                <p className="text-[13px] font-semibold text-[#bf4720] sm:text-[15px]">Chapter {i + 1}</p>
+              <section key={c.title} id={`guide-${i + 1}`} aria-labelledby={`guide-${i + 1}-h`} className="scroll-mt-[100px] not-first:mt-12 not-first:border-t not-first:border-current/15 not-first:pt-10 sm:not-first:mt-16 sm:not-first:pt-14">
+                <p className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">Chapter {i + 1}</p>
                 <h3 id={`guide-${i + 1}-h`} className="mt-0.5 font-primary text-[28px] leading-[1.1] tracking-tight sm:text-[40px]">{c.title}</h3>
                 {c.topics.map((t, j) => (
                   <div key={t.heading} id={`guide-${i + 1}-${j + 1}`} className="scroll-mt-[100px] mt-5 max-w-[68ch] sm:mt-8 sm:not-first-of-type:mt-11">
                     <h4 className="font-primary text-[20px] leading-tight text-balance sm:text-[25px]">{t.heading}</h4>
-                    {t.text.map((p) => <p key={p} className="mt-2.5 text-[15px] leading-[1.7] text-[#4a1c13]/85 sm:mt-4 sm:text-[16.5px] sm:leading-[1.75]">{p}</p>)}
+                    {t.text.map((p) => <p key={p} className="mt-2.5 text-[15px] leading-[1.7] text-current/85 sm:mt-4 sm:text-[16.5px] sm:leading-[1.75]">{p}</p>)}
                   </div>
                 ))}
                 {open && (
@@ -102,14 +102,14 @@ export default function CompleteGuide({ heading, summary, chapters }: { heading:
 
           {/* Phones and tablets have no side list, so this stays in reach while reading; it stops short of the chat button. */}
           {open && (
-            <div className="sticky bottom-6 z-10 mt-8 flex w-fit divide-x divide-white/25 rounded-xl bg-[#4a1c13] text-[13px] font-semibold text-white shadow-lg lg:hidden">
+            <div className="sticky bottom-6 z-10 mt-8 flex w-fit divide-x divide-current/20 rounded-xl bg-[#f7f4ee] text-[13px] font-semibold text-[#4a1c13] shadow-lg lg:hidden">
               <a href="#guide-chapters" className="flex min-h-12 items-center px-4">Chapter {current + 1} of {chapters.length}</a>
               <button type="button" onClick={close} aria-label="Close the guide" className="min-h-12 cursor-pointer px-4">Close</button>
             </div>
           )}
 
           <div className={`mt-3 text-center sm:mt-6 lg:text-left ${open ? "max-lg:hidden lg:mt-12" : ""}`}>
-            <button type="button" aria-expanded={open} aria-controls="guide-text" onClick={open ? close : () => setOpen(true)} className="btn btn-outline">{open ? "Close the guide" : "Read the full guide"}</button>
+            <button type="button" aria-expanded={open} aria-controls="guide-text" onClick={open ? close : () => setOpen(true)} className="btn btn-ghost">{open ? "Close the guide" : "Read the full guide"}</button>
           </div>
         </div>
       </div>

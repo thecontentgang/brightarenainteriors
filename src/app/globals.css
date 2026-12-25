@@ -80,6 +80,22 @@
   animation: none;
 }
 
+/* Current stage in ProcessStages.tsx: lights up, then settles into a steady glow. */
+@theme {
+  --animate-stage-glow: stage-glow 1.5s ease-out both;
+  @keyframes stage-glow {
+    from {
+      box-shadow: 0 0 0 0 rgb(255 112 67 / 0.9);
+    }
+    35% {
+      box-shadow: 0 0 0 7px rgb(255 112 67 / 0.3), 0 0 34px 12px rgb(255 112 67 / 0.85);
+    }
+    to {
+      box-shadow: 0 0 0 4px rgb(255 112 67 / 0.25), 0 0 22px 6px rgb(255 112 67 / 0.6);
+    }
+  }
+}
+
 /* Logo row in TrustedCommunities.tsx: the strip holds the list twice, so half its width is one full loop. */
 @theme {
   --animate-marquee: marquee 60s linear infinite;

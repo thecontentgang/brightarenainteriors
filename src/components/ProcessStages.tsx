@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView } from "framer-motion";
 
 const STAGES = [
   { name: "Consultation", note: "Site understanding" },
@@ -101,36 +102,27 @@ function Room({ stage }: { stage: number }) {
   );
 }
 
-/** "How it works": the drawing builds itself once when it comes into view; pressing a stage shows that stage. */
+/** "How it works": while in view the drawing builds itself stage by stage, over and over; pressing a stage jumps to it. */
 export default function ProcessStages() {
   const [stage, setStage] = useState(1);
-  const [playing, setPlaying] = useState(false);
   const drawing = useRef<HTMLDivElement>(null);
+  const inView = useInView(drawing, { amount: 0.6 });
 
   useEffect(() => {
-    if (!drawing.current) return;
-    const seen = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      seen.disconnect();
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) setStage(LAST);
-      else setPlaying(true);
-    }, { threshold: 0.6 });
-    seen.observe(drawing.current);
-    return () => seen.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!playing || stage === LAST) return;
-    const timer = setTimeout(() => setStage(stage + 1), STEP_MS);
+    if (!inView) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) return;
+    // The finished room stays a little longer before it starts again.
+    const timer = setTimeout(() => setStage((stage % LAST) + 1), stage === LAST ? STEP_MS * 2 : STEP_MS);
     return () => clearTimeout(timer);
-  }, [playing, stage]);
+  }, [inView, stage]);
 
   return (
     <section id="process" aria-labelledby="process-h" className="mx-auto mt-16 max-w-6xl scroll-mt-[86px] px-4 sm:mt-24 sm:px-8">
       <div className="text-center">
-        <p className="text-[13px] font-semibold text-[#bf4720] sm:text-[15px]">How it works</p>
-        <h2 id="process-h" className="mt-0.5 font-primary text-[clamp(18px,6vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">From first meeting to handover</h2>
-        <p className="mt-1.5 text-[13px] text-[#4a1c13]/75 sm:mt-3 sm:text-[16px]">Seven clear stages, so every decision stays connected.</p>
+        <p className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">How it works</p>
+        <h2 id="process-h" className="mt-0.5 font-primary text-[clamp(18px,5.7vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">From first meeting <em>to handover</em></h2>
+        <p className="mt-1.5 text-[clamp(11.5px,3.4vw,13px)] text-current/75 sm:mt-3 sm:text-[16px]">Seven clear stages, so every decision stays connected.</p>
       </div>
 
       <div ref={drawing} className="mt-3.5 sm:mt-8"><Room stage={stage} /></div>
@@ -139,19 +131,19 @@ export default function ProcessStages() {
         {STAGES.map((s, i) => {
           const n = i + 1;
           return (
-            <li key={s.name} className="border-b border-[#4a1c13]/10 last:border-0 lg:border-0">
+            <li key={s.name} className="border-b border-current/10 last:border-0 lg:border-0">
               <button
                 type="button"
                 aria-current={n === stage ? "step" : undefined}
-                onClick={() => { setPlaying(false); setStage(n); }}
-                className={`grid min-h-9 w-full cursor-pointer grid-cols-[20px_1fr_auto] items-center gap-2 text-left transition-opacity duration-500 hover:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#bf4720] motion-reduce:transition-none sm:min-h-11 lg:flex lg:h-full lg:flex-col lg:items-stretch lg:gap-0 lg:pb-2 ${n <= stage ? "" : "opacity-70"}`}
+                onClick={() => setStage(n)}
+                className={`grid min-h-9 w-full cursor-pointer grid-cols-[26px_1fr_auto] items-center gap-2 text-left transition-opacity duration-500 hover:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--accent) motion-reduce:transition-none sm:min-h-11 lg:flex lg:h-full lg:flex-col lg:items-stretch lg:gap-0 lg:pb-2 ${n <= stage ? "" : "opacity-70"}`}
               >
-                <span aria-hidden="true" className="hidden h-0.5 shrink-0 overflow-hidden rounded-full bg-[#4a1c13]/12 lg:block">
+                <span aria-hidden="true" className="hidden h-0.5 shrink-0 overflow-hidden rounded-full bg-current/12 lg:block">
                   <span className={`block h-full origin-left bg-[#ff7043] transition-transform duration-500 motion-reduce:transition-none ${n <= stage ? "" : "scale-x-0"}`} />
                 </span>
-                <span className={`translate-y-0.5 font-primary text-[17px] transition-colors lg:mt-3 lg:translate-y-0 lg:block lg:text-[26px] lg:leading-none ${n === stage ? "text-[#bf4720]" : ""}`}>{n}</span>
-                <span className={`text-[13.5px] leading-tight sm:text-[16px] lg:mt-2 lg:block lg:text-[15px] ${n === stage ? "font-semibold" : "font-medium"}`}>{s.name}</span>
-                <span className="text-[11.5px] text-[#4a1c13]/75 sm:text-[14px] lg:mt-1 lg:block lg:text-[13px]">{s.note}</span>
+                <span className={`grid size-6.5 place-items-center rounded-full text-[13px] leading-none font-semibold transition-colors duration-300 lg:mt-4 lg:size-10 lg:text-[17px] ${n === stage ? "animate-stage-glow bg-[#ff7043] text-[#4a1c13]" : "border border-current/30"}`}>{n}</span>
+                <span className={`text-[13.5px] leading-tight sm:text-[16px] lg:mt-3 lg:block lg:text-[15px] ${n === stage ? "font-semibold" : "font-medium"}`}>{s.name}</span>
+                <span className="text-[11.5px] text-current/75 sm:text-[14px] lg:mt-1 lg:block lg:text-[13px]">{s.note}</span>
               </button>
             </li>
           );
