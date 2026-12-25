@@ -13,7 +13,7 @@ export default function ConsultationCta() {
         <div className="px-5 pt-5 pb-6 text-center sm:px-10 sm:py-12 md:text-left lg:px-14 lg:py-16">
           <h2 id="consultation-h" className="font-primary text-heading leading-[1.05] tracking-tight text-balance">Book a <em>free consultation</em></h2>
           <p className="mx-auto mt-2.5 max-w-md text-[14px] leading-normal text-current/85 text-pretty sm:mt-5 sm:text-[16px] sm:leading-[1.7] md:mx-0">Share your property details, room requirements and approximate budget. A consultation helps clarify scope before major design or execution decisions are made.</p>
-          <TalkNowButton className="btn btn-accent mt-4 w-full sm:mt-8 sm:w-auto">Book free consultation</TalkNowButton>
+          <TalkNowButton className="btn btn-accent mt-4 sm:mt-8">Book free consultation</TalkNowButton>
           <div className="mt-3 sm:mt-8">
             <a href="tel:+918978222980" className="inline-flex min-h-11 items-center gap-2.5 font-primary text-[25px] leading-none whitespace-nowrap transition-colors hover:text-[#ffb199] focus-visible:outline-2 focus-visible:outline-white sm:text-[32px] md:text-[26px] lg:text-[32px]">
               <svg viewBox="0 0 24 24" className="-mt-1.5 size-5 shrink-0 sm:size-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" /></svg>

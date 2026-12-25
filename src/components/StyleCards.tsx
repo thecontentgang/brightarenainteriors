@@ -16,6 +16,8 @@ export type StyleCard = {
 };
 
 const HOLD_MS = 2000;
+/** Where the pinned section stops, in px from the top: clear of the navbar. */
+const PIN_TOP = 100;
 const DESKTOP = "(min-width: 1024px)";
 const EASE = "duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 
@@ -42,7 +44,7 @@ export default function StyleCards({ styles }: { styles: StyleCard[] }) {
 
   // Pinned under the navbar, or higher when the screen is too short to show the whole section.
   // clientHeight, unlike innerHeight, stays put while a phone's address bar slides in and out.
-  const pinTop = useRef(82);
+  const pinTop = useRef(PIN_TOP);
   useEffect(() => {
     const desktop = matchMedia(DESKTOP);
     let runwayHeight = 1;
@@ -54,7 +56,7 @@ export default function StyleCards({ styles }: { styles: StyleCard[] }) {
     // Measured here and not while scrolling, so that scrolling never waits for a layout.
     const measure = () => {
       if (!section.current || desktop.matches) return;
-      pinTop.current = Math.min(82, document.documentElement.clientHeight - section.current.offsetHeight - 8);
+      pinTop.current = Math.min(PIN_TOP, document.documentElement.clientHeight - section.current.offsetHeight - 8);
       section.current.style.top = `${pinTop.current}px`;
       runwayHeight = runway.current!.offsetHeight;
       onScroll();
@@ -92,7 +94,7 @@ export default function StyleCards({ styles }: { styles: StyleCard[] }) {
           <h2 id="styles-h" className="font-primary text-heading leading-[1.05] tracking-tight text-balance sm:leading-[1.05]">From warm modern <br />to <em>quiet luxury</em></h2>
           <p className="mt-1.5 text-[13px] text-[#4a1c13]/75 sm:mt-3 sm:text-[16px]">Every style can be planned at the right budget.</p>
         </div>
-        <ArrowButtons items="style" onMove={(step) => open((active + step + count) % count)} className="mt-2 justify-center sm:mt-4 md:mt-0" />
+        <ArrowButtons items="style" onMove={(step) => open((active + step + count) % count)} className="max-md:hidden" />
       </div>
 
       <div className="@container mt-4 sm:mt-8">

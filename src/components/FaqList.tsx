@@ -9,7 +9,6 @@ export default function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) 
       <div className="text-center lg:sticky lg:top-32 lg:self-start lg:text-left">
         <h2 id="faq-h" className="font-primary text-heading leading-[1.1] tracking-tight text-balance sm:leading-[1.05]">Frequently <em>Asked Questions</em></h2>
         <p className="mx-auto mt-1.5 max-w-md text-[13px] leading-normal text-[#4a1c13]/75 text-balance sm:mt-3 sm:text-[16px] sm:leading-[1.7] lg:mx-0 lg:mt-5 lg:text-pretty">Still deciding? A consultation helps clarify scope before major design or execution decisions are made.</p>
-        <TalkNowButton className="btn btn-primary mt-3.5 sm:mt-6 lg:mt-8">Start a consultation</TalkNowButton>
       </div>
 
       <div className="mt-4 divide-y divide-[#4a1c13]/15 border-y border-[#4a1c13]/15 sm:mt-10 lg:mt-0">
@@ -26,6 +25,10 @@ export default function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) 
             <p className="pr-9 pb-4 text-[13.5px] leading-relaxed text-[#4a1c13]/85 sm:pb-6 sm:text-[16px] sm:leading-[1.7]">{f.a}</p>
           </details>
         ))}
+      </div>
+
+      <div className="mt-6 text-center sm:mt-10 lg:col-start-2 lg:text-left">
+        <TalkNowButton className="btn btn-primary">Start a consultation</TalkNowButton>
       </div>
     </section>
   );

@@ -72,7 +72,7 @@ export default function ProjectsShowcase({ projects }: { projects: ShowcaseProje
       onBlur={() => setHeld(false)}
     >
       {/* --edge lines the row up with the page's content column. */}
-      <div className="grid justify-items-center gap-y-4 [--edge:max(12px,calc(50cqw-544px))] sm:gap-y-8 sm:[--edge:max(32px,calc(50cqw-544px))] md:grid-cols-[1fr_auto] md:items-end">
+      <div className="relative grid justify-items-center gap-y-4 [--edge:max(12px,calc(50cqw-544px))] sm:gap-y-8 sm:[--edge:max(32px,calc(50cqw-544px))] md:grid-cols-[1fr_auto] md:items-end">
         <div className="px-(--edge) text-center md:justify-self-start md:pr-0 md:text-left">
           <h2 id="projects-h" className="font-primary text-heading leading-[1.1] tracking-tight text-balance sm:leading-[1.05]">Homes we have <br /><em>handed over</em></h2>
         </div>
@@ -104,9 +104,14 @@ export default function ProjectsShowcase({ projects }: { projects: ShowcaseProje
           })}
         </ul>
 
-        <div className="flex items-center gap-2 px-(--edge) sm:gap-3 md:col-start-2 md:row-start-1 md:pl-0">
-          <ArrowButtons items="project" onMove={(step) => { move(step); setPresses(presses + 1); }} />
-          <Link href="/portfolio/" className="btn btn-accent max-sm:px-4 max-sm:text-[11px]">Full portfolio</Link>
+        <div className="flex items-center gap-3 px-(--edge) max-md:contents md:col-start-2 md:row-start-1 md:pl-0">
+          {/* On phones the arrows sit over the left and right edge of the card row, which is the grid's second row. */}
+          <ArrowButtons
+            items="project"
+            onMove={(step) => { move(step); setPresses(presses + 1); }}
+            className="max-md:pointer-events-none max-md:absolute max-md:inset-x-2 max-md:inset-y-0 max-md:row-[2/3] max-md:items-center max-md:justify-between max-md:*:pointer-events-auto max-md:*:w-11 max-md:*:border-transparent max-md:*:bg-[#f7f4ee] max-md:*:shadow-md"
+          />
+          <Link href="/portfolio/" className="btn btn-accent">Full portfolio</Link>
         </div>
       </div>
     </section>

@@ -195,7 +195,7 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
       <JsonLd data={serviceJsonLd(service)} />
       <SmoothScroll />
 
-      {/* A cream section right after another one drops its top space (pt-0), so every gap is the same. */}
+      {/* A cream section right after another one drops its top space (pt-0), so the gaps match; the photo rows around the portfolio get 15px more. */}
       {/* HERO. The top padding clears the fixed navbar; the image crops hide the photos' top right watermark. */}
       <Band className="mt-2 pt-[78px]! sm:mt-4 sm:pt-[70px]! md:pt-[94px]! xl:pt-[72px]!">
         <section aria-labelledby="hero-h" className="mx-auto max-w-6xl px-4 text-center sm:px-8">
@@ -252,11 +252,11 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
         <WhatWeDesign />
       </Band>
 
-      <Band className="pt-0!">
+      <Band className="pt-[15px]!">
         <ProjectsShowcase projects={PROJECTS} />
       </Band>
 
-      <Band className="pt-0!">
+      <Band className="pt-[15px]!">
         <StyleCards styles={STYLES} />
       </Band>
 
@@ -284,7 +284,7 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
         <FaqList faqs={FAQS} />
       </Band>
 
-      <Band className="pt-0!">
+      <Band className="pt-0! pb-2! md:pb-0!">
         <CompleteGuide
           heading={<>Home interior design in Hyderabad: <em>the complete guide</em></>}
           summary="6 chapters, 24 topics, about 17 minutes of reading"
