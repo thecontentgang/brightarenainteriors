@@ -9,7 +9,7 @@ import ImageCarousel from "@/components/ImageCarousel";
 import JsonLd from "@/components/JsonLd";
 import ProcessStages from "@/components/ProcessStages";
 import ProjectsShowcase from "@/components/ProjectsShowcase";
-import SmoothScroll from "@/components/SmoothScroll";
+import { Band, HERO_TOP, ServiceShell } from "@/components/ServiceShell";
 import StyleCards from "@/components/StyleCards";
 import TalkNowButton from "@/components/TalkNowButton";
 import TrustedCommunities from "@/components/TrustedCommunities";
@@ -53,25 +53,15 @@ interface Props {
   guide: ComponentProps<typeof CompleteGuide>;
 }
 
-/** Background of one section: a soft beige strip across the full width, or the plain cream page. Sections take their text, line and accent colours from it, so any section can sit on either. */
-function Band({ tinted = false, className = "", children }: { tinted?: boolean; className?: string; children: ReactNode }) {
-  return (
-    <div className={`py-14 sm:py-24 [&_:is(h1,h2)]:capitalize [&_:is(h1,h2)_em]:text-(--em) [&>section]:mt-0 ${tinted ? "bg-[#ece1d1] [--accent:#a63c19] [--em:#d64a1e]" : "[--accent:#bf4720] [--em:#e8582b]"} ${className}`}>
-      {children}
-    </div>
-  );
-}
-
 /** Layout shared by the pages under /services/; each page passes its own copy and photos. */
 export default function ServicePage({ service, hero, types, design, projectsHeading, styles, process, turnkey, budget, stories, consultation, faq, guide }: Props) {
   return (
-    <div data-dark-bands className="[--text-heading:clamp(1.5rem,0.95rem+2.9vw,3.25rem)] flow-root min-h-screen bg-[#f7f4ee] font-secondary text-[#4a1c13] antialiased">
+    <ServiceShell>
       <JsonLd data={serviceJsonLd(service)} />
-      <SmoothScroll />
 
       {/* A cream section right after another one drops its top space (pt-0), so the gaps match; the photo rows around the portfolio get 15px more. */}
       {/* HERO. The top padding clears the fixed navbar; the image crops hide the photos' top right watermark. */}
-      <Band className="mt-2 pt-[78px]! sm:mt-4 sm:pt-[70px]! md:pt-[94px]! xl:pt-[72px]!">
+      <Band className={HERO_TOP}>
         <section aria-labelledby="hero-h" className="mx-auto max-w-6xl px-4 text-center sm:px-8">
           <p className="inline-flex items-center gap-1.5 rounded-full border border-current/15 bg-white p-1.5 pr-2.5 text-[#4a1c13] text-[clamp(9px,2.8vw,11px)] font-semibold whitespace-nowrap sm:gap-2.5 sm:pr-4 sm:text-[13px]">
             <span className="rounded-full bg-[#ff7043] px-2 py-1.5 font-label text-[10px] font-normal uppercase leading-none tracking-[0.12em] lg:font-bold lg:tracking-[2px] text-white sm:px-3 sm:py-2">Hyderabad</span>
@@ -161,6 +151,6 @@ export default function ServicePage({ service, hero, types, design, projectsHead
       <Band className="pt-0! pb-2! md:pb-0!">
         <CompleteGuide {...guide} />
       </Band>
-    </div>
+    </ServiceShell>
   );
 }
