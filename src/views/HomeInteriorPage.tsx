@@ -180,10 +180,10 @@ const STYLES: StyleCard[] = [
   },
 ];
 
-/** Background of one section: a brown card with curved corners, or the plain cream page. Sections take their text, line and accent colours from it, so any section can sit on either. */
-function Band({ dark = false, className = "", children }: { dark?: boolean; className?: string; children: ReactNode }) {
+/** Background of one section: a soft beige card with curved corners, or the plain cream page. Sections take their text, line and accent colours from it, so any section can sit on either. */
+function Band({ tinted = false, className = "", children }: { tinted?: boolean; className?: string; children: ReactNode }) {
   return (
-    <div className={`py-14 sm:py-24 [&_:is(h1,h2)_em]:text-(--em) [&>section]:mt-0 ${dark ? "mx-2 rounded-[28px] bg-[#4a1c13] max-sm:[&>section]:px-3 sm:mx-4 sm:rounded-[40px] text-[#f7f4ee] [--accent:#ffb199] [--em:#ff7043]" : "[--accent:#bf4720] [--em:#e8582b]"} ${className}`}>
+    <div className={`py-14 sm:py-24 [&_:is(h1,h2)_em]:text-(--em) [&>section]:mt-0 ${tinted ? "mx-2 rounded-[28px] bg-[#ece1d1] max-sm:[&>section]:px-3 sm:mx-4 sm:rounded-[40px] [--accent:#a63c19] [--em:#d64a1e]" : "[--accent:#bf4720] [--em:#e8582b]"} ${className}`}>
       {children}
     </div>
   );
@@ -196,10 +196,10 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
       <SmoothScroll />
 
       {/* A cream section right after another one drops its top space (pt-0), so every gap is the same. */}
-      {/* HERO. The top padding clears the fixed navbar, and from md the breadcrumb; the image crops hide the photos' top right watermark. */}
-      <Band dark className="mt-2 pt-[78px]! sm:mt-4 sm:pt-[70px]! md:pt-[140px]! lg:pt-[94px]! xl:pt-[72px]!">
+      {/* HERO. The top padding clears the fixed navbar; the image crops hide the photos' top right watermark. */}
+      <Band className="mt-2 pt-[78px]! sm:mt-4 sm:pt-[70px]! md:pt-[94px]! xl:pt-[72px]!">
         <section aria-labelledby="hero-h" className="mx-auto max-w-6xl px-4 text-center sm:px-8">
-          <p className="inline-flex items-center gap-1.5 rounded-full border border-current/15 bg-[#f7f4ee] p-1.5 pr-2.5 text-[#4a1c13] text-[clamp(9px,2.8vw,11px)] font-semibold whitespace-nowrap sm:gap-2.5 sm:pr-4 sm:text-[13px]">
+          <p className="inline-flex items-center gap-1.5 rounded-full border border-current/15 bg-white p-1.5 pr-2.5 text-[#4a1c13] text-[clamp(9px,2.8vw,11px)] font-semibold whitespace-nowrap sm:gap-2.5 sm:pr-4 sm:text-[13px]">
             <span className="rounded-full bg-[#ff7043] px-2 py-1.5 font-label text-[10px] font-normal uppercase leading-none tracking-[0.12em] text-white sm:px-3 sm:py-2">Hyderabad</span>
             Apartments · Independent homes · Villas
           </p>
@@ -227,7 +227,7 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
             <TalkNowButton className="btn btn-accent w-full sm:w-auto">Get My Free Quote</TalkNowButton>
-            <Link href="/portfolio/" className="btn btn-ghost w-full sm:w-auto">See Projects</Link>
+            <Link href="/portfolio/" className="btn btn-outline w-full sm:w-auto">See Projects</Link>
           </div>
           <ul className="mt-8 flex justify-center gap-[clamp(8px,3vw,32px)] text-[clamp(9.5px,2.9vw,15px)] font-semibold whitespace-nowrap">
             {POINTS.map((point) => (
@@ -240,11 +240,11 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
         </section>
       </Band>
 
-      <Band className="[&_.font-secondary]:font-label [&_.font-secondary]:text-[10px] [&_.font-secondary]:font-normal">
+      <Band className="pt-0! [&_.font-secondary]:font-label [&_.font-secondary]:text-[10px] [&_.font-secondary]:font-normal">
         <TrustedCommunities />
       </Band>
 
-      <Band dark>
+      <Band tinted>
         <HomeTypePicker homes={HOME_TYPES} />
       </Band>
 
@@ -260,7 +260,7 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
         <StyleCards styles={STYLES} />
       </Band>
 
-      <Band dark>
+      <Band tinted>
         <ProcessStages />
       </Band>
 
