@@ -52,8 +52,7 @@ export default function CompleteGuide({ heading, summary, chapters }: { heading:
   return (
     <section ref={section} id="guide" aria-labelledby="guide-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] px-4 sm:mt-24 sm:px-8">
       <div className="text-center">
-        <p className="section-label text-(--accent)">The complete guide</p>
-        <h2 id="guide-h" className="mx-auto mt-0.5 max-w-4xl font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">{heading}</h2>
+        <h2 id="guide-h" className="mx-auto max-w-4xl font-primary text-heading leading-[1.1] tracking-tight text-balance sm:leading-[1.05]">{heading}</h2>
         <p className="mt-1.5 text-[clamp(11.5px,3.5vw,13px)] text-current/75 sm:mt-3 sm:text-[16px]">{summary}</p>
       </div>
 
@@ -81,8 +80,7 @@ export default function CompleteGuide({ heading, summary, chapters }: { heading:
           <div ref={text} id="guide-text" className={open ? "" : "max-h-44 overflow-clip mask-[linear-gradient(#000_35%,transparent)] sm:max-h-64 lg:max-h-[20.5rem]"}>
             {chapters.map((c, i) => (
               <section key={c.title} id={`guide-${i + 1}`} aria-labelledby={`guide-${i + 1}-h`} className="scroll-mt-[100px] not-first:mt-12 not-first:border-t not-first:border-current/15 not-first:pt-10 sm:not-first:mt-16 sm:not-first:pt-14">
-                <p className="section-label text-(--accent)">Chapter {i + 1}</p>
-                <h3 id={`guide-${i + 1}-h`} className="mt-0.5 font-primary text-[28px] leading-[1.1] tracking-tight sm:text-[40px]">{c.title}</h3>
+                <h3 id={`guide-${i + 1}-h`} className="font-primary text-[28px] leading-[1.1] tracking-tight sm:text-[40px]">{c.title}</h3>
                 {c.topics.map((t, j) => (
                   <div key={t.heading} id={`guide-${i + 1}-${j + 1}`} className="scroll-mt-[100px] mt-5 max-w-[68ch] sm:mt-8 sm:not-first-of-type:mt-11">
                     <h4 className="font-primary text-[20px] leading-tight text-balance sm:text-[25px]">{t.heading}</h4>

@@ -89,8 +89,7 @@ export default function StyleCards({ styles }: { styles: StyleCard[] }) {
     >
       <div className="text-center md:flex md:items-end md:justify-between md:text-left">
         <div>
-          <p className="section-label text-[#bf4720]">Styles &amp; budgets</p>
-          <h2 id="styles-h" className="mt-0.5 font-primary text-heading leading-[1.05] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">From warm modern <br />to <em>quiet luxury</em></h2>
+          <h2 id="styles-h" className="font-primary text-heading leading-[1.05] tracking-tight text-balance sm:leading-[1.05]">From warm modern <br />to <em>quiet luxury</em></h2>
           <p className="mt-1.5 text-[13px] text-[#4a1c13]/75 sm:mt-3 sm:text-[16px]">Every style can be planned at the right budget.</p>
         </div>
         <ArrowButtons items="style" onMove={(step) => open((active + step + count) % count)} className="mt-2 justify-center sm:mt-4 md:mt-0" />

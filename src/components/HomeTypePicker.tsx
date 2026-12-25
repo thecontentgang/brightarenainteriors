@@ -43,8 +43,7 @@ export default function HomeTypePicker({ homes }: { homes: HomeType[] }) {
     <section id="home-types" aria-labelledby="home-types-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] px-4 sm:mt-20 sm:px-8 md:scroll-mt-28">
       <div className="text-center md:flex md:items-end md:justify-between md:gap-8 md:text-left">
         <div>
-          <p className="section-label text-(--accent)">Start with your home</p>
-          <h2 id="home-types-h" className="mt-0.5 font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">Which home are you <em>planning?</em></h2>
+          <h2 id="home-types-h" className="font-primary text-heading leading-[1.1] tracking-tight text-balance sm:leading-[1.05]">Which home are you <em>planning?</em></h2>
         </div>
         <p className="mt-1 text-[13px] text-current/75 sm:mt-3 sm:text-[16px] md:shrink-0 md:pb-1">Pick your home type to see how we plan it.</p>
       </div>
