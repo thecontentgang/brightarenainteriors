@@ -53,7 +53,7 @@ export default function CompleteGuide({ heading, summary, chapters }: { heading:
     <section ref={section} id="guide" aria-labelledby="guide-h" className="mx-auto mt-14 max-w-6xl scroll-mt-[86px] px-4 sm:mt-24 sm:px-8">
       <div className="text-center">
         <p className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">The complete guide</p>
-        <h2 id="guide-h" className="mx-auto mt-0.5 max-w-4xl font-primary text-[clamp(22px,7vw,32px)] leading-[1.1] tracking-tight text-balance sm:mt-2 sm:text-heading sm:leading-[1.05]">{heading}</h2>
+        <h2 id="guide-h" className="mx-auto mt-0.5 max-w-4xl font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">{heading}</h2>
         <p className="mt-1.5 text-[clamp(11.5px,3.5vw,13px)] text-current/75 sm:mt-3 sm:text-[16px]">{summary}</p>
       </div>
 

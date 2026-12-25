@@ -28,7 +28,7 @@ function Room({ stage }: { stage: number }) {
       preserveAspectRatio="xMidYMid slice"
       role="img"
       aria-label={`Drawing of a living room at stage ${stage} of ${LAST}: ${STAGES[stage - 1].name}`}
-      className="h-[150px] w-full rounded-2xl bg-white text-[#4a1c13] sm:h-[260px] lg:h-[330px] lg:rounded-3xl [&_*]:[vector-effect:non-scaling-stroke]"
+      className="h-[150px] w-full will-change-transform rounded-2xl bg-white text-[#4a1c13] sm:h-[260px] lg:h-[330px] lg:rounded-3xl [&_*]:[vector-effect:non-scaling-stroke]"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.25"
@@ -121,7 +121,7 @@ export default function ProcessStages() {
     <section id="process" aria-labelledby="process-h" className="mx-auto mt-16 max-w-6xl scroll-mt-[86px] px-4 sm:mt-24 sm:px-8">
       <div className="text-center">
         <p className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">How it works</p>
-        <h2 id="process-h" className="mt-0.5 font-primary text-[clamp(18px,5.7vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">From first meeting <em>to handover</em></h2>
+        <h2 id="process-h" className="mt-0.5 font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">From first meeting <em>to handover</em></h2>
         <p className="mt-1.5 text-[clamp(11.5px,3.4vw,13px)] text-current/75 sm:mt-3 sm:text-[16px]">Seven clear stages, so every decision stays connected.</p>
       </div>
 
@@ -141,7 +141,7 @@ export default function ProcessStages() {
                 <span aria-hidden="true" className="hidden h-0.5 shrink-0 overflow-hidden rounded-full bg-current/12 lg:block">
                   <span className={`block h-full origin-left bg-[#ff7043] transition-transform duration-500 motion-reduce:transition-none ${n <= stage ? "" : "scale-x-0"}`} />
                 </span>
-                <span className={`grid size-6.5 place-items-center rounded-full text-[13px] leading-none font-semibold transition-colors duration-300 lg:mt-4 lg:size-10 lg:text-[17px] ${n === stage ? "animate-stage-glow bg-[#ff7043] text-[#4a1c13]" : "border border-current/30"}`}>{n}</span>
+                <span className={`grid size-6.5 place-items-center rounded-full text-[13px] leading-none font-semibold transition-colors duration-300 lg:mt-4 lg:size-10 lg:text-[17px] ${n === stage ? "relative bg-[#ff7043] text-[#4a1c13] before:absolute before:inset-0 before:animate-stage-glow before:rounded-full before:shadow-[0_0_0_6px_rgb(255_112_67/0.3),0_0_30px_10px_rgb(255_112_67/0.85)]" : "border border-current/30"}`}>{n}</span>
                 <span className={`text-[13.5px] leading-tight sm:text-[16px] lg:mt-3 lg:block lg:text-[15px] ${n === stage ? "font-semibold" : "font-medium"}`}>{s.name}</span>
                 <span className="text-[11.5px] text-current/75 sm:text-[14px] lg:mt-1 lg:block lg:text-[13px]">{s.note}</span>
               </button>

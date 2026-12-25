@@ -44,7 +44,7 @@ export default function HomeTypePicker({ homes }: { homes: HomeType[] }) {
       <div className="text-center md:flex md:items-end md:justify-between md:gap-8 md:text-left">
         <div>
           <p className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">Start with your home</p>
-          <h2 id="home-types-h" className="mt-0.5 font-primary text-[clamp(16px,5.5vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">Which home are you <em>planning?</em></h2>
+          <h2 id="home-types-h" className="mt-0.5 font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">Which home are you <em>planning?</em></h2>
         </div>
         <p className="mt-1 text-[13px] text-current/75 sm:mt-3 sm:text-[16px] md:shrink-0 md:pb-1">Pick your home type to see how we plan it.</p>
       </div>

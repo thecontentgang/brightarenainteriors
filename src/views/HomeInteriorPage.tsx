@@ -10,6 +10,7 @@ import ImageCarousel from "@/components/ImageCarousel";
 import JsonLd from "@/components/JsonLd";
 import ProcessStages from "@/components/ProcessStages";
 import ProjectsShowcase from "@/components/ProjectsShowcase";
+import SmoothScroll from "@/components/SmoothScroll";
 import StyleCards, { type StyleCard } from "@/components/StyleCards";
 import TalkNowButton from "@/components/TalkNowButton";
 import TrustedCommunities from "@/components/TrustedCommunities";
@@ -182,7 +183,7 @@ const STYLES: StyleCard[] = [
 /** Background of one section: a brown card with curved corners, or the plain cream page. Sections take their text, line and accent colours from it, so any section can sit on either. */
 function Band({ dark = false, className = "", children }: { dark?: boolean; className?: string; children: ReactNode }) {
   return (
-    <div className={`py-12 sm:py-20 [&_:is(h1,h2)_em]:text-(--em) [&>section]:mt-0 ${dark ? "mx-2 rounded-[28px] bg-[#4a1c13] max-sm:[&>section]:px-3 sm:mx-4 sm:rounded-[40px] text-[#f7f4ee] [--accent:#ffb199] [--em:#ff7043]" : "[--accent:#bf4720] [--em:#e8582b]"} ${className}`}>
+    <div className={`py-14 sm:py-24 [&_:is(h1,h2)_em]:text-(--em) [&>section]:mt-0 ${dark ? "mx-2 rounded-[28px] bg-[#4a1c13] max-sm:[&>section]:px-3 sm:mx-4 sm:rounded-[40px] text-[#f7f4ee] [--accent:#ffb199] [--em:#ff7043]" : "[--accent:#bf4720] [--em:#e8582b]"} ${className}`}>
       {children}
     </div>
   );
@@ -190,8 +191,9 @@ function Band({ dark = false, className = "", children }: { dark?: boolean; clas
 
 export default function HomeInteriorPage({ service }: { service: ServiceItem }) {
   return (
-    <div data-dark-bands className="flow-root min-h-screen bg-[#f7f4ee] font-secondary text-[#4a1c13] antialiased">
+    <div data-dark-bands className="[--text-heading:clamp(1.5rem,0.95rem+2.9vw,3.25rem)] flow-root min-h-screen bg-[#f7f4ee] font-secondary text-[#4a1c13] antialiased">
       <JsonLd data={serviceJsonLd(service)} />
+      <SmoothScroll />
 
       {/* Brown cards and cream space take turns down the page. */}
       {/* HERO. The top padding clears the fixed navbar, and from md the breadcrumb; the image crops hide the photos' top right watermark. */}
@@ -204,7 +206,7 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
           <div className="relative mt-3 sm:mt-4">
             {/* Dark on the photos' bright ceilings, with a soft light edge for the darker spots. Swipes pass through. */}
             <div className="pointer-events-none absolute inset-x-0 top-0 z-10 px-3 pt-4 text-[#4a1c13] [--em:#bf4720] [text-shadow:0_0_3px_#fff,0_0_10px_#fff,0_0_26px_#fff] sm:px-8 sm:pt-5">
-              <h1 id="hero-h" className="mx-auto max-w-5xl font-primary text-[5.3vw] leading-[0.98] tracking-tight text-balance md:text-[clamp(36px,4.2vw,54px)]">
+              <h1 id="hero-h" className="mx-auto max-w-5xl font-primary text-[5.3vw] leading-[0.98] tracking-tight text-balance md:text-[clamp(38px,4.6vw,60px)]">
                 Home Interior Design in Hyderabad for <em>Modern Homes</em>
               </h1>
             </div>
@@ -277,11 +279,12 @@ export default function HomeInteriorPage({ service }: { service: ServiceItem }) 
         <ClientStories />
       </Band>
 
-      <Band dark>
+      {/* Three cream sections in a row: only the first keeps its top space, so every gap is the same. */}
+      <Band className="pt-0!">
         <ConsultationCta />
       </Band>
 
-      <Band>
+      <Band className="pt-0!">
         <FaqList faqs={FAQS} />
       </Band>
 

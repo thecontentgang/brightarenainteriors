@@ -23,7 +23,7 @@ export default function WhatWeDesign() {
     <section id="what-we-design" aria-labelledby="what-we-design-h" className="mx-auto mt-16 grid max-w-6xl scroll-mt-[86px] px-4 text-center sm:mt-24 sm:px-8 lg:grid-cols-[1fr_auto] lg:gap-x-10 lg:text-left">
       <div className="lg:row-span-2 lg:self-end">
         <p className="text-[13px] font-semibold text-[#bf4720] sm:text-[15px]">What we design</p>
-        <h2 id="what-we-design-h" className="mt-0.5 font-primary text-[clamp(18px,6vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">Interior design for <em>every room</em></h2>
+        <h2 id="what-we-design-h" className="mt-0.5 font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">Interior design for <em>every room</em></h2>
       </div>
       <p className="mx-auto mt-1.5 max-w-[300px] text-[13px] leading-normal text-[#4a1c13]/75 text-balance sm:mt-3 sm:max-w-md sm:text-[16px] lg:mx-0 lg:mt-0 lg:max-w-[300px] lg:self-end lg:text-[15px]">Complete interiors or selected rooms, planned as one connected home.</p>
 

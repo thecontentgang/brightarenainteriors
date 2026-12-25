@@ -31,6 +31,18 @@ export default function ProjectsShowcase({ projects }: { projects: ShowcaseProje
     if (el.scrollLeft < 1) el.scrollTo({ left: list, behavior: "instant" });
     else if (el.scrollLeft > list + 1) el.scrollTo({ left: el.scrollLeft - list, behavior: "instant" });
   };
+  // A pause in scrolling stands in for `scrollend`, which older iPhones lack and Lenis blocks.
+  const pause = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const touching = useRef(false);
+  const loopOncePaused = () => {
+    clearTimeout(pause.current);
+    pause.current = setTimeout(() => { if (row.current && !touching.current) loop(); }, 120);
+  };
+  const touch = (on: boolean) => {
+    touching.current = on;
+    setHeld(on);
+    if (!on) loopOncePaused();
+  };
   const move = useCallback((step: 1 | -1) => {
     const el = row.current!;
     const { card } = sizes();
@@ -53,9 +65,9 @@ export default function ProjectsShowcase({ projects }: { projects: ShowcaseProje
       className="@container mt-16 scroll-mt-[86px] px-0! sm:mt-24"
       onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
-      onTouchStart={() => setHeld(true)}
-      onTouchEnd={() => setHeld(false)}
-      onTouchCancel={() => setHeld(false)}
+      onTouchStart={() => touch(true)}
+      onTouchEnd={() => touch(false)}
+      onTouchCancel={() => touch(false)}
       onFocus={(e) => setHeld(e.target.matches(":focus-visible"))}
       onBlur={() => setHeld(false)}
     >
@@ -63,12 +75,12 @@ export default function ProjectsShowcase({ projects }: { projects: ShowcaseProje
       <div className="grid justify-items-center gap-y-4 [--edge:max(12px,calc(50cqw-544px))] sm:gap-y-8 sm:[--edge:max(32px,calc(50cqw-544px))] md:grid-cols-[1fr_auto] md:items-end">
         <div className="px-(--edge) text-center md:justify-self-start md:pr-0 md:text-left">
           <p className="text-[13px] font-semibold text-(--accent) sm:text-[15px]">Portfolio</p>
-          <h2 id="projects-h" className="mt-0.5 font-primary text-[clamp(18px,6.4vw,32px)] leading-[1.1] tracking-tight sm:mt-2 sm:text-heading sm:leading-[1.05]">Homes we have <em>handed over</em></h2>
+          <h2 id="projects-h" className="mt-0.5 font-primary text-heading leading-[1.1] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">Homes we have <em>handed over</em></h2>
         </div>
 
         <ul
           ref={row}
-          onScrollEnd={loop}
+          onScroll={loopOncePaused}
           className="flex w-full snap-x snap-mandatory scroll-px-(--edge) gap-3 overflow-x-auto px-(--edge) [--fit:1.5] [scrollbar-width:none] sm:gap-4 sm:[--fit:2.5] md:col-span-2 md:row-start-2 lg:[--fit:3.5] [&::-webkit-scrollbar]:hidden"
         >
           {[...projects, ...projects].map((p, i) => {

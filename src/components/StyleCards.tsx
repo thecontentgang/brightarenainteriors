@@ -22,7 +22,8 @@ const EASE = "duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:tran
 /**
  * "Styles & budgets": six photo slices, one of them open. Slices stack on phones and stand side by side on desktop.
  * Desktop opens the next slice every two seconds. On phones and tablets the section stays pinned while scrolling opens them in turn.
- * The photo inside a slice keeps its open size (100cqw is the list's width), so opening uncovers it instead of stretching it.
+ * The photo inside a slice keeps its open size (100cqw is the list's width), so opening uncovers it instead of stretching it,
+ * and has a layer of its own (will-change), so it is not repainted on every frame of that.
  */
 export default function StyleCards({ styles }: { styles: StyleCard[] }) {
   const [active, setActive] = useState(0);
@@ -40,27 +41,38 @@ export default function StyleCards({ styles }: { styles: StyleCard[] }) {
   }, [active, count, held, inView]);
 
   // Pinned under the navbar, or higher when the screen is too short to show the whole section.
-  const pinTop = () => Math.min(82, innerHeight - section.current!.offsetHeight - 8);
+  // clientHeight, unlike innerHeight, stays put while a phone's address bar slides in and out.
+  const pinTop = useRef(82);
   useEffect(() => {
+    const desktop = matchMedia(DESKTOP);
+    let runwayHeight = 1;
     const onScroll = () => {
-      if (matchMedia(DESKTOP).matches) return;
-      section.current!.style.top = `${pinTop()}px`;
-      const passed = (pinTop() - track.current!.getBoundingClientRect().top) / runway.current!.offsetHeight;
+      if (desktop.matches) return;
+      const passed = (pinTop.current - track.current!.getBoundingClientRect().top) / runwayHeight;
       setActive(Math.min(count - 1, Math.max(0, Math.floor(passed * count))));
     };
-    onScroll();
+    // Measured here and not while scrolling, so that scrolling never waits for a layout.
+    const measure = () => {
+      if (!section.current || desktop.matches) return;
+      pinTop.current = Math.min(82, document.documentElement.clientHeight - section.current.offsetHeight - 8);
+      section.current.style.top = `${pinTop.current}px`;
+      runwayHeight = runway.current!.offsetHeight;
+      onScroll();
+    };
+    measure();
+    document.fonts.ready.then(measure);
     addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
+    addEventListener("resize", measure);
     return () => {
       removeEventListener("scroll", onScroll);
-      removeEventListener("resize", onScroll);
+      removeEventListener("resize", measure);
     };
   }, [count]);
 
   const open = (i: number) => {
     if (matchMedia(DESKTOP).matches) return setActive(i);
     // Where scrolling opens the slices, go to the scroll position that opens this one.
-    scrollTo({ top: scrollY + track.current!.getBoundingClientRect().top - pinTop() + ((i + 0.5) / count) * runway.current!.offsetHeight });
+    scrollTo({ top: scrollY + track.current!.getBoundingClientRect().top - pinTop.current + ((i + 0.5) / count) * runway.current!.offsetHeight });
   };
 
   return (
@@ -77,9 +89,9 @@ export default function StyleCards({ styles }: { styles: StyleCard[] }) {
     >
       <div className="relative text-center">
         <p className="text-[13px] font-semibold text-[#bf4720] sm:text-[15px]">Styles &amp; budgets</p>
-        <h2 id="styles-h" className="mt-0.5 font-primary text-[clamp(22px,6.8vw,32px)] leading-[1.05] tracking-tight text-balance sm:mt-2 sm:text-heading sm:leading-[1.05]">From warm modern to <em>quiet luxury</em></h2>
-        <p className="mt-1.5 text-[13px] text-[#4a1c13]/75 sm:mt-3 sm:text-[16px]">Every style can be planned at the right budget.</p>
-        <ArrowButtons items="style" onMove={(step) => open((active + step + count) % count)} className="mt-2 justify-center sm:mt-4 lg:absolute lg:right-0 lg:bottom-0 lg:mt-0" />
+        <h2 id="styles-h" className="mt-0.5 font-primary text-heading leading-[1.05] tracking-tight text-balance sm:mt-2 sm:leading-[1.05]">From warm modern to <em>quiet luxury</em></h2>
+        <p className="mt-1.5 text-[13px] text-[#4a1c13]/75 sm:mt-3 sm:text-[16px] lg:mt-6">Every style can be planned at the right budget.</p>
+        <ArrowButtons items="style" onMove={(step) => open((active + step + count) % count)} className="mt-2 justify-center sm:mt-4 lg:absolute lg:right-0 lg:-bottom-3 lg:mt-0" />
       </div>
 
       <div className="@container mt-4 sm:mt-8">
@@ -97,7 +109,7 @@ export default function StyleCards({ styles }: { styles: StyleCard[] }) {
                 >
                   <span className={`overflow-hidden font-primary text-[18px] whitespace-nowrap transition-[opacity,color] duration-300 group-hover:text-[#bf4720] sm:text-[24px] lg:absolute lg:top-[414px] lg:left-0 lg:text-[16px] ${isOpen ? "opacity-0" : ""}`}>{s.tag}</span>
                   <span className={`relative block overflow-hidden rounded-xl transition-[height] lg:h-[400px] lg:rounded-2xl ${EASE} ${isOpen ? "h-[130px] sm:h-[320px]" : "h-9 sm:h-14"}`}>
-                    <span className="absolute top-1/2 left-1/2 h-[130px] w-[100cqw] -translate-1/2 overflow-hidden sm:h-[320px] lg:h-full lg:w-[calc(100cqw-560px)]">
+                    <span className="absolute top-1/2 left-1/2 h-[130px] w-[100cqw] -translate-1/2 overflow-hidden will-change-transform sm:h-[320px] lg:h-full lg:w-[calc(100cqw-560px)]">
                       {/* `crop` zooms away from the watermark, whose corner differs by photo. */}
                       <img {...responsiveImage(s.image.src, "(min-width: 1024px) 890px, 125vw")} alt={s.image.alt} loading="lazy" decoding="async" className={`size-full object-cover ${s.image.crop}`} />
                     </span>

@@ -26,6 +26,13 @@ let tick: ((time: number) => void) | null = null;
 let unsubscribeLock: (() => void) | null = null;
 let users = 0;
 
+/** A click ends the current glide; otherwise it would pull the page back from wherever a "#" link just jumped to. */
+function endGlide() {
+  if (!lenis || lenis.isStopped) return;
+  lenis.stop();
+  lenis.start();
+}
+
 function acquire() {
   users++;
   if (lenis || window.__IS_PRERENDERING__) return;
@@ -46,6 +53,7 @@ function acquire() {
   gsap.ticker.lagSmoothing(0);
   if (isPageScrollLocked()) instance.stop();
   unsubscribeLock = onPageScrollLockChange((locked) => (locked ? instance.stop() : instance.start()));
+  addEventListener("click", endGlide, { capture: true });
   lenis = instance;
 }
 
@@ -53,6 +61,7 @@ function release() {
   users = Math.max(0, users - 1);
   if (users > 0 || !lenis) return;
   if (tick) gsap.ticker.remove(tick);
+  removeEventListener("click", endGlide, { capture: true });
   unsubscribeLock?.();
   unsubscribeLock = null;
   lenis.destroy();
@@ -60,10 +69,13 @@ function release() {
   tick = null;
 }
 
+/** Start sharing the smooth scroll outside a hook; call the returned function when done. */
+export function startSmoothScroll() {
+  acquire();
+  return release;
+}
+
 /** Use the shared smooth scroll while the calling component is mounted. */
 export function useSmoothScroll() {
-  useEffect(() => {
-    acquire();
-    return release;
-  }, []);
+  useEffect(startSmoothScroll, []);
 }
